@@ -59,32 +59,42 @@
             display: inline-flex;
             justify-content: center;
             align-items: center;
-            gap: 24px;
+            gap: 10px;
             background: rgba(11, 12, 16, 0.85);
             backdrop-filter: blur(12px);
             -webkit-backdrop-filter: blur(12px);
-            padding: 12px 30px;
+            padding: 8px 14px;
             border-radius: 50px;
             border: 1px solid rgba(245, 158, 11, 0.25);
             margin-top: 20px;
             box-shadow: 0 8px 32px rgba(0, 0, 0, 0.6);
-            max-width: 92vw;
+            max-width: 94vw;
             flex-wrap: wrap;
         }
 
             nav a {
-                color: #ffffff;
+                color: #d1d5db;
                 text-decoration: none;
                 font-family: 'Rajdhani', sans-serif;
                 font-weight: 700;
-                font-size: 1.08rem;
+                font-size: 1.05rem;
                 text-transform: uppercase;
                 letter-spacing: 1.5px;
-                transition: color 0.3s ease, text-shadow 0.3s ease;
+                padding: 6px 16px;
+                border-radius: 50px;
+                border: 1px solid transparent;
+                transition: color 0.25s ease, background-color 0.25s ease, border-color 0.25s ease, text-shadow 0.25s ease;
             }
 
                 nav a:hover {
                     color: var(--accent-color);
+                    text-shadow: 0 0 10px var(--accent-glow);
+                }
+
+                nav a.active {
+                    color: var(--accent-color);
+                    background-color: rgba(245, 158, 11, 0.14);
+                    border-color: rgba(245, 158, 11, 0.45);
                     text-shadow: 0 0 10px var(--accent-glow);
                 }
 
@@ -163,6 +173,7 @@
             display: flex;
             flex-direction: column;
             align-items: center;
+            scroll-margin-top: 90px;
         }
 
         h2 {
@@ -574,7 +585,7 @@
             font-size: 1rem;
         }
 
-        /* --- Title Typography Effects --- */
+        /* --- Title Typography --- */
         .standard-title {
             font-family: 'Orbitron', sans-serif;
             color: #ffffff;
@@ -584,29 +595,6 @@
             text-transform: uppercase;
             letter-spacing: 2px;
             text-align: center;
-        }
-
-        .neon-title {
-            font-family: 'Orbitron', sans-serif;
-            color: #ffffff;
-            font-size: clamp(1.4rem, 4vw, 2rem);
-            line-height: 1.35;
-            margin-bottom: 5px;
-            text-transform: uppercase;
-            letter-spacing: 2px;
-            text-align: center;
-            text-shadow: 0 0 5px #fff, 0 0 10px #fff, 0 0 20px var(--neon-blue), 0 0 40px var(--neon-blue);
-            animation: flicker 4s infinite alternate;
-        }
-
-        @keyframes flicker {
-            0%, 18%, 22%, 25%, 53%, 57%, 100% {
-                text-shadow: 0 0 4px #fff, 0 0 10px #fff, 0 0 18px var(--neon-blue), 0 0 35px var(--neon-blue);
-            }
-
-            20%, 24%, 55% {
-                text-shadow: none;
-            }
         }
 
         /* --- Buttons --- */
@@ -787,9 +775,14 @@
         /* --- Responsive Mobile & Tablet Adjustments --- */
         @media (max-width: 768px) {
             nav {
-                gap: 16px;
-                padding: 10px 20px;
+                gap: 6px;
+                padding: 8px 10px;
             }
+
+                nav a {
+                    padding: 5px 12px;
+                    font-size: 0.98rem;
+                }
 
             header {
                 padding: 45px 15px;
@@ -847,13 +840,15 @@
 
         @media (max-width: 480px) {
             nav {
-                gap: 12px;
-                padding: 10px 14px;
-                width: 94%;
+                gap: 4px;
+                padding: 6px 8px;
+                width: 96%;
             }
 
                 nav a {
-                    font-size: 0.92rem;
+                    font-size: 0.88rem;
+                    padding: 5px 10px;
+                    letter-spacing: 1px;
                 }
 
             .game-image-container {
@@ -884,8 +879,8 @@
 <body>
 
     <!-- Sticky Navigation Bar -->
-    <nav>
-        <a href="#about">About</a>
+    <nav aria-label="Primary Navigation">
+        <a href="#about" class="active" aria-current="page">About</a>
         <a href="#games">Games</a>
         <a href="#mini-games">Mini Games</a>
         <a href="#contact">Contact</a>
@@ -928,7 +923,7 @@
                     </div>
                     <div class="game-content">
                         <span class="status-badge badge-live">Available Now</span>
-                        <h3 class="neon-title">Tic Tac Toe:<br>Fading Edition</h3>
+                        <h3 class="standard-title">Tic Tac Toe:<br>Fading Edition</h3>
                         <p>A fresh, strategic twist on the classic digital board game. Outsmart your opponent and plan your moves carefully before your older marks fade away into the void.</p>
                         <a href="https://play.google.com/store/apps/details?id=com.zeroorigin.fading_Tic_Tac_Toe" class="btn" target="_blank" rel="noopener noreferrer">
                             Get it on Google Play
@@ -945,10 +940,12 @@
                              alt="Grid Roulette Banner">
                     </div>
                     <div class="game-content">
-                        <span class="status-badge badge-upcoming">In Development</span>
+                        <span class="status-badge badge-live">Available Now</span>
                         <h3 class="standard-title">Grid Roulette</h3>
-                        <p>Take your chances on the grid. A high-stakes, fast-paced card game blending strategy, risk, and tense decision-making, currently undergoing active development in the studio.</p>
-                        <a href="#" class="btn disabled">Coming Soon</a>
+                        <p>Take your chances on the grid. A high-stakes, fast-paced card game blending strategy, risk, and tense decision-making.</p>
+                        <a href="https://play.google.com/store/apps/details?id=com.GridRoulette&amp;pcampaignid=web_share" class="btn" target="_blank" rel="noopener noreferrer">
+                            Get it on Google Play
+                        </a>
                     </div>
                 </div>
             </div>
@@ -1036,7 +1033,7 @@
                     </a>
 
                     <!-- 4. Discord -->
-                    <a href="https://discord.gg/deGcXk7FK" class="connect-btn btn-dc" target="_blank" rel="noopener noreferrer">
+                    <a href="#contact" class="connect-btn btn-dc" title="Discord Coming Soon">
                         <svg viewBox="0 0 24 24" aria-hidden="true">
                             <path fill-rule="evenodd" clip-rule="evenodd" d="M19.27 5.33C17.94 4.71 16.5 4.26 15 4a.09.09 0 0 0-.07.03c-.18.33-.39.76-.53 1.09a16.09 16.09 0 0 0-4.8 0c-.14-.34-.35-.76-.54-1.09-.01-.02-.04-.03-.07-.03-1.5.26-2.93.71-4.27 1.33-.01 0-.02.01-.03.02-2.72 4.07-3.47 8.03-3.1 11.95 0 .02.01.04.03.05 1.8 1.32 3.53 2.12 5.24 2.65.03.01.06 0 .07-.02.4-.55.76-1.13 1.07-1.74.02-.04 0-.08-.04-.09-.57-.22-1.11-.48-1.64-.78-.04-.02-.04-.08-.01-.11.11-.08.22-.17.33-.25.02-.02.05-.02.07-.01 3.44 1.57 7.15 1.57 10.55 0 .02-.01.05-.01.07.01.11.09.22.17.33.26.04.03.04.09-.01.11-.52.31-1.07.56-1.64.78-.04.01-.05.06-.04.09.32.61.68 1.19 1.07 1.74.03.01.06.02.09.01 1.72-.53 3.45-1.33 5.25-2.65.02-.01.03-.03.03-.05.44-4.53-.73-8.46-3.1-11.95-.01-.01-.02-.02-.04-.02zM8.52 14.91c-1.03 0-1.89-.95-1.89-2.12s.84-2.12 1.89-2.12c1.06 0 1.9.96 1.89 2.12 0 1.17-.84 2.12-1.89 2.12zm6.97 0c-1.03 0-1.89-.95-1.89-2.12s.84-2.12 1.89-2.12c1.06 0 1.9.96 1.89 2.12 0 1.17-.83 2.12-1.89 2.12z" />
                         </svg>
@@ -1068,6 +1065,70 @@
     </footer>
 
     <script>
+        /* --- Active Navigation Tab Highlighting --- */
+        const navLinks = document.querySelectorAll('nav a');
+        const sections = Array.from(document.querySelectorAll('section[id]'));
+
+        function setActiveLink(sectionId) {
+            navLinks.forEach((link) => {
+                const isMatch = link.getAttribute('href') === `#${sectionId}`;
+                link.classList.toggle('active', isMatch);
+                if (isMatch) {
+                    link.setAttribute('aria-current', 'page');
+                } else {
+                    link.removeAttribute('aria-current');
+                }
+            });
+        }
+
+        function updateActiveNav() {
+            const scrollY = window.scrollY;
+            const windowHeight = window.innerHeight;
+            const docHeight = document.documentElement.scrollHeight;
+
+            if (!sections.length) return;
+
+            let currentId = sections[0].id;
+
+            if (scrollY + windowHeight >= docHeight - 40) {
+                currentId = sections[sections.length - 1].id;
+            } else {
+                const offset = 160;
+                for (const section of sections) {
+                    if (scrollY >= section.offsetTop - offset) {
+                        currentId = section.id;
+                    }
+                }
+            }
+
+            setActiveLink(currentId);
+        }
+
+        navLinks.forEach((link) => {
+            link.addEventListener('click', () => {
+                const targetId = link.getAttribute('href').slice(1);
+                if (targetId) {
+                    setActiveLink(targetId);
+                }
+            });
+        });
+
+        let scrollTicking = false;
+        window.addEventListener('scroll', () => {
+            if (!scrollTicking) {
+                window.requestAnimationFrame(() => {
+                    updateActiveNav();
+                    scrollTicking = false;
+                });
+                scrollTicking = true;
+            }
+        }, { passive: true });
+
+        window.addEventListener('resize', updateActiveNav, { passive: true });
+        window.addEventListener('load', updateActiveNav);
+        updateActiveNav();
+
+        /* --- Web Mini-Game Modal --- */
         function openGameModal(btn) {
             const title = btn.getAttribute('data-game-title') || 'Mini Game';
             const url = btn.getAttribute('data-game-url') || '';
