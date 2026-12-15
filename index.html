@@ -1263,9 +1263,9 @@
         window.addEventListener('load', updateActiveNav);
         updateActiveNav();
 
-        /* --- Global Mini-Game Player Counter (CounterAPI + localStorage fallback) --- */
-        const COUNTER_NAMESPACE = 'zerooriginstudio';
-        const COUNTER_API_BASE = `https://api.counterapi.dev/v1/${COUNTER_NAMESPACE}`;
+        /* --- Global Mini-Game Player Counter (Abacus API + localStorage fallback) --- */
+        const COUNTER_NAMESPACE = 'zerooriginstudio.github.io';
+        const COUNTER_API_BASE = 'https://abacus.jasoncameron.dev';
         const LOCAL_STORAGE_PREFIX = 'zos_play_count_';
 
         function getLocalCount(gameKey) {
@@ -1296,17 +1296,22 @@
             const countEls = document.querySelectorAll('.play-count[data-game-key]');
             for (const el of countEls) {
                 const gameKey = el.getAttribute('data-game-key');
-                const cached = getLocalCount(gameKey);
-                renderPlayCount(gameKey, cached);
+                renderPlayCount(gameKey, getLocalCount(gameKey));
 
                 try {
-                    const res = await fetch(`${COUNTER_API_BASE}/${encodeURIComponent(gameKey)}`);
+                    const res = await fetch(
+                        `${COUNTER_API_BASE}/get/${COUNTER_NAMESPACE}/${encodeURIComponent(gameKey)}`,
+                        { cache: 'no-store' }
+                    );
                     if (res.ok) {
                         const data = await res.json();
-                        if (typeof data.count === 'number') {
-                            renderPlayCount(gameKey, data.count);
-                            setLocalCount(gameKey, data.count);
+                        if (typeof data.value === 'number') {
+                            renderPlayCount(gameKey, data.value);
+                            setLocalCount(gameKey, data.value);
                         }
+                    } else if (res.status === 404) {
+                        renderPlayCount(gameKey, 0);
+                        setLocalCount(gameKey, 0);
                     }
                 } catch {
                     // Keep cached local count if offline or blocked
@@ -1322,12 +1327,15 @@
             setLocalCount(gameKey, optimistic);
 
             try {
-                const res = await fetch(`${COUNTER_API_BASE}/${encodeURIComponent(gameKey)}/up`);
+                const res = await fetch(
+                    `${COUNTER_API_BASE}/hit/${COUNTER_NAMESPACE}/${encodeURIComponent(gameKey)}`,
+                    { cache: 'no-store' }
+                );
                 if (res.ok) {
                     const data = await res.json();
-                    if (typeof data.count === 'number') {
-                        renderPlayCount(gameKey, data.count);
-                        setLocalCount(gameKey, data.count);
+                    if (typeof data.value === 'number') {
+                        renderPlayCount(gameKey, data.value);
+                        setLocalCount(gameKey, data.value);
                     }
                 }
             } catch {
