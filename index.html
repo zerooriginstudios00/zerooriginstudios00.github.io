@@ -6,6 +6,9 @@
     <title>Zero Origin Studio | Game Development Studio</title>
     <link rel="icon" href="https://drive.google.com/thumbnail?id=1VbSODLOuy398-ugFd8-JRnnBR1ZXoUkh&sz=w200" type="image/jpeg">
 
+    <!-- Enable JS-gated reveal animations before first paint -->
+    <script>document.documentElement.classList.add('js-enabled');</script>
+
     <!-- Primary SEO Meta Tags -->
     <meta name="description" content="Zero Origin Studio is an independent game development studio creating fun mobile and browser games, including Tic Tac Toe: Fading Edition, Grid Roulette, Lil' Survivor, Cursed Floor, and Chromatic Fall.">
     <meta name="keywords" content="Zero Origin Studio, indie game studio, mobile games, browser games, Tic Tac Toe Fading Edition, Grid Roulette, Lil' Survivor, Cursed Floor, Chromatic Fall">
@@ -62,8 +65,9 @@
             --text-muted: #9ca3af;
             --accent-color: #f59e0b;
             --accent-glow: rgba(245, 158, 11, 0.45);
-            --card-bg: rgba(23, 30, 41, 0.78);
-            --card-border: rgba(255, 255, 255, 0.08);
+            --card-bg: rgba(23, 30, 41, 0.82);
+            --deck-card-bg: rgba(18, 24, 35, 0.97);
+            --card-border: rgba(255, 255, 255, 0.12);
             --neon-blue: #00f3ff;
             --neon-pink: #ff007f;
             --arcade-green: #10b981;
@@ -75,16 +79,12 @@
             padding: 0;
         }
 
-        html {
-            scroll-behavior: smooth;
-        }
-
         body {
             font-family: 'Inter', 'Segoe UI', Tahoma, sans-serif;
             background-color: var(--bg-color);
             color: var(--text-color);
             line-height: 1.7;
-            overflow-x: hidden;
+            overflow-x: clip;
             text-align: center;
             background-image: radial-gradient(circle at 50% 0%, rgba(245, 158, 11, 0.14) 0%, transparent 55%), linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
             background-size: 100% 100%, 40px 40px, 40px 40px;
@@ -99,19 +99,19 @@
         nav {
             position: sticky;
             top: 15px;
-            z-index: 100;
+            z-index: 120;
             display: inline-flex;
             justify-content: center;
             align-items: center;
             gap: 10px;
-            background: rgba(11, 12, 16, 0.85);
+            background: rgba(11, 12, 16, 0.88);
             backdrop-filter: blur(12px);
             -webkit-backdrop-filter: blur(12px);
             padding: 8px 14px;
             border-radius: 50px;
             border: 1px solid rgba(245, 158, 11, 0.25);
             margin-top: 20px;
-            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.6);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.65);
             max-width: 94vw;
             flex-wrap: wrap;
         }
@@ -127,20 +127,32 @@
                 padding: 6px 16px;
                 border-radius: 50px;
                 border: 1px solid transparent;
-                transition: color 0.25s ease, background-color 0.25s ease, border-color 0.25s ease, text-shadow 0.25s ease;
+                -webkit-tap-highlight-color: transparent;
+                transition: color 0.18s ease, background-color 0.18s ease, border-color 0.18s ease, text-shadow 0.18s ease;
             }
 
-                nav a:hover {
-                    color: var(--accent-color);
-                    text-shadow: 0 0 10px var(--accent-glow);
+                nav a:focus {
+                    outline: none;
                 }
 
-                nav a.active {
-                    color: var(--accent-color);
-                    background-color: rgba(245, 158, 11, 0.14);
-                    border-color: rgba(245, 158, 11, 0.45);
-                    text-shadow: 0 0 10px var(--accent-glow);
+                nav a:focus-visible {
+                    outline: 2px solid var(--accent-color);
+                    outline-offset: 2px;
                 }
+
+        @media (hover: hover) and (pointer: fine) {
+            nav a:not(.active):hover {
+                color: #ffffff;
+                background-color: rgba(255, 255, 255, 0.06);
+            }
+        }
+
+        nav a.active {
+            color: var(--accent-color);
+            background-color: rgba(245, 158, 11, 0.14);
+            border-color: rgba(245, 158, 11, 0.45);
+            text-shadow: 0 0 10px var(--accent-glow);
+        }
 
         /* --- Header Styles --- */
         header {
@@ -220,15 +232,20 @@
             scroll-margin-top: 90px;
         }
 
+            section.deck-section {
+                margin-bottom: 60px;
+                scroll-margin-top: 0;
+            }
+
         h2 {
             font-family: 'Orbitron', sans-serif;
             color: #ffffff;
             font-size: clamp(1.5rem, 4vw, 2.2rem);
             text-transform: uppercase;
             letter-spacing: 3px;
-            margin-bottom: 40px;
+            margin-bottom: 36px;
             position: relative;
-            padding-bottom: 15px;
+            padding-bottom: 14px;
             display: inline-block;
             text-align: center;
         }
@@ -243,6 +260,21 @@
                 height: 3px;
                 background: linear-gradient(90deg, transparent, var(--accent-color), transparent);
                 box-shadow: 0 0 10px var(--accent-color);
+            }
+
+        /* --- Section Fade Reveal (About & Contact) --- */
+        .js-enabled .fade-card {
+            opacity: 0;
+            transform: translateY(34px) scale(0.98);
+            filter: blur(3px);
+            will-change: transform, opacity, filter;
+            transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1), filter 0.6s ease;
+        }
+
+            .js-enabled .fade-card.is-drawn {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+                filter: blur(0);
             }
 
         /* --- About Section --- */
@@ -269,59 +301,221 @@
             text-align: center;
         }
 
-        /* --- Our Games Cards (Scaled to Match Mini Games Cards) --- */
-        .game-list {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 32px;
+        /* --- Handheld Fanned Card Deck --- */
+        .deck-scroll-track {
+            position: relative;
             width: 100%;
-            max-width: 860px;
         }
 
-        .game-card {
-            background: var(--card-bg);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            border-radius: 20px;
-            transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
-            border: 1px solid var(--card-border);
+        .deck-sticky-stage {
+            position: sticky;
+            top: 0;
+            min-height: 100vh;
+            min-height: 100svh;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 78px 10px 24px;
+        }
+
+            .deck-sticky-stage h2 {
+                margin-bottom: 24px;
+            }
+
+        .deck-stack {
+            position: relative;
+            width: 390px;
+            max-width: 80vw;
+            height: 490px;
+            perspective: 1400px;
+            margin: 0 auto;
+        }
+
+        .deck-card {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--deck-card-bg);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border-radius: 22px;
+            border: 1px solid rgba(255, 255, 255, 0.16);
             display: flex;
             flex-direction: column;
             align-items: center;
             overflow: hidden;
-            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.6);
-            width: calc(50% - 16px);
-            min-width: 280px;
-            max-width: 414px;
+            box-shadow: -10px 18px 36px rgba(0, 0, 0, 0.76), 0 6px 16px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+            transform-origin: 50% 145%;
+            will-change: transform, opacity, filter;
+            pointer-events: auto;
+            user-select: none;
+            transition: border-color 0.25s ease, box-shadow 0.25s ease;
         }
 
-            .game-card.featured-neon {
-                border-color: rgba(0, 243, 255, 0.22);
+            .deck-card:not(.is-front) {
+                cursor: pointer;
             }
 
-                .game-card.featured-neon:hover {
-                    transform: translateY(-7px);
-                    box-shadow: 0 15px 35px rgba(0, 243, 255, 0.16);
-                    border-color: rgba(0, 243, 255, 0.5);
+                .deck-card:not(.is-front) a,
+                .deck-card:not(.is-front) button {
+                    pointer-events: none;
                 }
 
-            .game-card.upcoming-card:hover {
-                transform: translateY(-7px);
-                box-shadow: 0 15px 35px rgba(245, 158, 11, 0.16);
-                border-color: rgba(245, 158, 11, 0.45);
+        @media (hover: hover) and (pointer: fine) {
+            .deck-card:not(.is-front):hover {
+                filter: brightness(0.96) !important;
+                border-color: rgba(255, 255, 255, 0.34);
             }
+        }
+
+        .deck-card.is-front {
+            user-select: auto;
+        }
+
+        .game-card.featured-neon {
+            border-color: rgba(0, 243, 255, 0.26);
+        }
+
+        .game-card.upcoming-card {
+            border-color: rgba(245, 158, 11, 0.26);
+        }
+
+        .mini-game-card {
+            border-color: rgba(16, 185, 129, 0.28);
+        }
+
+        .deck-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient( 340px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(255, 255, 255, 0.085), transparent 62% );
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            pointer-events: none;
+            z-index: 3;
+        }
+
+        .deck-card.is-front:hover::before {
+            opacity: 1;
+        }
+
+        .game-card.featured-neon.is-front {
+            border-color: rgba(0, 243, 255, 0.48);
+            box-shadow: -12px 22px 46px rgba(0, 0, 0, 0.82), 0 0 28px rgba(0, 243, 255, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+        }
+
+        .game-card.upcoming-card.is-front {
+            border-color: rgba(245, 158, 11, 0.48);
+            box-shadow: -12px 22px 46px rgba(0, 0, 0, 0.82), 0 0 28px rgba(245, 158, 11, 0.15), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+        }
+
+        .mini-game-card.is-front {
+            border-color: rgba(16, 185, 129, 0.52);
+            box-shadow: -12px 22px 46px rgba(0, 0, 0, 0.82), 0 0 28px rgba(16, 185, 129, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+        }
+
+        /* Deck Navigation Bar & Scroll Indicator */
+        .deck-controls {
+            margin-top: 44px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 14px;
+            background: rgba(14, 18, 26, 0.86);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 999px;
+            padding: 7px 14px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+        }
+
+        .deck-nav-btn {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            background: rgba(255, 255, 255, 0.06);
+            color: #ffffff;
+            font-size: 1rem;
+            line-height: 1;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+        }
+
+            .deck-nav-btn:hover {
+                background: rgba(245, 158, 11, 0.22);
+                border-color: var(--accent-color);
+                transform: scale(1.08);
+            }
+
+        .deck-dots {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .deck-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 999px;
+            border: none;
+            background: rgba(255, 255, 255, 0.24);
+            cursor: pointer;
+            padding: 0;
+            transition: width 0.28s ease, background-color 0.28s ease, box-shadow 0.28s ease;
+        }
+
+            .deck-dot.active {
+                width: 24px;
+                background: var(--accent-color);
+                box-shadow: 0 0 10px var(--accent-glow);
+            }
+
+        #mini-games .deck-dot.active {
+            background: var(--arcade-green);
+            box-shadow: 0 0 10px rgba(16, 185, 129, 0.5);
+        }
+
+        #mini-games .deck-nav-btn:hover {
+            background: rgba(16, 185, 129, 0.24);
+            border-color: var(--arcade-green);
+        }
+
+        .deck-counter {
+            font-family: 'Rajdhani', sans-serif;
+            font-weight: 700;
+            font-size: 0.92rem;
+            letter-spacing: 1.5px;
+            color: var(--text-muted);
+            min-width: 38px;
+        }
+
+        .deck-hint {
+            margin-top: 10px;
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 0.85rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: rgba(156, 163, 175, 0.72);
+        }
 
         /* --- Status Badges --- */
         .status-badge {
             font-family: 'Rajdhani', sans-serif;
-            font-size: 0.85rem;
+            font-size: 0.82rem;
             font-weight: 700;
             text-transform: uppercase;
             letter-spacing: 2px;
-            padding: 5px 16px;
+            padding: 4px 15px;
             border-radius: 50px;
-            margin-bottom: 14px;
+            margin-bottom: 12px;
             display: inline-block;
         }
 
@@ -346,9 +540,11 @@
         }
 
         /* --- Uniform Uncropped Image Containers --- */
-        .game-image-container {
+        .game-image-container,
+        .mini-thumb {
             width: 100%;
-            height: 210px;
+            height: 195px;
+            flex-shrink: 0;
             background-color: #040507;
             display: flex;
             align-items: center;
@@ -356,9 +552,11 @@
             overflow: hidden;
             border-bottom: 1px solid rgba(255, 255, 255, 0.06);
             padding: 10px;
+            position: relative;
         }
 
-            .game-image-container img {
+            .game-image-container img,
+            .mini-thumb img {
                 max-width: 100%;
                 max-height: 100%;
                 width: auto;
@@ -366,7 +564,13 @@
                 object-fit: contain;
                 display: block;
                 border-radius: 8px;
+                transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
             }
+
+        .deck-card.is-front:hover .game-image-container img,
+        .deck-card.is-front:hover .mini-thumb img {
+            transform: scale(1.04);
+        }
 
         .neon-banner {
             background: radial-gradient(circle at center, #1b0a33 0%, #06070b 100%);
@@ -387,18 +591,23 @@
 
         .xo-graphic {
             font-family: 'Orbitron', sans-serif;
-            font-size: clamp(2.1rem, 5.5vw, 3.2rem);
+            font-size: clamp(2.1rem, 5.5vw, 3.1rem);
             font-weight: 900;
             letter-spacing: 8px;
             color: #ffffff;
             text-shadow: 0 0 8px #fff, 0 0 20px var(--neon-blue), 0 0 40px var(--neon-blue);
+            transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
         }
 
-            .xo-graphic span.fading-o {
-                color: var(--neon-pink);
-                text-shadow: 0 0 8px #fff, 0 0 20px var(--neon-pink), 0 0 40px var(--neon-pink);
-                animation: fadePulse 2.5s infinite ease-in-out;
-            }
+        .deck-card.is-front:hover .xo-graphic {
+            transform: scale(1.05);
+        }
+
+        .xo-graphic span.fading-o {
+            color: var(--neon-pink);
+            text-shadow: 0 0 8px #fff, 0 0 20px var(--neon-pink), 0 0 40px var(--neon-pink);
+            animation: fadePulse 2.5s infinite ease-in-out;
+        }
 
         @keyframes fadePulse {
             0%, 100% {
@@ -410,85 +619,27 @@
             }
         }
 
-        .game-content {
-            padding: 26px 24px 30px;
+        .game-content,
+        .mini-game-body {
+            padding: 20px 22px 24px;
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: space-between;
-            flex-grow: 1;
+            flex: 1 1 auto;
             width: 100%;
             text-align: center;
         }
 
-            .game-content p {
-                font-size: 0.98rem;
+            .game-content p,
+            .mini-game-desc {
+                font-size: 0.95rem;
+                line-height: 1.55;
                 color: var(--text-muted);
-                margin: 0 auto 22px;
-                max-width: 340px;
+                margin: 0 auto 16px;
+                max-width: 330px;
                 text-align: center;
             }
-
-        /* --- Mini Games Grid --- */
-        .mini-games-grid {
-            display: grid;
-            grid-template-columns: repeat(2, minmax(280px, 1fr));
-            gap: 32px;
-            width: 100%;
-            max-width: 860px;
-        }
-
-        .mini-game-card {
-            background: var(--card-bg);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            border-radius: 20px;
-            border: 1px solid var(--card-border);
-            overflow: hidden;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.6);
-            transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
-        }
-
-            .mini-game-card:hover {
-                transform: translateY(-7px);
-                border-color: rgba(16, 185, 129, 0.5);
-                box-shadow: 0 15px 35px rgba(16, 185, 129, 0.16);
-            }
-
-        .mini-thumb {
-            width: 100%;
-            height: 210px;
-            background: #040507;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-            padding: 10px;
-            position: relative;
-        }
-
-            .mini-thumb img {
-                max-width: 100%;
-                max-height: 100%;
-                width: auto;
-                height: auto;
-                object-fit: contain;
-                border-radius: 8px;
-                display: block;
-            }
-
-        .mini-game-body {
-            padding: 26px 24px 30px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: space-between;
-            flex-grow: 1;
-            width: 100%;
-        }
 
         .mini-card-meta {
             display: flex;
@@ -496,7 +647,7 @@
             justify-content: center;
             gap: 10px;
             flex-wrap: wrap;
-            margin-bottom: 14px;
+            margin-bottom: 12px;
         }
 
             .mini-card-meta .status-badge {
@@ -509,13 +660,13 @@
             justify-content: center;
             gap: 6px;
             font-family: 'Rajdhani', sans-serif;
-            font-size: 0.92rem;
+            font-size: 0.9rem;
             font-weight: 700;
             letter-spacing: 1px;
             color: #e5e7eb;
             background: rgba(255, 255, 255, 0.06);
             border: 1px solid rgba(255, 255, 255, 0.14);
-            padding: 4px 12px;
+            padding: 3px 12px;
             border-radius: 50px;
             line-height: 1.2;
         }
@@ -527,22 +678,52 @@
                 flex-shrink: 0;
             }
 
+        /* --- Title Typography --- */
+        .standard-title,
         .mini-game-title {
             font-family: 'Orbitron', sans-serif;
             color: #ffffff;
-            font-size: clamp(1.2rem, 2.5vw, 1.45rem);
-            line-height: 1.35;
+            font-size: clamp(1.1rem, 2.5vw, 1.38rem);
+            line-height: 1.3;
             margin-bottom: 10px;
-            letter-spacing: 1.5px;
             text-transform: uppercase;
+            letter-spacing: 1.5px;
+            text-align: center;
         }
 
-        .mini-game-desc {
-            color: var(--text-muted);
-            font-size: 0.98rem;
-            margin: 0 auto 22px;
-            max-width: 340px;
+        /* --- Buttons --- */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            font-family: 'Rajdhani', sans-serif;
+            background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+            color: #000000;
+            padding: 12px 26px;
+            text-decoration: none;
+            border-radius: 10px;
+            font-weight: 700;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 1rem;
+            box-shadow: 0 4px 20px rgba(245, 158, 11, 0.3);
         }
+
+            .btn:hover {
+                background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
+                box-shadow: 0 6px 28px rgba(245, 158, 11, 0.6);
+                transform: translateY(-2px);
+            }
+
+            .btn.disabled {
+                background: #1f2937;
+                color: #6b7280;
+                box-shadow: none;
+                pointer-events: none;
+                border: 1px solid #374151;
+            }
 
         .btn-play {
             display: inline-flex;
@@ -682,52 +863,6 @@
             color: var(--text-muted);
             font-size: 1rem;
         }
-
-        /* --- Title Typography (Matched to Mini Games) --- */
-        .standard-title {
-            font-family: 'Orbitron', sans-serif;
-            color: #ffffff;
-            font-size: clamp(1.2rem, 2.5vw, 1.45rem);
-            line-height: 1.35;
-            margin-bottom: 10px;
-            text-transform: uppercase;
-            letter-spacing: 1.5px;
-            text-align: center;
-        }
-
-        /* --- Buttons --- */
-        .btn {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 10px;
-            font-family: 'Rajdhani', sans-serif;
-            background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
-            color: #000000;
-            padding: 12px 28px;
-            text-decoration: none;
-            border-radius: 10px;
-            font-weight: 700;
-            transition: all 0.3s ease;
-            text-transform: uppercase;
-            letter-spacing: 2px;
-            font-size: 1.02rem;
-            box-shadow: 0 4px 20px rgba(245, 158, 11, 0.3);
-        }
-
-            .btn:hover {
-                background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
-                box-shadow: 0 6px 28px rgba(245, 158, 11, 0.6);
-                transform: translateY(-2px);
-            }
-
-            .btn.disabled {
-                background: #1f2937;
-                color: #6b7280;
-                box-shadow: none;
-                pointer-events: none;
-                border: 1px solid #374151;
-            }
 
         /* --- Contact & Studio Links Section --- */
         .contact-box {
@@ -870,6 +1005,90 @@
             text-align: center;
         }
 
+        /* --- Reduced Motion Fallback (Clean Grid) --- */
+        @media (prefers-reduced-motion: reduce) {
+            .js-enabled .fade-card {
+                opacity: 1 !important;
+                transform: none !important;
+                filter: none !important;
+                transition: none !important;
+            }
+
+            .deck-scroll-track {
+                height: auto !important;
+            }
+
+            .deck-sticky-stage {
+                position: static;
+                min-height: auto;
+                padding: 20px 0;
+            }
+
+            .deck-stack {
+                height: auto;
+                width: 100%;
+                max-width: 860px;
+                display: flex;
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 28px;
+            }
+
+            .deck-card {
+                position: relative;
+                width: calc(50% - 14px);
+                min-width: 280px;
+                max-width: 414px;
+                height: auto;
+                transform: none !important;
+                opacity: 1 !important;
+                filter: none !important;
+                pointer-events: auto;
+                cursor: default !important;
+            }
+
+                .deck-card a,
+                .deck-card button {
+                    pointer-events: auto !important;
+                }
+
+            .deck-controls,
+            .deck-hint {
+                display: none;
+            }
+        }
+
+        /* --- Short Desktop / Laptop Viewport Fit --- */
+        @media (max-height: 740px) {
+            .deck-sticky-stage {
+                padding-top: 72px;
+                padding-bottom: 16px;
+            }
+
+                .deck-sticky-stage h2 {
+                    margin-bottom: 16px;
+                    padding-bottom: 10px;
+                }
+
+            .deck-stack {
+                height: 440px;
+            }
+
+            .game-image-container,
+            .mini-thumb {
+                height: 162px;
+            }
+
+            .game-content,
+            .mini-game-body {
+                padding: 16px 20px 20px;
+            }
+
+            .deck-controls {
+                margin-top: 30px;
+            }
+        }
+
         /* --- Responsive Mobile & Tablet Adjustments --- */
         @media (max-width: 768px) {
             nav {
@@ -894,19 +1113,15 @@
                 margin-bottom: 65px;
             }
 
-            .game-list {
-                gap: 32px;
-                max-width: 480px;
+            .deck-stack {
+                width: min(76vw, 350px);
+                max-width: 350px;
+                height: 470px;
             }
 
-            .game-card {
-                width: 100%;
-                max-width: 100%;
-            }
-
-            .mini-games-grid {
-                grid-template-columns: 1fr;
-                max-width: 480px;
+            .game-image-container,
+            .mini-thumb {
+                height: 175px;
             }
 
             .connect-btn {
@@ -951,14 +1166,31 @@
                     letter-spacing: 1px;
                 }
 
+            .deck-stack {
+                width: min(74vw, 305px);
+                height: 450px;
+            }
+
             .game-image-container,
             .mini-thumb {
-                height: 185px;
+                height: 158px;
             }
+
+            .game-content,
+            .mini-game-body {
+                padding: 16px 16px 20px;
+            }
+
+                .game-content p,
+                .mini-game-desc {
+                    font-size: 0.9rem;
+                    margin-bottom: 14px;
+                }
 
             .btn, .btn-play {
                 width: 100%;
-                padding: 14px 20px;
+                padding: 12px 16px;
+                font-size: 0.96rem;
             }
 
             .connect-grid {
@@ -1001,143 +1233,166 @@
         <!-- About Section -->
         <section id="about">
             <h2>About Us</h2>
-            <div class="intro-card">
+            <div class="intro-card fade-card">
                 <p class="intro-text">
                     Welcome to Zero Origin Studio. We are an independent game development studio driven by creativity and a passion for crafting immersive, engaging, and high-quality gaming experiences. From the initial spark of an idea to the final polished release, our mission is to build games with tight mechanics and memorable moments that captivate players everywhere.
                 </p>
             </div>
         </section>
 
-        <!-- Games Portfolio Section -->
-        <section id="games">
-            <h2>Our Games</h2>
+        <!-- Games Portfolio Section (Handheld Fanned Deck) -->
+        <section id="games" class="deck-section">
+            <div class="deck-scroll-track" data-deck>
+                <div class="deck-sticky-stage">
+                    <h2>Our Games</h2>
 
-            <div class="game-list">
-                <!-- Game 1: Tic Tac Toe: Fading Edition -->
-                <div class="game-card featured-neon">
-                    <div class="game-image-container neon-banner">
-                        <div class="xo-graphic">X / <span class="fading-o">O</span></div>
-                    </div>
-                    <div class="game-content">
-                        <div>
-                            <span class="status-badge badge-live">Available Now</span>
-                            <h3 class="standard-title">Tic Tac Toe:<br>Fading Edition</h3>
-                            <p>A fresh, strategic twist on the classic digital board game. Outsmart your opponent and plan your moves carefully before your older marks fade away into the void.</p>
+                    <div class="deck-stack">
+                        <!-- Game 1: Tic Tac Toe: Fading Edition -->
+                        <div class="deck-card game-card featured-neon is-front">
+                            <div class="game-image-container neon-banner">
+                                <div class="xo-graphic">X / <span class="fading-o">O</span></div>
+                            </div>
+                            <div class="game-content">
+                                <div>
+                                    <span class="status-badge badge-live">Available Now</span>
+                                    <h3 class="standard-title">Tic Tac Toe:<br>Fading Edition</h3>
+                                    <p>A fresh, strategic twist on the classic digital board game. Outsmart your opponent and plan your moves carefully before your older marks fade away into the void.</p>
+                                </div>
+                                <a href="https://play.google.com/store/apps/details?id=com.zeroorigin.fading_Tic_Tac_Toe" class="btn" target="_blank" rel="noopener noreferrer">
+                                    Get it on Google Play
+                                </a>
+                            </div>
                         </div>
-                        <a href="https://play.google.com/store/apps/details?id=com.zeroorigin.fading_Tic_Tac_Toe" class="btn" target="_blank" rel="noopener noreferrer">
-                            Get it on Google Play
-                        </a>
-                    </div>
-                </div>
 
-                <!-- Game 2: Grid Roulette -->
-                <div class="game-card upcoming-card">
-                    <div class="game-image-container">
-                        <img src="https://drive.google.com/thumbnail?id=1-CDpQaBhdYAomYu8S5jCcOKjWrDajBOF&sz=w1200"
-                             onerror="this.onerror=null; this.src='https://lh3.googleusercontent.com/d/1-CDpQaBhdYAomYu8S5jCcOKjWrDajBOF';"
-                             referrerpolicy="no-referrer"
-                             alt="Grid Roulette Banner">
-                    </div>
-                    <div class="game-content">
-                        <div>
-                            <span class="status-badge badge-live">Available Now</span>
-                            <h3 class="standard-title">Grid Roulette</h3>
-                            <p>Take your chances on the grid. A high-stakes, fast-paced card game blending strategy, risk, and tense decision-making.</p>
+                        <!-- Game 2: Grid Roulette -->
+                        <div class="deck-card game-card upcoming-card">
+                            <div class="game-image-container">
+                                <img src="https://drive.google.com/thumbnail?id=1-CDpQaBhdYAomYu8S5jCcOKjWrDajBOF&sz=w1200"
+                                     onerror="this.onerror=null; this.src='https://lh3.googleusercontent.com/d/1-CDpQaBhdYAomYu8S5jCcOKjWrDajBOF';"
+                                     referrerpolicy="no-referrer"
+                                     alt="Grid Roulette Banner">
+                            </div>
+                            <div class="game-content">
+                                <div>
+                                    <span class="status-badge badge-live">Available Now</span>
+                                    <h3 class="standard-title">Grid Roulette</h3>
+                                    <p>Take your chances on the grid. A high-stakes, fast-paced card game blending strategy, risk, and tense decision-making.</p>
+                                </div>
+                                <a href="https://play.google.com/store/apps/details?id=com.GridRoulette&amp;pcampaignid=web_share" class="btn" target="_blank" rel="noopener noreferrer">
+                                    Get it on Google Play
+                                </a>
+                            </div>
                         </div>
-                        <a href="https://play.google.com/store/apps/details?id=com.GridRoulette&amp;pcampaignid=web_share" class="btn" target="_blank" rel="noopener noreferrer">
-                            Get it on Google Play
-                        </a>
-                    </div>
-                </div>
 
-                <!-- Game 3: Lil' Survivor -->
-                <div class="game-card upcoming-card">
-                    <div class="game-image-container dungeon-banner">
-                        <img src="https://drive.google.com/thumbnail?id=1h2Hm0eZ4Fk3Qz_BYPJnaDR70LmTZp3hI&sz=w1000"
-                             onerror="this.onerror=null; this.src='https://lh3.googleusercontent.com/d/1h2Hm0eZ4Fk3Qz_BYPJnaDR70LmTZp3hI';"
-                             referrerpolicy="no-referrer"
-                             alt="Lil' Survivor Icon">
-                    </div>
-                    <div class="game-content">
-                        <div>
-                            <span class="status-badge badge-upcoming">In Development</span>
-                            <h3 class="standard-title">Lil' Survivor</h3>
-                            <p>One tiny hero vs. endless skeleton hordes. Dodge, upgrade, and survive!</p>
+                        <!-- Game 3: Lil' Survivor -->
+                        <div class="deck-card game-card upcoming-card">
+                            <div class="game-image-container dungeon-banner">
+                                <img src="https://drive.google.com/thumbnail?id=1h2Hm0eZ4Fk3Qz_BYPJnaDR70LmTZp3hI&sz=w1000"
+                                     onerror="this.onerror=null; this.src='https://lh3.googleusercontent.com/d/1h2Hm0eZ4Fk3Qz_BYPJnaDR70LmTZp3hI';"
+                                     referrerpolicy="no-referrer"
+                                     alt="Lil' Survivor Icon">
+                            </div>
+                            <div class="game-content">
+                                <div>
+                                    <span class="status-badge badge-upcoming">In Development</span>
+                                    <h3 class="standard-title">Lil' Survivor</h3>
+                                    <p>One tiny hero vs. endless skeleton hordes. Dodge, upgrade, and survive!</p>
+                                </div>
+                                <a href="#" class="btn disabled">Coming Soon</a>
+                            </div>
                         </div>
-                        <a href="#" class="btn disabled">Coming Soon</a>
                     </div>
+
+                    <div class="deck-controls" aria-label="Our Games Deck Controls">
+                        <button type="button" class="deck-nav-btn deck-prev" aria-label="Previous game">‹</button>
+                        <div class="deck-dots"></div>
+                        <span class="deck-counter">1 / 3</span>
+                        <button type="button" class="deck-nav-btn deck-next" aria-label="Draw next game">›</button>
+                    </div>
+                    <p class="deck-hint">Scroll or tap a card to draw ↓</p>
                 </div>
             </div>
         </section>
 
-        <!-- Playable Web Mini Games Section -->
-        <section id="mini-games">
-            <h2>Mini Games</h2>
-            <div class="mini-games-grid">
+        <!-- Playable Web Mini Games Section (Handheld Fanned Deck) -->
+        <section id="mini-games" class="deck-section">
+            <div class="deck-scroll-track" data-deck>
+                <div class="deck-sticky-stage">
+                    <h2>Mini Games</h2>
 
-                <!-- Mini Game 1: Cursed Floor -->
-                <div class="mini-game-card">
-                    <div class="mini-thumb">
-                        <img src="https://drive.google.com/thumbnail?id=1byxNTXhP3DXAgeY87mXfNjnPhVgKGDxO&sz=w1000"
-                             onerror="this.onerror=null; this.src='https://lh3.googleusercontent.com/d/1byxNTXhP3DXAgeY87mXfNjnPhVgKGDxO';"
-                             referrerpolicy="no-referrer"
-                             alt="Cursed Floor Thumbnail">
-                    </div>
-                    <div class="mini-game-body">
-                        <div>
-                            <div class="mini-card-meta">
-                                <span class="status-badge badge-web">Play in Browser</span>
-                                <span class="player-counter" title="Total Plays">
-                                    <svg viewBox="0 0 24 24" aria-hidden="true">
-                                        <path d="M12 12c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm0 2c-3.33 0-10 1.67-10 5v2h20v-2c0-3.33-6.67-5-10-5z" />
-                                    </svg>
-                                    <span class="play-count" data-game-key="cursed-floor">0</span>
-                                </span>
+                    <div class="deck-stack">
+                        <!-- Mini Game 1: Cursed Floor -->
+                        <div class="deck-card mini-game-card is-front">
+                            <div class="mini-thumb">
+                                <img src="https://drive.google.com/thumbnail?id=1byxNTXhP3DXAgeY87mXfNjnPhVgKGDxO&sz=w1000"
+                                     onerror="this.onerror=null; this.src='https://lh3.googleusercontent.com/d/1byxNTXhP3DXAgeY87mXfNjnPhVgKGDxO';"
+                                     referrerpolicy="no-referrer"
+                                     alt="Cursed Floor Thumbnail">
                             </div>
-                            <h3 class="mini-game-title">Cursed Floor</h3>
-                            <p class="mini-game-desc">Dodge hazards and survive shifting floor dangers in a fast-paced arcade run.</p>
-                        </div>
-                        <button class="btn-play" data-game-key="cursed-floor" data-game-title="Cursed Floor" data-game-url="games/cursed-floor/index.html" onclick="openGameModal(this)">
-                            ▶ Play
-                        </button>
-                    </div>
-                </div>
-
-                <!-- Mini Game 2: Chromatic Fall -->
-                <div class="mini-game-card">
-                    <div class="mini-thumb">
-                        <img src="https://drive.google.com/thumbnail?id=1fcK7tQIZiS5lzfq-Y7P39lZ6rll_jFVi&sz=w1000"
-                             onerror="this.onerror=null; this.src='https://lh3.googleusercontent.com/d/1fcK7tQIZiS5lzfq-Y7P39lZ6rll_jFVi';"
-                             referrerpolicy="no-referrer"
-                             alt="Chromatic Fall Thumbnail">
-                    </div>
-                    <div class="mini-game-body">
-                        <div>
-                            <div class="mini-card-meta">
-                                <span class="status-badge badge-web">Play in Browser</span>
-                                <span class="player-counter" title="Total Plays">
-                                    <svg viewBox="0 0 24 24" aria-hidden="true">
-                                        <path d="M12 12c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm0 2c-3.33 0-10 1.67-10 5v2h20v-2c0-3.33-6.67-5-10-5z" />
-                                    </svg>
-                                    <span class="play-count" data-game-key="chromatic-fall">0</span>
-                                </span>
+                            <div class="mini-game-body">
+                                <div>
+                                    <div class="mini-card-meta">
+                                        <span class="status-badge badge-web">Play in Browser</span>
+                                        <span class="player-counter" title="Total Plays">
+                                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                                <path d="M12 12c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm0 2c-3.33 0-10 1.67-10 5v2h20v-2c0-3.33-6.67-5-10-5z" />
+                                            </svg>
+                                            <span class="play-count" data-game-key="cursed-floor">0</span>
+                                        </span>
+                                    </div>
+                                    <h3 class="mini-game-title">Cursed Floor</h3>
+                                    <p class="mini-game-desc">Dodge hazards and survive shifting floor dangers in a fast-paced arcade run.</p>
+                                </div>
+                                <button class="btn-play" data-game-key="cursed-floor" data-game-title="Cursed Floor" data-game-url="games/cursed-floor/index.html" onclick="openGameModal(this)">
+                                    ▶ Play
+                                </button>
                             </div>
-                            <h3 class="mini-game-title">Chromatic Fall</h3>
-                            <p class="mini-game-desc">Match colors and shapes across lanes as the speed ramps up in this quick arcade challenge.</p>
                         </div>
-                        <button class="btn-play" data-game-key="chromatic-fall" data-game-title="Chromatic Fall" data-game-url="games/chromatic-fall/index.html" onclick="openGameModal(this)">
-                            ▶ Play
-                        </button>
-                    </div>
-                </div>
 
+                        <!-- Mini Game 2: Chromatic Fall -->
+                        <div class="deck-card mini-game-card">
+                            <div class="mini-thumb">
+                                <img src="https://drive.google.com/thumbnail?id=1fcK7tQIZiS5lzfq-Y7P39lZ6rll_jFVi&sz=w1000"
+                                     onerror="this.onerror=null; this.src='https://lh3.googleusercontent.com/d/1fcK7tQIZiS5lzfq-Y7P39lZ6rll_jFVi';"
+                                     referrerpolicy="no-referrer"
+                                     alt="Chromatic Fall Thumbnail">
+                            </div>
+                            <div class="mini-game-body">
+                                <div>
+                                    <div class="mini-card-meta">
+                                        <span class="status-badge badge-web">Play in Browser</span>
+                                        <span class="player-counter" title="Total Plays">
+                                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                                <path d="M12 12c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm0 2c-3.33 0-10 1.67-10 5v2h20v-2c0-3.33-6.67-5-10-5z" />
+                                            </svg>
+                                            <span class="play-count" data-game-key="chromatic-fall">0</span>
+                                        </span>
+                                    </div>
+                                    <h3 class="mini-game-title">Chromatic Fall</h3>
+                                    <p class="mini-game-desc">Match colors and shapes across lanes as the speed ramps up in this quick arcade challenge.</p>
+                                </div>
+                                <button class="btn-play" data-game-key="chromatic-fall" data-game-title="Chromatic Fall" data-game-url="games/chromatic-fall/index.html" onclick="openGameModal(this)">
+                                    ▶ Play
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="deck-controls" aria-label="Mini Games Deck Controls">
+                        <button type="button" class="deck-nav-btn deck-prev" aria-label="Previous mini game">‹</button>
+                        <div class="deck-dots"></div>
+                        <span class="deck-counter">1 / 2</span>
+                        <button type="button" class="deck-nav-btn deck-next" aria-label="Draw next mini game">›</button>
+                    </div>
+                    <p class="deck-hint">Scroll or tap a card to draw ↓</p>
+                </div>
             </div>
         </section>
 
         <!-- Contact & Social Media Section -->
         <section id="contact">
             <h2>Get In Touch</h2>
-            <div class="contact-box">
+            <div class="contact-box fade-card">
                 <p style="color: var(--text-color); font-size: 1.15rem;">Interested in our projects, press inquiries, or want to collaborate?</p>
                 <a href="mailto:zerooriginstudios00@gmail.com" class="contact-email">zerooriginstudios00@gmail.com</a>
 
@@ -1200,68 +1455,393 @@
     </footer>
 
     <script>
-        /* --- Active Navigation Tab Highlighting --- */
-        const navLinks = document.querySelectorAll('nav a');
-        const sections = Array.from(document.querySelectorAll('section[id]'));
+        /* --- Handheld Fanned Card Deck + Instant Tab Navigation --- */
+        (function initPageNavigationAndDecks() {
+            const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            const navLinks = Array.from(document.querySelectorAll('nav a'));
+            const sections = Array.from(document.querySelectorAll('section[id]'));
+            const tracks = Array.from(document.querySelectorAll('.deck-scroll-track[data-deck]'));
 
-        function setActiveLink(sectionId) {
-            navLinks.forEach((link) => {
-                const isMatch = link.getAttribute('href') === `#${sectionId}`;
-                link.classList.toggle('active', isMatch);
-                if (isMatch) {
-                    link.setAttribute('aria-current', 'page');
-                } else {
-                    link.removeAttribute('aria-current');
+            const STEP_VH = 72;
+            const DWELL_EDGE = 0.08;
+
+            const easeOutCubic = (x) => 1 - Math.pow(1 - x, 3);
+            const easeInOutCubic = (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+            const lerp = (a, b, t) => a + (b - a) * t;
+
+            let decks = [];
+
+            function scrollToCard(deck, targetIdx) {
+                if (deck.count <= 1) return;
+                const trackTop = deck.track.getBoundingClientRect().top + window.scrollY;
+                const maxScroll = Math.max(1, deck.track.offsetHeight - window.innerHeight);
+                const frac = targetIdx / (deck.count - 1);
+                const rawProgress = DWELL_EDGE + frac * (1 - 2 * DWELL_EDGE);
+                window.scrollTo({
+                    top: trackTop + rawProgress * maxScroll,
+                    behavior: 'smooth'
+                });
+            }
+
+            function getFanMetrics(count) {
+                const vw = window.innerWidth;
+                const maxBackSlots = Math.max(1, count - 1);
+
+                if (vw <= 480) {
+                    const rotStep = count === 2 ? 4.4 : 2.9;
+                    const txStep = count === 2 ? 3.5 : 2.0;
+                    const baseX = -Math.min(11, maxBackSlots * (rotStep * 1.45));
+                    return {
+                        rotStep,
+                        txStep,
+                        tyStep: 7,
+                        scaleStep: 0.045,
+                        baseX,
+                        drawOutX: 52,
+                        drawLiftY: -28,
+                        drawRot: -11
+                    };
                 }
-            });
-        }
 
-        function updateActiveNav() {
-            const scrollY = window.scrollY;
-            const windowHeight = window.innerHeight;
-            const docHeight = document.documentElement.scrollHeight;
+                if (vw <= 768) {
+                    const rotStep = count === 2 ? 6.2 : 4.6;
+                    const txStep = count === 2 ? 4.5 : 3.2;
+                    const baseX = -Math.min(13, maxBackSlots * (rotStep * 1.35));
+                    return {
+                        rotStep,
+                        txStep,
+                        tyStep: 8,
+                        scaleStep: 0.045,
+                        baseX,
+                        drawOutX: 62,
+                        drawLiftY: -26,
+                        drawRot: -12
+                    };
+                }
 
-            if (!sections.length) return;
+                const rotStep = count === 2 ? 8.2 : 7.0;
+                const txStep = count === 2 ? 6.0 : 4.8;
+                const baseX = -Math.min(15, maxBackSlots * 6.8);
+                return {
+                    rotStep,
+                    txStep,
+                    tyStep: 10,
+                    scaleStep: 0.045,
+                    baseX,
+                    drawOutX: 74,
+                    drawLiftY: -24,
+                    drawRot: -13
+                };
+            }
 
-            let currentId = sections[0].id;
+            function getSlotPose(slot, metrics) {
+                return {
+                    tx: metrics.baseX + slot * metrics.txStep,
+                    ty: slot * metrics.tyStep,
+                    scale: 1 - slot * metrics.scaleStep,
+                    rotZ: slot * metrics.rotStep,
+                    opacity: Math.max(0.82, 1 - slot * 0.06),
+                    brightness: Math.max(0.66, 1 - slot * 0.16)
+                };
+            }
 
-            if (scrollY + windowHeight >= docHeight - 40) {
-                currentId = sections[sections.length - 1].id;
+            function sizeTracks() {
+                if (prefersReduced || !decks.length) return;
+                const vh = window.innerHeight;
+                decks.forEach((deck) => {
+                    if (deck.count <= 1) {
+                        deck.track.style.height = 'auto';
+                        return;
+                    }
+                    const extraScroll = (deck.count - 1) * (vh * (STEP_VH / 100));
+                    deck.track.style.height = `${Math.round(vh + extraScroll)}px`;
+                });
+            }
+
+            function updateDecks() {
+                if (prefersReduced || !decks.length) return;
+                const vh = window.innerHeight;
+
+                decks.forEach((deck) => {
+                    const { track, cards, dots, counterEl, count } = deck;
+                    if (count === 0) return;
+
+                    const metrics = getFanMetrics(count);
+                    const rect = track.getBoundingClientRect();
+                    const maxScroll = Math.max(1, track.offsetHeight - vh);
+                    const raw = Math.min(1, Math.max(0, -rect.top / maxScroll));
+
+                    const normalized = Math.min(1, Math.max(0, (raw - DWELL_EDGE) / (1 - 2 * DWELL_EDGE)));
+                    const stepProgress = count > 1 ? normalized * (count - 1) : 0;
+
+                    let baseIdx = Math.floor(stepProgress);
+                    let t = stepProgress - baseIdx;
+                    if (baseIdx >= count - 1) {
+                        baseIdx = count - 1;
+                        t = 0;
+                    }
+
+                    const e = easeInOutCubic(t);
+                    const dominantIdx = t < 0.5 ? baseIdx : (baseIdx + 1) % count;
+                    deck.activeIdx = dominantIdx;
+
+                    const frontPose = getSlotPose(0, metrics);
+                    const backPose = getSlotPose(count - 1, metrics);
+
+                    cards.forEach((card, i) => {
+                        const pos = (i - baseIdx + count) % count;
+                        let tx = 0;
+                        let ty = 0;
+                        let scale = 1;
+                        let rotZ = 0;
+                        let rotY = 0;
+                        let opacity = 1;
+                        let brightness = 1;
+                        let zIndex = count + 5;
+
+                        if (pos === 0 && t > 0) {
+                            const peakX = frontPose.tx - metrics.drawOutX;
+                            const peakY = metrics.drawLiftY;
+                            const peakRot = metrics.drawRot;
+
+                            if (t <= 0.5) {
+                                const u = easeOutCubic(t / 0.5);
+                                tx = lerp(frontPose.tx, peakX, u);
+                                ty = lerp(frontPose.ty, peakY, u);
+                                scale = lerp(1, 0.94, u);
+                                rotZ = lerp(0, peakRot, u);
+                                rotY = lerp(0, 10, u);
+                                opacity = lerp(1, 0.95, u);
+                                brightness = 1;
+                                zIndex = count + 20;
+                            } else {
+                                const u = easeInOutCubic((t - 0.5) / 0.5);
+                                tx = lerp(peakX, backPose.tx, u);
+                                ty = lerp(peakY, backPose.ty, u);
+                                scale = lerp(0.94, backPose.scale, u);
+                                rotZ = lerp(peakRot, backPose.rotZ, u);
+                                rotY = lerp(10, 0, u);
+                                opacity = lerp(0.95, backPose.opacity, u);
+                                brightness = lerp(1, backPose.brightness, u);
+                                zIndex = 1;
+                            }
+                        } else {
+                            const currentSlot = pos > 0 ? pos - e : 0;
+                            const pose = getSlotPose(currentSlot, metrics);
+                            tx = pose.tx;
+                            ty = pose.ty;
+                            scale = pose.scale;
+                            rotZ = pose.rotZ;
+                            rotY = 0;
+                            opacity = pose.opacity;
+                            brightness = pose.brightness;
+                            zIndex = (count - pos) + 5;
+                        }
+
+                        card.style.zIndex = String(zIndex);
+                        card.style.opacity = opacity.toFixed(3);
+                        card.style.filter = `brightness(${brightness.toFixed(3)})`;
+                        card.style.transform = `translate3d(${tx.toFixed(2)}%, ${ty.toFixed(1)}px, 0) scale(${scale.toFixed(4)}) rotateZ(${rotZ.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg)`;
+                        card.classList.toggle('is-front', i === dominantIdx);
+                    });
+
+                    dots.forEach((dot, idx) => dot.classList.toggle('active', idx === dominantIdx));
+                    if (counterEl) {
+                        counterEl.textContent = `${dominantIdx + 1} / ${count}`;
+                    }
+                });
+            }
+
+            if (tracks.length && !prefersReduced) {
+                decks = tracks.map((track) => {
+                    const cards = Array.from(track.querySelectorAll('.deck-card'));
+                    const dotsWrap = track.querySelector('.deck-dots');
+                    const counterEl = track.querySelector('.deck-counter');
+                    const prevBtn = track.querySelector('.deck-prev');
+                    const nextBtn = track.querySelector('.deck-next');
+                    const count = cards.length;
+                    const dots = [];
+
+                    const deck = { track, cards, dots, counterEl, count, activeIdx: 0 };
+
+                    if (dotsWrap) {
+                        dotsWrap.innerHTML = '';
+                        cards.forEach((_, idx) => {
+                            const dot = document.createElement('button');
+                            dot.type = 'button';
+                            dot.className = 'deck-dot' + (idx === 0 ? ' active' : '');
+                            dot.setAttribute('aria-label', `Show card ${idx + 1}`);
+                            dot.addEventListener('click', () => scrollToCard(deck, idx));
+                            dotsWrap.appendChild(dot);
+                            dots.push(dot);
+                        });
+                    }
+
+                    cards.forEach((card, idx) => {
+                        card.addEventListener('click', () => {
+                            if (!card.classList.contains('is-front')) {
+                                scrollToCard(deck, idx);
+                            }
+                        });
+                    });
+
+                    if (prevBtn) {
+                        prevBtn.addEventListener('click', () => {
+                            scrollToCard(deck, (deck.activeIdx - 1 + deck.count) % deck.count);
+                        });
+                    }
+
+                    if (nextBtn) {
+                        nextBtn.addEventListener('click', () => {
+                            scrollToCard(deck, (deck.activeIdx + 1) % deck.count);
+                        });
+                    }
+
+                    return deck;
+                });
+
+                if (window.matchMedia('(pointer: fine)').matches) {
+                    document.querySelectorAll('.deck-card').forEach((card) => {
+                        card.addEventListener('mousemove', (e) => {
+                            const rect = card.getBoundingClientRect();
+                            card.style.setProperty('--mouse-x', `${e.clientX - rect.left}px`);
+                            card.style.setProperty('--mouse-y', `${e.clientY - rect.top}px`);
+                        }, { passive: true });
+                    });
+                }
             } else {
-                const offset = 160;
-                for (const section of sections) {
-                    if (scrollY >= section.offsetTop - offset) {
-                        currentId = section.id;
+                document.querySelectorAll('.deck-card').forEach((card) => card.classList.add('is-front'));
+            }
+
+            /* --- Active Tab Highlighting --- */
+            function setActiveLink(sectionId) {
+                navLinks.forEach((link) => {
+                    const isMatch = link.getAttribute('href') === `#${sectionId}`;
+                    link.classList.toggle('active', isMatch);
+                    if (isMatch) {
+                        link.setAttribute('aria-current', 'page');
+                    } else {
+                        link.removeAttribute('aria-current');
+                    }
+                });
+            }
+
+            function updateActiveNav() {
+                if (!sections.length) return;
+
+                const scrollY = window.scrollY;
+                const vh = window.innerHeight;
+                const docHeight = document.documentElement.scrollHeight;
+                const triggerY = Math.max(110, Math.min(180, Math.round(vh * 0.25)));
+
+                let currentId = sections[0].id;
+
+                if (scrollY + vh >= docHeight - 25) {
+                    currentId = sections[sections.length - 1].id;
+                } else {
+                    for (const section of sections) {
+                        const rect = section.getBoundingClientRect();
+                        if (rect.top <= triggerY) {
+                            currentId = section.id;
+                        }
                     }
                 }
+
+                setActiveLink(currentId);
             }
 
-            setActiveLink(currentId);
-        }
+            /* --- Instant Tab Switching (No Card-Draw Effect or Delay) --- */
+            navLinks.forEach((link) => {
+                link.addEventListener('click', (e) => {
+                    const href = link.getAttribute('href') || '';
+                    if (!href.startsWith('#')) return;
 
-        navLinks.forEach((link) => {
-            link.addEventListener('click', () => {
-                const targetId = link.getAttribute('href').slice(1);
-                if (targetId) {
+                    const targetId = href.slice(1);
+                    const targetEl = document.getElementById(targetId);
+                    if (!targetEl) return;
+
+                    e.preventDefault();
+                    link.blur();
+
+                    // Reveal target fade-cards immediately without fade-in delay
+                    targetEl.querySelectorAll('.fade-card').forEach((card) => {
+                        card.style.transition = 'none';
+                        card.classList.add('is-drawn');
+                        window.requestAnimationFrame(() => {
+                            card.style.transition = '';
+                        });
+                    });
+
+                    const isDeck = targetEl.classList.contains('deck-section');
+                    const offset = isDeck ? 0 : 95;
+                    const targetTop = Math.max(0, Math.round(targetEl.getBoundingClientRect().top + window.scrollY - offset));
+
+                    // Jump instantly without scrolling through intermediate card decks
+                    window.scrollTo(0, targetTop);
+
+                    // Snap deck cards and active tab state immediately
+                    updateDecks();
                     setActiveLink(targetId);
-                }
-            });
-        });
 
-        let scrollTicking = false;
-        window.addEventListener('scroll', () => {
-            if (!scrollTicking) {
-                window.requestAnimationFrame(() => {
-                    updateActiveNav();
-                    scrollTicking = false;
+                    if (history.replaceState) {
+                        history.replaceState(null, '', `#${targetId}`);
+                    }
                 });
-                scrollTicking = true;
-            }
-        }, { passive: true });
+            });
 
-        window.addEventListener('resize', updateActiveNav, { passive: true });
-        window.addEventListener('load', updateActiveNav);
-        updateActiveNav();
+            /* --- Unified Scroll & Resize Sync --- */
+            let framePending = false;
+            function requestSync() {
+                if (!framePending) {
+                    window.requestAnimationFrame(() => {
+                        updateDecks();
+                        updateActiveNav();
+                        framePending = false;
+                    });
+                    framePending = true;
+                }
+            }
+
+            sizeTracks();
+            updateDecks();
+            updateActiveNav();
+
+            window.addEventListener('scroll', requestSync, { passive: true });
+            window.addEventListener('resize', () => {
+                sizeTracks();
+                requestSync();
+            }, { passive: true });
+            window.addEventListener('load', () => {
+                sizeTracks();
+                updateDecks();
+                updateActiveNav();
+            });
+        })();
+
+        /* --- Section Fade-In Reveal (About & Contact) --- */
+        (function initFadeCards() {
+            const fadeEls = document.querySelectorAll('.fade-card');
+            if (!fadeEls.length) return;
+
+            const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            if (prefersReduced || !('IntersectionObserver' in window)) {
+                fadeEls.forEach((el) => el.classList.add('is-drawn'));
+                return;
+            }
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach((entry) => {
+                    if (!entry.isIntersecting) return;
+                    entry.target.classList.add('is-drawn');
+                    observer.unobserve(entry.target);
+                });
+            }, {
+                threshold: 0.14,
+                rootMargin: '0px 0px -40px 0px'
+            });
+
+            fadeEls.forEach((el) => observer.observe(el));
+        })();
 
         /* --- Global Mini-Game Player Counter (Abacus API + localStorage fallback) --- */
         const COUNTER_NAMESPACE = 'zerooriginstudio.github.io';
