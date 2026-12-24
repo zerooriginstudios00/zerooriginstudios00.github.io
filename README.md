@@ -1,5 +1,5 @@
-# ZeroOrginStudio
-About Us Website
+# Zero Origin Studio
+Official website for Zero Origin Studio — independent mobile and browser games.
 
-Find us On:
-[https://zerooriginstudios00.github.io/ZeroOrginStudio/](https://zerooriginstudios00.github.io/)
+Visit us at:
+[https://zerooriginstudios00.github.io/](https://zerooriginstudios00.github.io/)

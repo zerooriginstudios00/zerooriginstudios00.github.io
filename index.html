@@ -15,14 +15,14 @@
     <meta name="author" content="Zero Origin Studio">
     <meta name="robots" content="index, follow">
     <meta name="theme-color" content="#07080c">
-    <link rel="canonical" href="https://zerooriginstudio.github.io/">
+    <link rel="canonical" href="https://zerooriginstudios00.github.io/">
 
     <!-- Open Graph / Discord / Facebook Preview Card -->
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Zero Origin Studio">
-    <meta property="og:title" content="Zero Origin Studio | Creating Fun Games">
+    <meta property="og:title" content="Zero Origin Studio | Game Development Studio">
     <meta property="og:description" content="Independent game development studio crafting mobile and browser games like Tic Tac Toe: Fading Edition, Grid Roulette, Lil' Survivor, Cursed Floor, and Chromatic Fall.">
-    <meta property="og:url" content="https://zerooriginstudio.github.io/">
+    <meta property="og:url" content="https://zerooriginstudios00.github.io/">
     <meta property="og:image" content="https://lh3.googleusercontent.com/d/1VbSODLOuy398-ugFd8-JRnnBR1ZXoUkh">
     <meta property="og:image:alt" content="Zero Origin Studio Logo">
 
@@ -30,7 +30,7 @@
     <meta name="twitter:card" content="summary">
     <meta name="twitter:site" content="@ZeroOrigin00">
     <meta name="twitter:creator" content="@ZeroOrigin00">
-    <meta name="twitter:title" content="Zero Origin Studio | Creating Fun Games">
+    <meta name="twitter:title" content="Zero Origin Studio | Game Development Studio">
     <meta name="twitter:description" content="Independent game development studio crafting mobile and browser games like Tic Tac Toe: Fading Edition, Grid Roulette, Lil' Survivor, Cursed Floor, and Chromatic Fall.">
     <meta name="twitter:image" content="https://lh3.googleusercontent.com/d/1VbSODLOuy398-ugFd8-JRnnBR1ZXoUkh">
     <meta name="twitter:image:alt" content="Zero Origin Studio Logo">
@@ -39,16 +39,38 @@
     <script type="application/ld+json">
         {
           "@context": "https://schema.org",
-          "@type": "Organization",
-          "name": "Zero Origin Studio",
-          "url": "https://zerooriginstudio.github.io/",
-          "logo": "https://lh3.googleusercontent.com/d/1VbSODLOuy398-ugFd8-JRnnBR1ZXoUkh",
-          "email": "zerooriginstudios00@gmail.com",
-          "sameAs": [
-            "https://www.youtube.com/@ZeroOriginStudio",
-            "https://x.com/ZeroOrigin00",
-            "https://www.instagram.com/zerooriginstudio/",
-            "https://discord.gg/deGcXk7FK"
+          "@graph": [
+            {
+              "@type": "WebSite",
+              "@id": "https://zerooriginstudios00.github.io/#website",
+              "name": "Zero Origin Studio",
+              "alternateName": [
+                "Zero Origin Studios",
+                "ZeroOriginStudio"
+              ],
+              "url": "https://zerooriginstudios00.github.io/",
+              "publisher": {
+                "@id": "https://zerooriginstudios00.github.io/#organization"
+              }
+            },
+            {
+              "@type": "Organization",
+              "@id": "https://zerooriginstudios00.github.io/#organization",
+              "name": "Zero Origin Studio",
+              "alternateName": [
+                "Zero Origin Studios",
+                "ZeroOriginStudio"
+              ],
+              "url": "https://zerooriginstudios00.github.io/",
+              "logo": "https://lh3.googleusercontent.com/d/1VbSODLOuy398-ugFd8-JRnnBR1ZXoUkh",
+              "email": "zerooriginstudios00@gmail.com",
+              "sameAs": [
+                "https://www.youtube.com/@ZeroOriginStudio",
+                "https://x.com/ZeroOrigin00",
+                "https://www.instagram.com/zerooriginstudio/",
+                "https://discord.gg/deGcXk7FK"
+              ]
+            }
           ]
         }
     </script>
@@ -328,7 +350,7 @@
             position: relative;
             width: 390px;
             max-width: 80vw;
-            height: 490px;
+            height: 530px;
             perspective: 1400px;
             margin: 0 auto;
         }
@@ -621,7 +643,7 @@
 
         .game-content,
         .mini-game-body {
-            padding: 20px 22px 24px;
+            padding: 20px 22px 28px;
             display: flex;
             flex-direction: column;
             align-items: center;
@@ -630,6 +652,11 @@
             width: 100%;
             text-align: center;
         }
+
+            .game-content .btn,
+            .mini-game-body .btn-play {
+                flex-shrink: 0;
+            }
 
             .game-content p,
             .mini-game-desc {
@@ -998,11 +1025,46 @@
             margin-top: auto;
             padding: 35px 20px;
             font-size: 0.9rem;
-            color: #6b7280;
+            color: #9ca3af;
             border-top: 1px solid rgba(255, 255, 255, 0.06);
             background-color: #040507;
             letter-spacing: 1px;
             text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+        }
+
+            footer a {
+                color: var(--accent-color);
+                text-decoration: none;
+                transition: color 0.2s ease, text-shadow 0.2s ease;
+            }
+
+                footer a:hover {
+                    color: #fbbf24;
+                    text-shadow: 0 0 12px var(--accent-glow);
+                }
+
+        .modal-loading {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 24px;
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .game-frame-wrapper iframe {
+            position: relative;
+            z-index: 1;
         }
 
         /* --- Reduced Motion Fallback (Clean Grid) --- */
@@ -1071,17 +1133,17 @@
                 }
 
             .deck-stack {
-                height: 440px;
+                height: 475px;
             }
 
             .game-image-container,
             .mini-thumb {
-                height: 162px;
+                height: 152px;
             }
 
             .game-content,
             .mini-game-body {
-                padding: 16px 20px 20px;
+                padding: 16px 20px 24px;
             }
 
             .deck-controls {
@@ -1116,12 +1178,17 @@
             .deck-stack {
                 width: min(76vw, 350px);
                 max-width: 350px;
-                height: 470px;
+                height: 505px;
             }
 
             .game-image-container,
             .mini-thumb {
-                height: 175px;
+                height: 168px;
+            }
+
+            .game-content,
+            .mini-game-body {
+                padding: 18px 20px 26px;
             }
 
             .connect-btn {
@@ -1168,17 +1235,17 @@
 
             .deck-stack {
                 width: min(74vw, 305px);
-                height: 450px;
+                height: 495px;
             }
 
             .game-image-container,
             .mini-thumb {
-                height: 158px;
+                height: 150px;
             }
 
             .game-content,
             .mini-game-body {
-                padding: 16px 16px 20px;
+                padding: 16px 16px 24px;
             }
 
                 .game-content p,
@@ -1228,14 +1295,14 @@
     </header>
 
     <!-- Main Content -->
-    <div class="container">
+    <main class="container">
 
         <!-- About Section -->
         <section id="about">
             <h2>About Us</h2>
             <div class="intro-card fade-card">
                 <p class="intro-text">
-                    Welcome to Zero Origin Studio. We are an independent game development studio driven by creativity and a passion for crafting immersive, engaging, and high-quality gaming experiences. From the initial spark of an idea to the final polished release, our mission is to build games with tight mechanics and memorable moments that captivate players everywhere.
+                    Zero Origin Studio is an independent game studio building fast, replayable mobile and browser games with Godot. From fresh twists on classic board games to tense arcade runs you can jump into right in your browser, we focus on tight mechanics, quick sessions, and polished play.
                 </p>
             </div>
         </section>
@@ -1247,8 +1314,28 @@
                     <h2>Our Games</h2>
 
                     <div class="deck-stack">
-                        <!-- Game 1: Tic Tac Toe: Fading Edition -->
+                        <!-- Game 1: Lil' Survivor -->
                         <div class="deck-card game-card featured-neon is-front">
+                            <div class="game-image-container dungeon-banner">
+                                <img src="https://drive.google.com/thumbnail?id=1h2Hm0eZ4Fk3Qz_BYPJnaDR70LmTZp3hI&sz=w1000"
+                                     onerror="this.onerror=null; this.src='https://lh3.googleusercontent.com/d/1h2Hm0eZ4Fk3Qz_BYPJnaDR70LmTZp3hI';"
+                                     referrerpolicy="no-referrer"
+                                     alt="Lil' Survivor Icon">
+                            </div>
+                            <div class="game-content">
+                                <div>
+                                    <span class="status-badge badge-live">Available Now</span>
+                                    <h3 class="standard-title">Lil' Survivor</h3>
+                                    <p>One tiny hero vs. endless skeleton hordes. Dodge, upgrade, and survive!</p>
+                                </div>
+                                <a href="https://play.google.com/store/apps/details?id=com.zeroorigin.lilsurvivor" class="btn" target="_blank" rel="noopener noreferrer">
+                                    Get it on Google Play
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- Game 2: Tic Tac Toe: Fading Edition -->
+                        <div class="deck-card game-card featured-neon">
                             <div class="game-image-container neon-banner">
                                 <div class="xo-graphic">X / <span class="fading-o">O</span></div>
                             </div>
@@ -1264,8 +1351,8 @@
                             </div>
                         </div>
 
-                        <!-- Game 2: Grid Roulette -->
-                        <div class="deck-card game-card upcoming-card">
+                        <!-- Game 3: Grid Roulette -->
+                        <div class="deck-card game-card featured-neon">
                             <div class="game-image-container">
                                 <img src="https://drive.google.com/thumbnail?id=1-CDpQaBhdYAomYu8S5jCcOKjWrDajBOF&sz=w1200"
                                      onerror="this.onerror=null; this.src='https://lh3.googleusercontent.com/d/1-CDpQaBhdYAomYu8S5jCcOKjWrDajBOF';"
@@ -1278,27 +1365,9 @@
                                     <h3 class="standard-title">Grid Roulette</h3>
                                     <p>Take your chances on the grid. A high-stakes, fast-paced card game blending strategy, risk, and tense decision-making.</p>
                                 </div>
-                                <a href="https://play.google.com/store/apps/details?id=com.GridRoulette&amp;pcampaignid=web_share" class="btn" target="_blank" rel="noopener noreferrer">
+                                <a href="https://play.google.com/store/apps/details?id=com.GridRoulette" class="btn" target="_blank" rel="noopener noreferrer">
                                     Get it on Google Play
                                 </a>
-                            </div>
-                        </div>
-
-                        <!-- Game 3: Lil' Survivor -->
-                        <div class="deck-card game-card upcoming-card">
-                            <div class="game-image-container dungeon-banner">
-                                <img src="https://drive.google.com/thumbnail?id=1h2Hm0eZ4Fk3Qz_BYPJnaDR70LmTZp3hI&sz=w1000"
-                                     onerror="this.onerror=null; this.src='https://lh3.googleusercontent.com/d/1h2Hm0eZ4Fk3Qz_BYPJnaDR70LmTZp3hI';"
-                                     referrerpolicy="no-referrer"
-                                     alt="Lil' Survivor Icon">
-                            </div>
-                            <div class="game-content">
-                                <div>
-                                    <span class="status-badge badge-upcoming">In Development</span>
-                                    <h3 class="standard-title">Lil' Survivor</h3>
-                                    <p>One tiny hero vs. endless skeleton hordes. Dodge, upgrade, and survive!</p>
-                                </div>
-                                <a href="#" class="btn disabled">Coming Soon</a>
                             </div>
                         </div>
                     </div>
@@ -1433,7 +1502,7 @@
             </div>
         </section>
 
-    </div>
+    </main>
 
     <!-- Web Build Modal Player -->
     <div id="gameModal" class="game-modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
@@ -1442,7 +1511,7 @@
                 <span id="modalTitle" class="game-modal-title">Mini Game</span>
                 <div class="modal-actions">
                     <button id="fullscreenBtn" class="modal-action-btn" onclick="toggleFullscreen()" title="Toggle Fullscreen">⛶ Full</button>
-                    <button class="modal-action-btn close-btn" onclick="closeGameModal()">✕ Close</button>
+                    <button id="closeModalBtn" class="modal-action-btn close-btn" onclick="closeGameModal()">✕ Close</button>
                 </div>
             </div>
             <div id="gameFrameWrapper" class="game-frame-wrapper"></div>
@@ -1451,7 +1520,8 @@
 
     <!-- Footer -->
     <footer>
-        &copy; 2026 Zero Origin Studio. All rights reserved.
+        <div>&copy; 2026 Zero Origin Studio. All rights reserved.</div>
+        <div><a href="privacy.html">Privacy Policy</a></div>
     </footer>
 
     <script>
@@ -1638,11 +1708,23 @@
                             zIndex = (count - pos) + 5;
                         }
 
+                        const isFront = i === dominantIdx;
                         card.style.zIndex = String(zIndex);
                         card.style.opacity = opacity.toFixed(3);
                         card.style.filter = `brightness(${brightness.toFixed(3)})`;
                         card.style.transform = `translate3d(${tx.toFixed(2)}%, ${ty.toFixed(1)}px, 0) scale(${scale.toFixed(4)}) rotateZ(${rotZ.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg)`;
-                        card.classList.toggle('is-front', i === dominantIdx);
+                        card.classList.toggle('is-front', isFront);
+                        card.querySelectorAll('a, button').forEach((el) => {
+                            if (isFront) {
+                                if (!el.disabled) {
+                                    el.removeAttribute('tabindex');
+                                }
+                                el.removeAttribute('aria-hidden');
+                            } else {
+                                el.setAttribute('tabindex', '-1');
+                                el.setAttribute('aria-hidden', 'true');
+                            }
+                        });
                     });
 
                     dots.forEach((dot, idx) => dot.classList.toggle('active', idx === dominantIdx));
@@ -1926,6 +2008,39 @@
         loadPlayCounts();
 
         /* --- Web Mini-Game Modal --- */
+        const countedGamesThisSession = new Set();
+        let lastModalTrigger = null;
+        let activeModalToken = 0;
+
+        function buildMissingFallback(url) {
+            const fallback = document.createElement('div');
+            fallback.className = 'modal-placeholder';
+
+            const heading = document.createElement('p');
+            heading.style.color = '#fff';
+            heading.style.fontWeight = '600';
+            heading.style.marginBottom = '8px';
+            heading.textContent = 'Build Not Found';
+
+            const detail = document.createElement('p');
+            detail.appendChild(document.createTextNode('Make sure the web build is uploaded at '));
+            const code = document.createElement('code');
+            code.style.color = '#34d399';
+            code.textContent = url;
+            detail.appendChild(code);
+            detail.appendChild(document.createTextNode('.'));
+
+            fallback.appendChild(heading);
+            fallback.appendChild(detail);
+            return fallback;
+        }
+
+        function recordSessionPlay(gameKey) {
+            if (!gameKey || countedGamesThisSession.has(gameKey)) return;
+            countedGamesThisSession.add(gameKey);
+            incrementPlayCount(gameKey);
+        }
+
         function openGameModal(btn) {
             const gameKey = btn.getAttribute('data-game-key') || '';
             const title = btn.getAttribute('data-game-title') || 'Mini Game';
@@ -1934,8 +2049,10 @@
             const titleEl = document.getElementById('modalTitle');
             const wrapper = document.getElementById('gameFrameWrapper');
             const fsBtn = document.getElementById('fullscreenBtn');
+            const closeBtn = document.getElementById('closeModalBtn');
 
-            incrementPlayCount(gameKey);
+            lastModalTrigger = btn;
+            const modalToken = ++activeModalToken;
 
             titleEl.textContent = title;
             wrapper.innerHTML = '';
@@ -1944,23 +2061,65 @@
             const canFullscreen = !!(wrapper.requestFullscreen || wrapper.webkitRequestFullscreen);
             fsBtn.style.display = canFullscreen ? 'inline-block' : 'none';
 
+            const loading = document.createElement('div');
+            loading.className = 'modal-loading';
+            const loadingTitle = document.createElement('strong');
+            loadingTitle.style.color = '#ffffff';
+            loadingTitle.textContent = 'Loading game...';
+            const loadingNote = document.createElement('span');
+            loadingNote.textContent = 'First load may take a moment on slower connections.';
+            loading.appendChild(loadingTitle);
+            loading.appendChild(loadingNote);
+
             const iframe = document.createElement('iframe');
-            iframe.src = url;
+            iframe.title = title;
             iframe.allowFullscreen = true;
             iframe.setAttribute('allow', 'autoplay; fullscreen; gamepad');
 
-            const fallback = document.createElement('div');
-            fallback.className = 'modal-placeholder';
-            fallback.innerHTML = `<p style="color:#fff;font-weight:600;margin-bottom:8px;">Build Not Found</p><p>Make sure your web build is uploaded at <code style="color:#34d399;">${url}</code>.</p>`;
+            let buildMissing = false;
 
-            iframe.addEventListener('error', () => {
-                wrapper.innerHTML = '';
-                wrapper.appendChild(fallback);
+            iframe.addEventListener('load', () => {
+                if (modalToken !== activeModalToken || buildMissing) return;
+                loading.remove();
+                recordSessionPlay(gameKey);
             });
 
+            wrapper.appendChild(loading);
             wrapper.appendChild(iframe);
             modal.classList.add('active');
             document.body.style.overflow = 'hidden';
+            if (closeBtn) closeBtn.focus();
+
+            // Verify build exists (catches HTTP 404, which iframe error events do not fire for)
+            const showMissing = () => {
+                if (modalToken !== activeModalToken) return;
+                buildMissing = true;
+                wrapper.innerHTML = '';
+                wrapper.appendChild(buildMissingFallback(url));
+            };
+
+            if (!url) {
+                showMissing();
+                return;
+            }
+
+            if (location.protocol === 'http:' || location.protocol === 'https:') {
+                fetch(url, { method: 'HEAD', cache: 'no-store' })
+                    .then((res) => {
+                        if (modalToken !== activeModalToken) return;
+                        if (!res.ok) {
+                            showMissing();
+                        } else {
+                            iframe.src = url;
+                        }
+                    })
+                    .catch(() => {
+                        if (modalToken !== activeModalToken) return;
+                        iframe.src = url;
+                    });
+            } else {
+                iframe.src = url;
+            }
         }
 
         function toggleFullscreen() {
@@ -1984,6 +2143,8 @@
             const modal = document.getElementById('gameModal');
             const wrapper = document.getElementById('gameFrameWrapper');
 
+            activeModalToken++;
+
             if (document.fullscreenElement && document.exitFullscreen) {
                 document.exitFullscreen().catch(() => { });
             } else if (document.webkitFullscreenElement && document.webkitExitFullscreen) {
@@ -1993,6 +2154,11 @@
             modal.classList.remove('active');
             wrapper.innerHTML = '';
             document.body.style.overflow = '';
+
+            if (lastModalTrigger && typeof lastModalTrigger.focus === 'function') {
+                lastModalTrigger.focus();
+                lastModalTrigger = null;
+            }
         }
 
         document.getElementById('gameModal').addEventListener('click', function (e) {
