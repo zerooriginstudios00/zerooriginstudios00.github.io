@@ -1,0 +1,14 @@
+# Use LF line endings for text files in the repo and on checkout
+* text=auto eol=lf
+
+# Keep Google verification file untouched
+google715aacb516a459bf.html -text
+
+# Binary assets
+*.wasm binary
+*.pck binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.ico binary

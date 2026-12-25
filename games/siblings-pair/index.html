@@ -1,0 +1,3257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<title>Siblings Pair — Cozy Isometric Path Puzzle</title>
+<style>
+  :root {
+    --cream: #fff9ed;
+    --cream-deep: #f6ead2;
+    --wood: #b97f4a;
+    --wood-dark: #7d4e27;
+    --wood-light: #e2b47c;
+    --leaf: #52a452;
+    --leaf-dark: #37793a;
+    --leaf-light: #81cd68;
+    --blue-main: #38a5ff;
+    --blue-dark: #1d73c2;
+    --red-main: #ff625c;
+    --red-dark: #cc3a3a;
+    --gold: #f6b82d;
+    --gold-dark: #c98611;
+    --text-dark: #442c1a;
+    --text-muted: #7c5c42;
+    --shadow-warm: 0 10px 28px rgba(56, 38, 18, 0.22);
+    --shadow-btn: 0 4px 0 rgba(88, 52, 22, 0.35);
+    --radius-lg: 22px;
+    --radius-md: 14px;
+    --radius-sm: 10px;
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 100vw;
+    height: 100dvh;
+    overflow: hidden;
+    font-family: 'Trebuchet MS', 'Nunito', 'Segoe UI', system-ui, -apple-system, sans-serif;
+    color: var(--text-dark);
+    user-select: none;
+    -webkit-user-select: none;
+    background: radial-gradient(circle at 22% 16%, #eefad8 0%, #c6eaa8 42%, #8bcf82 82%, #68b26a 100%);
+    transition: background 0.4s ease;
+  }
+
+  body.theme-autumn {
+    background: radial-gradient(circle at 24% 14%, #fff1cc 0%, #f5cf86 42%, #dc9854 82%, #b96e3b 100%);
+  }
+
+  body.theme-winter {
+    background: radial-gradient(circle at 24% 14%, #f4fbff 0%, #cce7fa 44%, #8ec2e8 84%, #6ba1cf 100%);
+  }
+
+  /* Full-viewport container */
+  #app {
+    position: relative;
+    width: 100vw;
+    height: 100dvh;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* Subtle meadow sunbeams */
+  .sunbeam-bg {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background:
+      radial-gradient(ellipse 65% 45% at 50% 0%, rgba(255, 250, 210, 0.55), transparent 70%),
+      radial-gradient(circle at 85% 85%, rgba(255, 232, 165, 0.28), transparent 45%),
+      radial-gradient(circle at 12% 80%, rgba(84, 168, 92, 0.22), transparent 50%);
+    z-index: 0;
+  }
+
+  /* Screen management */
+  .screen {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    opacity: 0;
+    pointer-events: none;
+    transform: scale(0.985);
+    transition: opacity 0.28s ease, transform 0.28s ease;
+  }
+
+  .screen.active {
+    opacity: 1;
+    pointer-events: auto;
+    transform: scale(1);
+  }
+
+  /* Tactile Cozy Buttons */
+  .btn {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    border: 2.5px solid var(--wood-dark);
+    border-radius: 16px;
+    padding: 11px 22px;
+    font-family: inherit;
+    font-weight: 800;
+    font-size: 1rem;
+    letter-spacing: 0.01em;
+    cursor: pointer;
+    color: var(--text-dark);
+    background: linear-gradient(180deg, #fffcf4 0%, #f5e5c5 100%);
+    box-shadow: 0 4px 0 var(--wood-dark), 0 8px 16px rgba(68, 44, 26, 0.16);
+    transition: transform 0.1s ease, box-shadow 0.1s ease, filter 0.15s ease;
+    outline: none;
+  }
+
+  .btn:hover:not(:disabled) {
+    filter: brightness(1.04);
+    transform: translateY(-1px);
+    box-shadow: 0 5px 0 var(--wood-dark), 0 10px 20px rgba(68, 44, 26, 0.2);
+  }
+
+  .btn:active:not(:disabled) {
+    transform: translateY(3px);
+    box-shadow: 0 1px 0 var(--wood-dark), 0 3px 6px rgba(68, 44, 26, 0.15);
+  }
+
+  .btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  .btn-primary {
+    color: #ffffff;
+    border-color: var(--leaf-dark);
+    background: linear-gradient(180deg, #7cd163 0%, #4da14c 100%);
+    box-shadow: 0 4px 0 var(--leaf-dark), 0 10px 20px rgba(45, 108, 48, 0.28);
+    text-shadow: 0 1.5px 0 rgba(30, 74, 32, 0.45);
+  }
+
+  .btn-primary:hover:not(:disabled) {
+    box-shadow: 0 5px 0 var(--leaf-dark), 0 12px 24px rgba(45, 108, 48, 0.34);
+  }
+
+  .btn-primary:active:not(:disabled) {
+    box-shadow: 0 1px 0 var(--leaf-dark), 0 3px 8px rgba(45, 108, 48, 0.22);
+  }
+
+  .btn-gold {
+    color: #543309;
+    border-color: var(--gold-dark);
+    background: linear-gradient(180deg, #ffe072 0%, #f5b329 100%);
+    box-shadow: 0 4px 0 var(--gold-dark), 0 8px 18px rgba(173, 114, 14, 0.25);
+  }
+
+  .btn-gold:hover:not(:disabled) {
+    box-shadow: 0 5px 0 var(--gold-dark), 0 10px 20px rgba(173, 114, 14, 0.32);
+  }
+
+  .btn-gold:active:not(:disabled) {
+    box-shadow: 0 1px 0 var(--gold-dark), 0 3px 6px rgba(173, 114, 14, 0.2);
+  }
+
+  .btn-icon {
+    padding: 9px 13px;
+    border-radius: 14px;
+    font-size: 0.95rem;
+  }
+
+  .hotkey {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.7rem;
+    font-weight: 800;
+    padding: 2px 6px;
+    border-radius: 6px;
+    background: rgba(125, 78, 39, 0.14);
+    color: var(--wood-dark);
+    margin-left: 2px;
+  }
+
+  /* ===================== MAIN MENU SCREEN ===================== */
+  #screen-menu {
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+
+  #menu-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  .menu-content {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    text-align: center;
+    max-width: 480px;
+    width: 100%;
+    height: min(90dvh, 720px);
+    padding: 12px 0;
+    gap: 12px;
+  }
+
+  .logo-card {
+    background: linear-gradient(180deg, rgba(255, 250, 238, 0.96) 0%, rgba(249, 236, 209, 0.96) 100%);
+    border: 4px solid var(--wood-dark);
+    border-radius: 28px;
+    padding: 22px 34px 20px;
+    box-shadow: 0 8px 0 var(--wood-dark), 0 18px 38px rgba(52, 34, 16, 0.24);
+    position: relative;
+  }
+
+  .logo-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: linear-gradient(180deg, #77cc5f 0%, #4b9c4a 100%);
+    color: #fff;
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 5px 14px;
+    border-radius: 999px;
+    border: 2px solid var(--leaf-dark);
+    margin-bottom: 10px;
+    box-shadow: 0 3px 0 var(--leaf-dark);
+  }
+
+  .logo-title {
+    margin: 0;
+    font-size: clamp(2.15rem, 6vw, 3.1rem);
+    font-weight: 900;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    color: var(--wood-dark);
+    text-shadow: 0 2px 0 #fff;
+  }
+
+  .logo-title .blue-word { color: var(--blue-dark); }
+  .logo-title .red-word { color: var(--red-dark); }
+
+  .logo-subtitle {
+    margin: 8px 0 0;
+    font-size: 0.96rem;
+    font-weight: 700;
+    color: var(--text-muted);
+  }
+
+  .menu-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    max-width: 330px;
+  }
+  .menu-actions .btn {
+    white-space: nowrap;
+  }
+  .menu-actions .btn-lg {
+    width: 100%;
+  }
+
+  .menu-actions .btn-lg {
+    padding: 15px 28px;
+    font-size: 1.18rem;
+    border-radius: 18px;
+  }
+
+  .menu-row {
+    display: flex;
+    gap: 10px;
+    width: 100%;
+  }
+
+  .menu-row .btn {
+    flex: 1;
+  }
+
+  .menu-progress-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255, 249, 237, 0.9);
+    border: 2px solid var(--wood);
+    border-radius: 999px;
+    padding: 6px 16px;
+    font-size: 0.88rem;
+    font-weight: 800;
+    color: var(--wood-dark);
+    box-shadow: 0 4px 12px rgba(68, 44, 26, 0.12);
+  }
+
+  /* ===================== LEVEL SELECT SCREEN ===================== */
+  #screen-levels {
+    padding: clamp(12px, 2.5vw, 24px);
+    align-items: center;
+  }
+
+  .levels-shell {
+    width: 100%;
+    max-width: 920px;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .levels-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    background: var(--cream);
+    border: 3px solid var(--wood-dark);
+    border-radius: var(--radius-lg);
+    padding: 12px 18px;
+    box-shadow: 0 5px 0 var(--wood-dark), var(--shadow-warm);
+    flex-shrink: 0;
+  }
+
+  .levels-title-group {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .levels-title {
+    margin: 0;
+    font-size: clamp(1.2rem, 3vw, 1.55rem);
+    font-weight: 900;
+    color: var(--wood-dark);
+  }
+
+  .levels-sub {
+    font-size: 0.84rem;
+    font-weight: 700;
+    color: var(--text-muted);
+  }
+
+  .star-total-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #fff3cc;
+    border: 2px solid var(--gold-dark);
+    border-radius: 999px;
+    padding: 6px 14px;
+    font-weight: 900;
+    color: #6b4308;
+    font-size: 0.95rem;
+  }
+
+  .arena-tabs {
+    display: flex;
+    gap: 10px;
+    flex-shrink: 0;
+    flex-wrap: wrap;
+  }
+
+  .arena-tab {
+    flex: 1;
+    min-width: 155px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 10px 14px;
+    border-radius: 16px;
+    border: 2.5px solid var(--wood-dark);
+    background: rgba(255, 249, 237, 0.85);
+    color: var(--wood-dark);
+    font-family: inherit;
+    font-weight: 900;
+    font-size: 0.92rem;
+    cursor: pointer;
+    box-shadow: 0 4px 0 var(--wood-dark);
+    transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.15s ease;
+  }
+
+  .arena-tab:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 0 var(--wood-dark);
+  }
+
+  .arena-tab.active.arena-meadow {
+    background: linear-gradient(180deg, #dff8ce 0%, #b9eb9b 100%);
+    border-color: var(--leaf-dark);
+    color: #235826;
+    box-shadow: 0 4px 0 var(--leaf-dark);
+  }
+
+  .arena-tab.active.arena-autumn {
+    background: linear-gradient(180deg, #ffecc4 0%, #f7cb79 100%);
+    border-color: #9c4a1a;
+    color: #6b2d0a;
+    box-shadow: 0 4px 0 #9c4a1a;
+  }
+
+  .arena-tab.active.arena-winter {
+    background: linear-gradient(180deg, #e7f6ff 0%, #bfe2fb 100%);
+    border-color: #2b6796;
+    color: #19456b;
+    box-shadow: 0 4px 0 #2b6796;
+  }
+
+  .arena-tab-stars {
+    font-size: 0.78rem;
+    font-weight: 800;
+    background: rgba(255, 255, 255, 0.65);
+    padding: 3px 8px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+
+  .difficulty-heading {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.86rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--wood-dark);
+    background: rgba(255, 249, 237, 0.78);
+    border: 2px solid rgba(125, 78, 39, 0.25);
+    border-radius: 12px;
+    padding: 6px 12px;
+    margin-top: 4px;
+  }
+
+  .levels-grid-wrap {
+    flex: 1;
+    overflow-y: auto;
+    padding: 6px 4px 14px;
+    scrollbar-width: thin;
+  }
+
+  .levels-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  .level-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    background: linear-gradient(180deg, #fffdf7 0%, #f7ebd3 100%);
+    border: 3px solid var(--wood-dark);
+    border-radius: 20px;
+    padding: 15px 12px 14px;
+    cursor: pointer;
+    box-shadow: 0 5px 0 var(--wood-dark), 0 8px 18px rgba(68, 44, 26, 0.14);
+    transition: transform 0.14s ease, box-shadow 0.14s ease, filter 0.15s ease;
+    text-align: center;
+    font-family: inherit;
+    color: var(--text-dark);
+  }
+
+  .level-card:hover:not(.locked) {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 0 var(--wood-dark), 0 14px 22px rgba(68, 44, 26, 0.2);
+  }
+
+  .level-card:active:not(.locked) {
+    transform: translateY(2px);
+    box-shadow: 0 2px 0 var(--wood-dark);
+  }
+
+  .level-card.locked {
+    opacity: 0.62;
+    cursor: not-allowed;
+    background: linear-gradient(180deg, #efe7d8 0%, #dfd2bc 100%);
+    border-color: #9e866d;
+    box-shadow: 0 4px 0 #9e866d;
+  }
+
+  .level-card.completed {
+    background: linear-gradient(180deg, #f6ffef 0%, #e1f5d3 100%);
+    border-color: var(--leaf-dark);
+    box-shadow: 0 5px 0 var(--leaf-dark), 0 8px 18px rgba(45, 108, 48, 0.16);
+  }
+
+  .level-num {
+    width: 44px;
+    height: 44px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.35rem;
+    font-weight: 900;
+    color: #fff;
+    background: linear-gradient(180deg, #74cb5c 0%, #4b9c4a 100%);
+    border: 2.5px solid var(--leaf-dark);
+    box-shadow: 0 3px 0 var(--leaf-dark);
+  }
+
+  .level-card.locked .level-num {
+    background: linear-gradient(180deg, #b8a895 0%, #94826f 100%);
+    border-color: #706050;
+    box-shadow: 0 3px 0 #706050;
+  }
+
+  .level-name {
+    font-size: 0.92rem;
+    font-weight: 900;
+    line-height: 1.2;
+    color: var(--wood-dark);
+  }
+
+  .level-meta {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.72rem;
+    font-weight: 800;
+    color: var(--text-muted);
+    background: rgba(125, 78, 39, 0.1);
+    padding: 3px 8px;
+    border-radius: 999px;
+  }
+
+  .level-stars {
+    display: flex;
+    gap: 3px;
+    font-size: 1.15rem;
+    line-height: 1;
+  }
+
+  .star-on { color: #f6b31f; text-shadow: 0 1px 0 #b87306; }
+  .star-off { color: rgba(125, 78, 39, 0.22); }
+
+  /* ===================== GAMEPLAY SCREEN ===================== */
+  #screen-game {
+    display: flex;
+    flex-direction: column;
+    height: 100dvh;
+    width: 100vw;
+    padding: 12px 16px;
+    gap: 10px;
+  }
+
+  .hud-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    background: rgba(255, 249, 237, 0.94);
+    border: 3px solid var(--wood-dark);
+    border-radius: 20px;
+    padding: 8px 14px;
+    box-shadow: 0 5px 0 var(--wood-dark), 0 10px 24px rgba(56, 38, 18, 0.16);
+    flex-shrink: 0;
+    z-index: 4;
+    flex-wrap: wrap;
+  }
+
+  .hud-left, .hud-center, .hud-right {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .level-pill {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.15;
+  }
+
+  .level-pill-num {
+    font-size: 0.74rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--leaf-dark);
+  }
+
+  .level-pill-name {
+    font-size: 1.02rem;
+    font-weight: 900;
+    color: var(--wood-dark);
+  }
+
+  .moves-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    background: linear-gradient(180deg, #fffdf6 0%, #f5e5c8 100%);
+    border: 2.5px solid var(--wood);
+    border-radius: 14px;
+    padding: 6px 13px;
+    font-weight: 900;
+    font-size: 0.96rem;
+    color: var(--wood-dark);
+    transition: background 0.2s, border-color 0.2s, transform 0.15s;
+  }
+
+  .moves-badge.low {
+    background: linear-gradient(180deg, #fff1ef 0%, #ffd4cf 100%);
+    border-color: var(--red-dark);
+    color: var(--red-dark);
+    animation: pulseWarn 0.9s infinite alternate;
+  }
+
+  @keyframes pulseWarn {
+    from { transform: scale(1); }
+    to { transform: scale(1.04); }
+  }
+
+  .pair-badges {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .pair-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 0.84rem;
+    font-weight: 900;
+    border: 2.5px solid rgba(125, 78, 39, 0.28);
+    background: rgba(255, 255, 255, 0.7);
+    color: var(--text-muted);
+    transition: all 0.25s ease;
+  }
+
+  .pair-dot {
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    box-shadow: inset 0 -2px 0 rgba(0,0,0,0.2);
+  }
+
+  .pair-badge.blue .pair-dot { background: var(--blue-main); }
+  .pair-badge.red .pair-dot { background: var(--red-main); }
+
+  .pair-badge.blue.connected {
+    background: linear-gradient(180deg, #e5f5ff 0%, #c6e8ff 100%);
+    border-color: var(--blue-dark);
+    color: var(--blue-dark);
+    box-shadow: 0 0 12px rgba(56, 165, 255, 0.45);
+  }
+
+  .pair-badge.red.connected {
+    background: linear-gradient(180deg, #ffeceb 0%, #ffd2cf 100%);
+    border-color: var(--red-dark);
+    color: var(--red-dark);
+    box-shadow: 0 0 12px rgba(255, 98, 92, 0.45);
+  }
+
+  .star-hud-badge {
+    display: none;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 11px;
+    border-radius: 999px;
+    font-size: 0.84rem;
+    font-weight: 900;
+    border: 2.5px solid var(--gold-dark);
+    background: #fff6d1;
+    color: #7c4d08;
+  }
+
+  .star-hud-badge.visible {
+    display: inline-flex;
+  }
+
+  /* Canvas Stage */
+  .board-stage {
+    position: relative;
+    flex: 1;
+    min-height: 0;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  #game-canvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+    touch-action: none;
+    cursor: default;
+  }
+
+  /* Bottom Controls & Contextual Footer */
+  .hud-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-shrink: 0;
+    z-index: 4;
+  }
+
+  .guidance-pill {
+    flex: 1;
+    background: rgba(255, 249, 237, 0.9);
+    border: 2.5px solid var(--wood);
+    border-radius: 16px;
+    padding: 9px 16px;
+    font-size: 0.92rem;
+    font-weight: 800;
+    color: var(--wood-dark);
+    box-shadow: 0 4px 12px rgba(68, 44, 26, 0.1);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .action-bar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  /* ===================== MODALS ===================== */
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 30;
+    background: rgba(34, 28, 16, 0.48);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 18px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.24s ease;
+  }
+
+  .modal-overlay.open {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .modal-card {
+    width: 100%;
+    max-width: 400px;
+    background: linear-gradient(180deg, #fffdf6 0%, #f7ebd2 100%);
+    border: 4px solid var(--wood-dark);
+    border-radius: 28px;
+    padding: 26px 24px 22px;
+    text-align: center;
+    box-shadow: 0 10px 0 var(--wood-dark), 0 24px 48px rgba(34, 22, 10, 0.35);
+    transform: translateY(16px) scale(0.94);
+    transition: transform 0.28s cubic-bezier(0.22, 1.25, 0.36, 1);
+  }
+
+  .modal-overlay.open .modal-card {
+    transform: translateY(0) scale(1);
+  }
+
+  .modal-badge {
+    width: 72px;
+    height: 72px;
+    margin: 0 auto 12px;
+    border-radius: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.3rem;
+    border: 3px solid var(--wood-dark);
+    box-shadow: 0 4px 0 var(--wood-dark);
+  }
+
+  .modal-badge.win {
+    background: linear-gradient(180deg, #fff0a0 0%, #f6ba32 100%);
+    border-color: var(--gold-dark);
+    box-shadow: 0 4px 0 var(--gold-dark);
+  }
+
+  .modal-badge.lose {
+    background: linear-gradient(180deg, #ffd4cf 0%, #f58b84 100%);
+    border-color: var(--red-dark);
+    box-shadow: 0 4px 0 var(--red-dark);
+  }
+
+  .modal-title {
+    margin: 0;
+    font-size: 1.75rem;
+    font-weight: 900;
+    color: var(--wood-dark);
+  }
+
+  .modal-sub {
+    margin: 6px 0 14px;
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--text-muted);
+    line-height: 1.4;
+  }
+
+  .modal-stars {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin: 6px 0 14px;
+    font-size: 2.6rem;
+    line-height: 1;
+  }
+
+  .modal-star {
+    display: inline-block;
+    color: rgba(125, 78, 39, 0.2);
+    transform: scale(0.75);
+    transition: transform 0.35s cubic-bezier(0.22, 1.4, 0.36, 1), color 0.25s;
+  }
+
+  .modal-star.earned {
+    color: #f6b31f;
+    text-shadow: 0 3px 0 #b87306, 0 0 18px rgba(246, 184, 45, 0.6);
+    transform: scale(1.1);
+  }
+
+  .modal-stats {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 18px;
+    flex-wrap: wrap;
+  }
+
+  .stat-chip {
+    background: rgba(125, 78, 39, 0.09);
+    border-radius: 12px;
+    padding: 6px 12px;
+    font-size: 0.85rem;
+    font-weight: 800;
+    color: var(--wood-dark);
+  }
+
+  .modal-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .modal-actions-row {
+    display: flex;
+    gap: 10px;
+  }
+
+  .modal-actions-row .btn {
+    flex: 1;
+  }
+
+  /* ===================== RESPONSIVE BREAKPOINTS ===================== */
+  @media (max-width: 820px) {
+    .levels-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+  }
+
+  @media (max-width: 680px) {
+    #screen-game {
+      padding: 8px 10px calc(10px + env(safe-area-inset-bottom));
+      gap: 6px;
+    }
+
+    .hud-top {
+      padding: 7px 10px;
+      border-radius: 16px;
+      gap: 6px;
+    }
+
+    .hud-left { gap: 7px; }
+    .hud-center { width: 100%; justify-content: space-between; order: 3; padding-top: 4px; border-top: 1.5px dashed rgba(125, 78, 39, 0.2); }
+    .hud-right { margin-left: auto; }
+
+    .level-pill-name { font-size: 0.92rem; }
+    .moves-badge { padding: 5px 10px; font-size: 0.86rem; }
+    .pair-badge { padding: 4px 9px; font-size: 0.78rem; }
+
+    .hud-bottom {
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .guidance-pill {
+      width: 100%;
+      text-align: center;
+      font-size: 0.82rem;
+      padding: 7px 12px;
+      white-space: normal;
+    }
+
+    .action-bar {
+      width: 100%;
+      justify-content: space-between;
+    }
+
+    .action-bar .btn {
+      flex: 1;
+      padding: 11px 10px;
+      font-size: 0.9rem;
+    }
+
+    .hotkey { display: none; }
+
+    .levels-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .logo-card {
+      padding: 18px 22px 16px;
+    }
+  }
+
+  @media (pointer: coarse) {
+    .hotkey { display: none; }
+  }
+
+  @media (max-height: 520px) and (orientation: landscape) {
+    #screen-game {
+      padding: 6px 12px;
+      gap: 5px;
+    }
+    .hud-top {
+      padding: 5px 12px;
+    }
+    .guidance-pill {
+      display: none;
+    }
+    .hud-bottom {
+      justify-content: center;
+    }
+  }
+</style>
+</head>
+<body>
+<div id="app">
+  <div class="sunbeam-bg"></div>
+
+  <!-- ================= MAIN MENU SCREEN ================= -->
+  <section id="screen-menu" class="screen active" aria-label="Main Menu">
+    <canvas id="menu-canvas"></canvas>
+    <div class="menu-content">
+      <div class="logo-card">
+        <div class="logo-badge">🌿 Cozy Isometric Puzzle</div>
+        <h1 class="logo-title"><span class="blue-word">Siblings</span> <span class="red-word">Pair</span></h1>
+        <p class="logo-subtitle">Trace glowing meadow paths to reunite both sibling pairs!</p>
+      </div>
+      <div class="menu-actions">
+        <div class="menu-progress-pill" id="menu-progress-pill">⭐ 0 / 135 Stars Earned</div>
+        <button id="btn-play" class="btn btn-primary btn-lg">▶ Play</button>
+        <div class="menu-row">
+          <button id="btn-levels" class="btn">🗺 Levels</button>
+          <button id="btn-sound-menu" class="btn">🔊 Sound: On</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= LEVEL SELECT SCREEN ================= -->
+  <section id="screen-levels" class="screen" aria-label="Level Selection">
+    <div class="levels-shell">
+      <header class="levels-header">
+        <button id="btn-levels-back" class="btn btn-icon">← Menu</button>
+        <div class="levels-title-group">
+          <h2 class="levels-title">Cozy Arenas</h2>
+          <span class="levels-sub">3 Arenas · 45 Handcrafted Isometric Puzzles</span>
+        </div>
+        <div class="star-total-pill" id="levels-star-total">⭐ 0 / 135</div>
+      </header>
+      <div class="arena-tabs" id="arena-tabs" role="tablist" aria-label="Arenas"></div>
+      <div class="levels-grid-wrap">
+        <div class="levels-grid" id="levels-grid"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= GAMEPLAY SCREEN ================= -->
+  <section id="screen-game" class="screen" aria-label="Gameplay">
+    <header class="hud-top">
+      <div class="hud-left">
+        <button id="btn-game-levels" class="btn btn-icon" title="Level Select (Esc)">🗺 <span class="hotkey">Esc</span></button>
+        <div class="level-pill">
+          <span class="level-pill-num" id="hud-level-num">Level 1 · Tutorial</span>
+          <span class="level-pill-name" id="hud-level-name">Sunny Meadow</span>
+        </div>
+      </div>
+
+      <div class="hud-center">
+        <div class="moves-badge" id="hud-moves">🐾 Moves Left: <span id="hud-moves-val">20</span></div>
+        <div class="pair-badges">
+          <div class="pair-badge blue" id="badge-blue"><span class="pair-dot"></span> Blue Pair</div>
+          <div class="pair-badge red" id="badge-red"><span class="pair-dot"></span> Red Pair</div>
+          <div class="star-hud-badge" id="badge-stars">⭐ <span id="hud-stars-val">0/1</span></div>
+        </div>
+      </div>
+
+      <div class="hud-right">
+        <button id="btn-sound-game" class="btn btn-icon" title="Toggle Sound">🔊</button>
+      </div>
+    </header>
+
+    <main class="board-stage" id="board-stage">
+      <canvas id="game-canvas"></canvas>
+    </main>
+
+    <footer class="hud-bottom">
+      <div class="guidance-pill" id="guidance-text">Drag from a sibling to reunite them without crossing paths!</div>
+      <div class="action-bar">
+        <button id="btn-undo" class="btn" title="Undo (Z)">↩ Undo <span class="hotkey">Z</span></button>
+        <button id="btn-hint" class="btn btn-gold" title="Hint (H)">💡 Hint <span class="hotkey">H</span></button>
+        <button id="btn-restart" class="btn" title="Restart (R)">↻ Restart <span class="hotkey">R</span></button>
+      </div>
+    </footer>
+  </section>
+
+  <!-- ================= WIN MODAL ================= -->
+  <div id="modal-win" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="win-title">
+    <div class="modal-card">
+      <div class="modal-badge win">💛</div>
+      <h2 class="modal-title" id="win-title">Siblings Reunited!</h2>
+      <p class="modal-sub" id="win-sub">Both pairs found their way across the meadow.</p>
+      <div class="modal-stars" id="win-stars">
+        <span class="modal-star" data-star="1">★</span>
+        <span class="modal-star" data-star="2">★</span>
+        <span class="modal-star" data-star="3">★</span>
+      </div>
+      <div class="modal-stats" id="win-stats"></div>
+      <div class="modal-actions">
+        <button id="btn-next-level" class="btn btn-primary">Next Level →</button>
+        <div class="modal-actions-row">
+          <button id="btn-win-replay" class="btn">↻ Replay</button>
+          <button id="btn-win-levels" class="btn">🗺 Levels</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= GAME OVER MODAL ================= -->
+  <div id="modal-lose" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="lose-title">
+    <div class="modal-card">
+      <div class="modal-badge lose">🍂</div>
+      <h2 class="modal-title" id="lose-title">Out of Moves!</h2>
+      <p class="modal-sub" id="lose-sub">The siblings couldn't quite reach each other this time. Give it another try!</p>
+      <div class="modal-actions">
+        <button id="btn-retry-level" class="btn btn-primary">↻ Try Again</button>
+        <button id="btn-lose-levels" class="btn">🗺 Level Select</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(() => {
+  'use strict';
+
+  // =========================================================================
+  // 1. VERIFIED ARENAS & LEVEL DATA (3 Arenas, 40 Mathematically Verified Levels)
+  // =========================================================================
+  const ARENAS = [
+    {
+      id: 'meadow',
+      name: 'Sunny Meadow',
+      icon: '🌿',
+      themeClass: 'theme-meadow',
+      groundWord: 'meadow',
+      tileEven: ['#9ce06c', '#79c452'],
+      tileOdd: ['#8dd460', '#6bb647'],
+      sideLeft: ['#9b673c', '#8f5e36'],
+      sideRight: ['#7a4d2a', '#704525'],
+      lipLeft: '#4e9b47',
+      lipRight: '#3d8239',
+      bevel: 'rgba(255, 255, 224, 0.36)',
+      specks: ['rgba(255, 248, 190, 0.7)', 'rgba(255, 210, 224, 0.65)'],
+      shadow: 'rgba(38, 68, 34, 0.22)',
+      treeTrunk: ['#8b5732', '#a86d42'],
+      treePuffs: ['#2f7c3c', '#296e35', '#3f9649', '#52b053', '#4aa34d', '#77cc61', '#a5e57e'],
+      treeDots: '#fff5bd',
+      rockBase: '#8b8a83',
+      rockLight: '#aba99f',
+      rockCap: ['#5eb24d', '#85d669'],
+      fenceRail: '#c88d52',
+      fenceStroke: '#6f4320',
+      fencePost: '#a86e39',
+      fenceCap: '#dfb078',
+      particleGlow: 'rgba(255, 245, 165, ',
+      particleGlowShadow: 'rgba(255, 224, 102, 0.9)',
+      particleLeaf: 'rgba(118, 194, 88, 0.58)'
+    },
+    {
+      id: 'autumn',
+      name: 'Autumn Orchard',
+      icon: '🍂',
+      themeClass: 'theme-autumn',
+      groundWord: 'orchard',
+      tileEven: ['#edc972', '#d7a549'],
+      tileOdd: ['#e2bc63', '#c9953c'],
+      sideLeft: ['#8f512e', '#824828'],
+      sideRight: ['#6e3b1f', '#63341b'],
+      lipLeft: '#c77d2f',
+      lipRight: '#a86322',
+      bevel: 'rgba(255, 244, 210, 0.40)',
+      specks: ['rgba(220, 86, 46, 0.65)', 'rgba(255, 224, 130, 0.72)'],
+      shadow: 'rgba(72, 38, 16, 0.24)',
+      treeTrunk: ['#6f3e22', '#8a502d'],
+      treePuffs: ['#b83b24', '#9e2f1d', '#d95726', '#eb7a28', '#d96424', '#f5a536', '#ffd066'],
+      treeDots: '#ffe9a8',
+      rockBase: '#998270',
+      rockLight: '#b8a08c',
+      rockCap: ['#d98829', '#f5b841'],
+      fenceRail: '#a86938',
+      fenceStroke: '#573115',
+      fencePost: '#8a5126',
+      fenceCap: '#d49a62',
+      particleGlow: 'rgba(255, 214, 128, ',
+      particleGlowShadow: 'rgba(255, 178, 72, 0.9)',
+      particleLeaf: 'rgba(222, 92, 42, 0.68)'
+    },
+    {
+      id: 'winter',
+      name: 'Winter Wonderland',
+      icon: '❄️',
+      themeClass: 'theme-winter',
+      groundWord: 'snowfield',
+      tileEven: ['#f2f9ff', '#d6eafb'],
+      tileOdd: ['#e5f3fd', '#c6e0f7'],
+      sideLeft: ['#6d8ba8', '#617e9b'],
+      sideRight: ['#506c88', '#47617a'],
+      lipLeft: '#d8eefc',
+      lipRight: '#bad9f2',
+      bevel: 'rgba(255, 255, 255, 0.75)',
+      specks: ['rgba(170, 218, 255, 0.75)', 'rgba(255, 255, 255, 0.9)'],
+      shadow: 'rgba(32, 58, 92, 0.20)',
+      treeTrunk: ['#6b4c3b', '#87634e'],
+      treePuffs: ['#265c5c', '#1f4d52', '#327370', '#408780', '#357873', '#d8f0ff', '#ffffff'],
+      treeDots: '#ffffff',
+      rockBase: '#7c8fa3',
+      rockLight: '#9db1c4',
+      rockCap: ['#e6f4ff', '#ffffff'],
+      fenceRail: '#b8c4cf',
+      fenceStroke: '#4c5f73',
+      fencePost: '#94a6b8',
+      fenceCap: '#f0f8ff',
+      particleGlow: 'rgba(225, 246, 255, ',
+      particleGlowShadow: 'rgba(176, 224, 255, 0.95)',
+      particleLeaf: 'rgba(255, 255, 255, 0.85)'
+    }
+  ];
+
+  const ARENA_MAP = Object.fromEntries(ARENAS.map(a => [a.id, a]));
+  const ARENA_LEVELS = {"meadow":[{"id":1,"name":"Sunny Meadow","size":5,"difficulty":"Easy","blue":[[0,0],[4,1]],"red":[[0,4],[4,3]],"obstacles":[[2,1,"tree"],[2,3,"rock"]],"stars":[],"maxMoves":20,"star3Moves":12,"star2Moves":15,"solution":{"blue":[[0,0],[1,0],[2,0],[3,0],[4,0],[4,1]],"red":[[0,4],[1,4],[2,4],[3,4],[4,4],[4,3]]},"arena":"meadow"},{"id":2,"name":"Clover Path","size":5,"difficulty":"Easy","blue":[[0,1],[3,4]],"red":[[1,0],[4,3]],"obstacles":[[1,2,"tree"],[2,2,"rock"],[3,1,"tree"]],"stars":[],"maxMoves":22,"star3Moves":14,"star2Moves":17,"solution":{"blue":[[0,1],[0,2],[0,3],[1,3],[2,3],[3,3],[3,4]],"red":[[1,0],[2,0],[3,0],[4,0],[4,1],[4,2],[4,3]]},"arena":"meadow"},{"id":3,"name":"Garden Fence","size":5,"difficulty":"Easy","blue":[[1,1],[3,3]],"red":[[0,2],[4,2]],"obstacles":[[1,3,"rock"],[2,1,"fence"],[2,2,"fence"]],"stars":[],"maxMoves":22,"star3Moves":16,"star2Moves":19,"solution":{"blue":[[1,1],[1,0],[2,0],[3,0],[3,1],[3,2],[3,3]],"red":[[0,2],[0,3],[0,4],[1,4],[2,4],[3,4],[4,4],[4,3],[4,2]]},"arena":"meadow"},{"id":4,"arena":"meadow","name":"Daisy Corner","size":5,"difficulty":"Easy","blue":[[1,2],[3,4]],"red":[[2,1],[1,4]],"obstacles":[[1,1,"tree"],[3,0,"rock"],[3,2,"fence"]],"stars":[],"maxMoves":20,"star3Moves":14,"star2Moves":17,"solution":{"blue":[[1,2],[2,2],[2,3],[3,3],[3,4]],"red":[[2,1],[2,0],[1,0],[0,0],[0,1],[0,2],[0,3],[1,3],[1,4]]}},{"id":5,"arena":"meadow","name":"Willow Bend","size":5,"difficulty":"Easy","blue":[[4,0],[3,4]],"red":[[1,1],[0,4]],"obstacles":[[0,2,"fence"],[0,3,"tree"],[3,3,"rock"],[4,3,"fence"]],"stars":[],"maxMoves":19,"star3Moves":13,"star2Moves":16,"solution":{"blue":[[4,0],[3,0],[2,0],[2,1],[2,2],[2,3],[2,4],[3,4]],"red":[[1,1],[1,2],[1,3],[1,4],[0,4]]}},{"id":6,"name":"Starlight Glade","size":6,"difficulty":"Medium","blue":[[1,0],[4,4]],"red":[[0,3],[5,2]],"obstacles":[[1,2,"tree"],[2,3,"rock"],[2,4,"tree"],[3,1,"fence"],[4,2,"fence"]],"stars":[[0,0]],"maxMoves":27,"star3Moves":21,"star2Moves":24,"solution":{"blue":[[1,0],[0,0],[0,1],[1,1],[2,1],[2,2],[3,2],[3,3],[4,3],[4,4]],"red":[[0,3],[1,3],[1,4],[1,5],[2,5],[3,5],[4,5],[5,5],[5,4],[5,3],[5,2]]},"arena":"meadow"},{"id":7,"name":"Mossy Brook","size":6,"difficulty":"Medium","blue":[[1,1],[4,4]],"red":[[1,4],[4,1]],"obstacles":[[0,0,"tree"],[1,2,"rock"],[2,2,"fence"],[4,2,"fence"],[5,3,"rock"],[5,5,"tree"]],"stars":[[5,0]],"maxMoves":28,"star3Moves":22,"star2Moves":25,"solution":{"blue":[[1,1],[0,1],[0,2],[0,3],[0,4],[0,5],[1,5],[2,5],[3,5],[4,5],[4,4]],"red":[[1,4],[2,4],[3,4],[3,3],[3,2],[3,1],[3,0],[4,0],[5,0],[5,1],[4,1]]},"arena":"meadow"},{"id":8,"arena":"meadow","name":"Orchard Loop","size":6,"difficulty":"Medium","blue":[[4,5],[0,0]],"red":[[3,4],[5,0]],"obstacles":[[0,2,"fence"],[1,5,"tree"],[3,1,"rock"],[5,1,"fence"],[5,3,"tree"]],"stars":[[2,0]],"maxMoves":22,"star3Moves":17,"star2Moves":19,"solution":{"blue":[[4,5],[3,5],[2,5],[2,4],[2,3],[2,2],[2,1],[2,0],[1,0],[0,0]],"red":[[3,4],[4,4],[4,3],[4,2],[4,1],[4,0],[5,0]]}},{"id":9,"arena":"meadow","name":"Timber Crossing","size":6,"difficulty":"Medium","blue":[[0,5],[5,2]],"red":[[2,2],[5,4]],"obstacles":[[0,0,"fence"],[0,3,"tree"],[0,4,"rock"],[2,4,"fence"],[4,0,"tree"],[4,5,"rock"]],"stars":[[3,3]],"maxMoves":22,"star3Moves":17,"star2Moves":19,"solution":{"blue":[[0,5],[1,5],[1,4],[1,3],[1,2],[1,1],[2,1],[3,1],[4,1],[5,1],[5,2]],"red":[[2,2],[3,2],[3,3],[4,3],[5,3],[5,4]]}},{"id":10,"arena":"meadow","name":"Clover Ridge","size":6,"difficulty":"Medium","blue":[[4,2],[0,4]],"red":[[0,0],[5,4]],"obstacles":[[1,0,"fence"],[2,5,"tree"],[3,1,"rock"],[3,5,"fence"],[5,0,"tree"]],"stars":[[2,4]],"maxMoves":24,"star3Moves":19,"star2Moves":21,"solution":{"blue":[[4,2],[3,2],[2,2],[2,3],[2,4],[1,4],[0,4]],"red":[[0,0],[0,1],[1,1],[2,1],[2,0],[3,0],[4,0],[4,1],[5,1],[5,2],[5,3],[5,4]]}},{"id":11,"name":"Bramble Hollow","size":7,"difficulty":"Hard","blue":[[0,1],[6,5]],"red":[[1,5],[5,1]],"obstacles":[[0,4,"tree"],[1,1,"tree"],[1,3,"fence"],[2,3,"fence"],[2,5,"rock"],[3,1,"rock"],[3,2,"fence"],[4,4,"tree"],[4,5,"fence"],[5,3,"rock"]],"stars":[[0,6],[6,0]],"maxMoves":30,"star3Moves":26,"star2Moves":28,"solution":{"blue":[[0,1],[0,0],[1,0],[2,0],[3,0],[4,0],[5,0],[6,0],[6,1],[6,2],[6,3],[6,4],[6,5]],"red":[[1,5],[0,5],[0,6],[1,6],[2,6],[3,6],[3,5],[3,4],[3,3],[4,3],[4,2],[5,2],[5,1]]},"arena":"meadow"},{"id":12,"name":"Sunlit Sanctuary","size":7,"difficulty":"Hard","blue":[[1,1],[5,5]],"red":[[1,5],[5,1]],"obstacles":[[0,6,"tree"],[1,3,"fence"],[2,1,"rock"],[2,4,"tree"],[3,2,"fence"],[4,2,"tree"],[4,5,"rock"],[5,3,"fence"],[6,0,"rock"]],"stars":[[0,0],[6,6]],"maxMoves":30,"star3Moves":26,"star2Moves":28,"solution":{"blue":[[1,1],[1,0],[0,0],[0,1],[0,2],[1,2],[2,2],[2,3],[3,3],[4,3],[4,4],[5,4],[5,5]],"red":[[1,5],[2,5],[3,5],[3,6],[4,6],[5,6],[6,6],[6,5],[6,4],[6,3],[6,2],[5,2],[5,1]]},"arena":"meadow"},{"id":13,"arena":"meadow","name":"Whispering Pines","size":7,"difficulty":"Hard","blue":[[6,5],[0,6]],"red":[[4,6],[2,2]],"obstacles":[[0,0,"rock"],[1,3,"fence"],[2,4,"tree"],[5,0,"rock"],[5,3,"fence"],[5,4,"tree"],[6,0,"rock"],[6,2,"fence"]],"stars":[[0,4],[2,6]],"maxMoves":29,"star3Moves":25,"star2Moves":27,"solution":{"blue":[[6,5],[5,5],[4,5],[4,4],[4,3],[4,2],[3,2],[3,1],[2,1],[1,1],[0,1],[0,2],[0,3],[0,4],[0,5],[0,6]],"red":[[4,6],[3,6],[2,6],[2,5],[3,5],[3,4],[3,3],[2,3],[2,2]]}},{"id":14,"arena":"meadow","name":"Emerald Labyrinth","size":7,"difficulty":"Hard","blue":[[0,5],[5,6]],"red":[[5,5],[0,4]],"obstacles":[[0,1,"fence"],[0,2,"tree"],[2,5,"rock"],[3,0,"fence"],[3,6,"tree"],[4,0,"rock"],[5,1,"fence"],[5,2,"tree"],[6,5,"rock"]],"stars":[[1,1],[6,3]],"maxMoves":32,"star3Moves":28,"star2Moves":30,"solution":{"blue":[[0,5],[1,5],[1,4],[2,4],[2,3],[2,2],[3,2],[3,3],[3,4],[4,4],[4,5],[4,6],[5,6]],"red":[[5,5],[5,4],[6,4],[6,3],[5,3],[4,3],[4,2],[4,1],[3,1],[2,1],[1,1],[1,2],[1,3],[0,3],[0,4]]}},{"id":15,"arena":"meadow","name":"Golden Canopy","size":7,"difficulty":"Hard","blue":[[6,6],[1,1]],"red":[[4,3],[1,6]],"obstacles":[[0,0,"fence"],[0,1,"tree"],[1,3,"rock"],[2,2,"fence"],[2,6,"tree"],[3,0,"rock"],[3,6,"fence"],[4,4,"tree"],[5,2,"rock"],[6,5,"fence"]],"stars":[[4,6],[5,6]],"maxMoves":26,"star3Moves":22,"star2Moves":24,"solution":{"blue":[[6,6],[5,6],[4,6],[4,5],[5,5],[5,4],[6,4],[6,3],[6,2],[6,1],[5,1],[4,1],[3,1],[2,1],[1,1]],"red":[[4,3],[3,3],[2,3],[2,4],[1,4],[1,5],[1,6]]}}],"autumn":[{"id":1,"arena":"autumn","name":"Amber Lane","size":5,"difficulty":"Easy","blue":[[1,1],[4,3]],"red":[[3,1],[0,3]],"obstacles":[[1,2,"rock"],[3,2,"fence"],[3,3,"tree"]],"stars":[],"maxMoves":20,"star3Moves":14,"star2Moves":17,"solution":{"blue":[[1,1],[1,0],[2,0],[3,0],[4,0],[4,1],[4,2],[4,3]],"red":[[3,1],[2,1],[2,2],[2,3],[1,3],[0,3]]}},{"id":2,"arena":"autumn","name":"Cider Trail","size":5,"difficulty":"Easy","blue":[[3,4],[1,1]],"red":[[1,2],[3,0]],"obstacles":[[0,0,"rock"],[3,1,"fence"],[3,2,"tree"],[4,4,"rock"]],"stars":[],"maxMoves":19,"star3Moves":13,"star2Moves":16,"solution":{"blue":[[3,4],[2,4],[1,4],[0,4],[0,3],[0,2],[0,1],[1,1]],"red":[[1,2],[2,2],[2,1],[2,0],[3,0]]}},{"id":3,"arena":"autumn","name":"Maple Bend","size":5,"difficulty":"Easy","blue":[[2,3],[4,0]],"red":[[0,3],[3,1]],"obstacles":[[1,1,"tree"],[3,0,"rock"],[4,4,"fence"]],"stars":[],"maxMoves":18,"star3Moves":12,"star2Moves":15,"solution":{"blue":[[2,3],[3,3],[4,3],[4,2],[4,1],[4,0]],"red":[[0,3],[1,3],[1,2],[2,2],[3,2],[3,1]]}},{"id":4,"arena":"autumn","name":"Acorn Nook","size":5,"difficulty":"Easy","blue":[[3,4],[2,0]],"red":[[3,2],[1,0]],"obstacles":[[0,0,"fence"],[0,2,"tree"],[0,4,"rock"],[4,0,"fence"]],"stars":[],"maxMoves":19,"star3Moves":13,"star2Moves":16,"solution":{"blue":[[3,4],[4,4],[4,3],[4,2],[4,1],[3,1],[2,1],[2,0]],"red":[[3,2],[2,2],[1,2],[1,1],[1,0]]}},{"id":5,"arena":"autumn","name":"Harvest Gate","size":5,"difficulty":"Easy","blue":[[1,0],[3,2]],"red":[[1,4],[0,0]],"obstacles":[[0,2,"tree"],[2,3,"rock"],[4,3,"fence"]],"stars":[],"maxMoves":17,"star3Moves":11,"star2Moves":14,"solution":{"blue":[[1,0],[2,0],[3,0],[3,1],[3,2]],"red":[[1,4],[1,3],[1,2],[1,1],[0,1],[0,0]]}},{"id":6,"arena":"autumn","name":"Copper Creek","size":6,"difficulty":"Medium","blue":[[3,3],[0,0]],"red":[[4,2],[1,4]],"obstacles":[[0,3,"tree"],[1,5,"rock"],[2,4,"fence"],[3,5,"tree"],[5,5,"rock"]],"stars":[[0,1]],"maxMoves":22,"star3Moves":17,"star2Moves":19,"solution":{"blue":[[3,3],[4,3],[5,3],[5,2],[5,1],[4,1],[3,1],[2,1],[1,1],[0,1],[0,0]],"red":[[4,2],[3,2],[2,2],[1,2],[1,3],[1,4]]}},{"id":7,"arena":"autumn","name":"Pumpkin Patch","size":6,"difficulty":"Medium","blue":[[5,0],[2,3]],"red":[[3,2],[0,4]],"obstacles":[[0,5,"rock"],[3,3,"fence"],[3,5,"tree"],[4,0,"rock"],[4,3,"fence"],[4,5,"tree"]],"stars":[[4,2]],"maxMoves":22,"star3Moves":17,"star2Moves":19,"solution":{"blue":[[5,0],[5,1],[4,1],[3,1],[2,1],[2,2],[2,3]],"red":[[3,2],[4,2],[5,2],[5,3],[5,4],[4,4],[3,4],[2,4],[1,4],[0,4]]}},{"id":8,"arena":"autumn","name":"Rustling Ridge","size":6,"difficulty":"Medium","blue":[[4,5],[1,2]],"red":[[5,0],[2,4]],"obstacles":[[0,5,"fence"],[1,0,"tree"],[1,5,"rock"],[3,0,"fence"],[4,4,"tree"]],"stars":[[3,5]],"maxMoves":24,"star3Moves":19,"star2Moves":21,"solution":{"blue":[[4,5],[3,5],[3,4],[3,3],[2,3],[1,3],[1,2]],"red":[[5,0],[4,0],[4,1],[3,1],[2,1],[1,1],[0,1],[0,2],[0,3],[0,4],[1,4],[2,4]]}},{"id":9,"arena":"autumn","name":"Golden Copse","size":6,"difficulty":"Medium","blue":[[5,1],[1,2]],"red":[[2,2],[5,4]],"obstacles":[[2,3,"tree"],[2,4,"rock"],[2,5,"fence"],[4,3,"tree"],[4,5,"rock"],[5,5,"fence"]],"stars":[[1,5]],"maxMoves":25,"star3Moves":20,"star2Moves":22,"solution":{"blue":[[5,1],[4,1],[3,1],[2,1],[1,1],[0,1],[0,2],[0,3],[0,4],[0,5],[1,5],[1,4],[1,3],[1,2]],"red":[[2,2],[3,2],[4,2],[5,2],[5,3],[5,4]]}},{"id":10,"arena":"autumn","name":"Lantern Walk","size":6,"difficulty":"Medium","blue":[[0,0],[2,4]],"red":[[5,1],[0,3]],"obstacles":[[0,1,"tree"],[0,5,"rock"],[1,1,"fence"],[1,2,"tree"],[3,1,"rock"]],"stars":[[4,2]],"maxMoves":24,"star3Moves":19,"star2Moves":21,"solution":{"blue":[[0,0],[1,0],[2,0],[2,1],[2,2],[2,3],[2,4]],"red":[[5,1],[4,1],[4,2],[3,2],[3,3],[3,4],[3,5],[2,5],[1,5],[1,4],[0,4],[0,3]]}},{"id":11,"arena":"autumn","name":"Crimson Maze","size":7,"difficulty":"Hard","blue":[[3,0],[1,4]],"red":[[6,3],[0,1]],"obstacles":[[1,1,"fence"],[2,2,"tree"],[2,5,"rock"],[3,3,"fence"],[4,1,"tree"],[4,3,"rock"],[4,6,"fence"],[6,1,"tree"]],"stars":[[1,3],[5,2]],"maxMoves":32,"star3Moves":28,"star2Moves":30,"solution":{"blue":[[3,0],[4,0],[5,0],[5,1],[5,2],[5,3],[5,4],[4,4],[3,4],[2,4],[1,4]],"red":[[6,3],[6,4],[6,5],[5,5],[4,5],[3,5],[3,6],[2,6],[1,6],[0,6],[0,5],[0,4],[0,3],[1,3],[1,2],[0,2],[0,1]]}},{"id":12,"arena":"autumn","name":"Chestnut Hollow","size":7,"difficulty":"Hard","blue":[[5,2],[0,4]],"red":[[5,3],[0,1]],"obstacles":[[1,4,"fence"],[1,6,"tree"],[3,0,"rock"],[3,1,"fence"],[3,3,"tree"],[4,0,"rock"],[4,2,"fence"],[4,6,"tree"],[5,1,"rock"]],"stars":[[1,0],[1,3]],"maxMoves":28,"star3Moves":24,"star2Moves":26,"solution":{"blue":[[5,2],[6,2],[6,3],[6,4],[5,4],[5,5],[4,5],[3,5],[2,5],[1,5],[0,5],[0,4]],"red":[[5,3],[4,3],[4,4],[3,4],[2,4],[2,3],[1,3],[1,2],[1,1],[1,0],[0,0],[0,1]]}},{"id":13,"arena":"autumn","name":"Bramble Mill","size":7,"difficulty":"Hard","blue":[[1,1],[6,4]],"red":[[0,0],[5,5]],"obstacles":[[0,5,"fence"],[1,6,"tree"],[3,1,"rock"],[3,3,"fence"],[4,1,"tree"],[4,2,"rock"],[4,4,"fence"],[5,2,"tree"],[6,0,"rock"],[6,3,"fence"]],"stars":[[0,2],[2,3]],"maxMoves":30,"star3Moves":26,"star2Moves":28,"solution":{"blue":[[1,1],[0,1],[0,2],[1,2],[1,3],[1,4],[1,5],[2,5],[2,6],[3,6],[4,6],[5,6],[6,6],[6,5],[6,4]],"red":[[0,0],[1,0],[2,0],[2,1],[2,2],[2,3],[2,4],[3,4],[3,5],[4,5],[5,5]]}},{"id":14,"arena":"autumn","name":"Saffron Spire","size":7,"difficulty":"Hard","blue":[[5,1],[0,2]],"red":[[5,6],[3,2]],"obstacles":[[0,0,"tree"],[0,3,"rock"],[1,2,"fence"],[2,1,"tree"],[3,4,"rock"],[4,3,"fence"],[6,5,"tree"],[6,6,"rock"]],"stars":[[1,4],[5,4]],"maxMoves":26,"star3Moves":22,"star2Moves":24,"solution":{"blue":[[5,1],[4,1],[3,1],[3,0],[2,0],[1,0],[1,1],[0,1],[0,2]],"red":[[5,6],[5,5],[5,4],[4,4],[4,5],[3,5],[2,5],[1,5],[1,4],[2,4],[2,3],[3,3],[3,2]]}},{"id":15,"arena":"autumn","name":"Equinox Crossing","size":7,"difficulty":"Hard","blue":[[4,4],[2,0]],"red":[[1,0],[6,5]],"obstacles":[[1,2,"rock"],[1,3,"fence"],[1,4,"tree"],[2,4,"rock"],[4,1,"fence"],[4,2,"tree"],[4,5,"rock"],[5,1,"fence"],[5,5,"tree"]],"stars":[[0,3],[1,5]],"maxMoves":26,"star3Moves":22,"star2Moves":24,"solution":{"blue":[[4,4],[3,4],[3,3],[2,3],[2,2],[2,1],[2,0]],"red":[[1,0],[0,0],[0,1],[0,2],[0,3],[0,4],[0,5],[1,5],[2,5],[3,5],[3,6],[4,6],[5,6],[6,6],[6,5]]}}],"winter":[{"id":1,"arena":"winter","name":"Snowdrop Path","size":5,"difficulty":"Easy","blue":[[4,4],[3,0]],"red":[[3,2],[1,4]],"obstacles":[[0,1,"rock"],[1,0,"fence"],[3,4,"tree"]],"stars":[],"maxMoves":17,"star3Moves":11,"star2Moves":14,"solution":{"blue":[[4,4],[4,3],[4,2],[4,1],[3,1],[3,0]],"red":[[3,2],[2,2],[1,2],[1,3],[1,4]]}},{"id":2,"arena":"winter","name":"Frosty Clearing","size":5,"difficulty":"Easy","blue":[[2,2],[0,0]],"red":[[4,0],[1,1]],"obstacles":[[0,4,"rock"],[2,3,"fence"],[3,0,"tree"],[3,1,"rock"]],"stars":[],"maxMoves":22,"star3Moves":16,"star2Moves":19,"solution":{"blue":[[2,2],[2,1],[2,0],[1,0],[0,0]],"red":[[4,0],[4,1],[4,2],[3,2],[3,3],[3,4],[2,4],[1,4],[1,3],[1,2],[1,1]]}},{"id":3,"arena":"winter","name":"Pinecone Drift","size":5,"difficulty":"Easy","blue":[[0,2],[3,0]],"red":[[2,2],[4,0]],"obstacles":[[0,1,"tree"],[2,0,"rock"],[4,4,"fence"]],"stars":[],"maxMoves":17,"star3Moves":11,"star2Moves":14,"solution":{"blue":[[0,2],[1,2],[1,1],[2,1],[3,1],[3,0]],"red":[[2,2],[3,2],[4,2],[4,1],[4,0]]}},{"id":4,"arena":"winter","name":"Icicle Bridge","size":5,"difficulty":"Easy","blue":[[4,1],[1,3]],"red":[[1,4],[0,1]],"obstacles":[[1,0,"tree"],[1,1,"rock"],[1,2,"fence"],[4,4,"tree"]],"stars":[],"maxMoves":17,"star3Moves":11,"star2Moves":14,"solution":{"blue":[[4,1],[3,1],[2,1],[2,2],[2,3],[1,3]],"red":[[1,4],[0,4],[0,3],[0,2],[0,1]]}},{"id":5,"arena":"winter","name":"Mitten Meadow","size":5,"difficulty":"Easy","blue":[[3,0],[0,1]],"red":[[4,3],[0,4]],"obstacles":[[2,0,"fence"],[4,1,"tree"],[4,2,"rock"]],"stars":[],"maxMoves":17,"star3Moves":11,"star2Moves":14,"solution":{"blue":[[3,0],[3,1],[2,1],[1,1],[0,1]],"red":[[4,3],[3,3],[2,3],[1,3],[0,3],[0,4]]}},{"id":6,"arena":"winter","name":"Glacier Bend","size":6,"difficulty":"Medium","blue":[[4,4],[1,0]],"red":[[1,1],[5,2]],"obstacles":[[0,5,"rock"],[1,2,"fence"],[1,3,"tree"],[4,3,"rock"],[5,0,"fence"]],"stars":[[5,4]],"maxMoves":25,"star3Moves":20,"star2Moves":22,"solution":{"blue":[[4,4],[3,4],[3,3],[3,2],[3,1],[3,0],[2,0],[1,0]],"red":[[1,1],[2,1],[2,2],[2,3],[2,4],[2,5],[3,5],[4,5],[5,5],[5,4],[5,3],[5,2]]}},{"id":7,"arena":"winter","name":"Starlit Flurry","size":6,"difficulty":"Medium","blue":[[2,4],[5,0]],"red":[[2,1],[4,5]],"obstacles":[[0,0,"rock"],[1,2,"fence"],[1,3,"tree"],[2,5,"rock"],[4,0,"fence"],[5,3,"tree"]],"stars":[[0,5]],"maxMoves":28,"star3Moves":23,"star2Moves":25,"solution":{"blue":[[2,4],[1,4],[1,5],[0,5],[0,4],[0,3],[0,2],[0,1],[1,1],[1,0],[2,0],[3,0],[3,1],[4,1],[5,1],[5,0]],"red":[[2,1],[2,2],[3,2],[4,2],[4,3],[4,4],[4,5]]}},{"id":8,"arena":"winter","name":"Cedar Hollow","size":6,"difficulty":"Medium","blue":[[2,4],[4,1]],"red":[[3,0],[3,5]],"obstacles":[[1,5,"rock"],[2,2,"fence"],[2,3,"tree"],[2,5,"rock"],[3,2,"fence"]],"stars":[[1,4]],"maxMoves":23,"star3Moves":18,"star2Moves":20,"solution":{"blue":[[2,4],[1,4],[1,3],[1,2],[1,1],[2,1],[3,1],[4,1]],"red":[[3,0],[4,0],[5,0],[5,1],[5,2],[4,2],[4,3],[3,3],[3,4],[3,5]]}},{"id":9,"arena":"winter","name":"Crystal Brook","size":6,"difficulty":"Medium","blue":[[1,5],[2,0]],"red":[[0,4],[2,1]],"obstacles":[[0,1,"fence"],[1,3,"tree"],[2,5,"rock"],[4,0,"fence"],[4,4,"tree"],[5,0,"rock"]],"stars":[[5,4]],"maxMoves":26,"star3Moves":21,"star2Moves":23,"solution":{"blue":[[1,5],[1,4],[2,4],[3,4],[3,5],[4,5],[5,5],[5,4],[5,3],[4,3],[3,3],[3,2],[3,1],[3,0],[2,0]],"red":[[0,4],[0,3],[0,2],[1,2],[2,2],[2,1]]}},{"id":10,"arena":"winter","name":"Silver Ridge","size":6,"difficulty":"Medium","blue":[[5,4],[3,0]],"red":[[2,3],[5,0]],"obstacles":[[0,2,"rock"],[2,5,"fence"],[3,2,"tree"],[4,4,"rock"],[5,3,"fence"]],"stars":[[0,0]],"maxMoves":27,"star3Moves":22,"star2Moves":24,"solution":{"blue":[[5,4],[5,5],[4,5],[3,5],[3,4],[2,4],[1,4],[1,3],[1,2],[1,1],[0,1],[0,0],[1,0],[2,0],[3,0]],"red":[[2,3],[3,3],[4,3],[4,2],[5,2],[5,1],[5,0]]}},{"id":11,"arena":"winter","name":"Permafrost Pass","size":7,"difficulty":"Hard","blue":[[6,0],[2,4]],"red":[[0,0],[3,3]],"obstacles":[[0,1,"rock"],[0,2,"fence"],[0,4,"tree"],[2,3,"rock"],[3,2,"fence"],[4,1,"tree"],[4,2,"rock"],[4,4,"fence"]],"stars":[[1,5],[5,2]],"maxMoves":28,"star3Moves":24,"star2Moves":26,"solution":{"blue":[[6,0],[6,1],[6,2],[6,3],[6,4],[5,4],[5,5],[4,5],[3,5],[2,5],[1,5],[1,4],[2,4]],"red":[[0,0],[1,0],[2,0],[3,0],[4,0],[5,0],[5,1],[5,2],[5,3],[4,3],[3,3]]}},{"id":12,"arena":"winter","name":"Blizzard Spire","size":7,"difficulty":"Hard","blue":[[4,2],[6,6]],"red":[[5,2],[0,6]],"obstacles":[[0,0,"fence"],[0,1,"tree"],[0,5,"rock"],[1,5,"fence"],[3,5,"tree"],[4,6,"rock"],[5,5,"fence"],[5,6,"tree"],[6,1,"rock"]],"stars":[[1,0],[3,3]],"maxMoves":31,"star3Moves":27,"star2Moves":29,"solution":{"blue":[[4,2],[4,1],[3,1],[3,2],[3,3],[4,3],[5,3],[6,3],[6,4],[6,5],[6,6]],"red":[[5,2],[5,1],[5,0],[4,0],[3,0],[2,0],[1,0],[1,1],[2,1],[2,2],[2,3],[2,4],[2,5],[2,6],[1,6],[0,6]]}},{"id":13,"arena":"winter","name":"Frozen Timber","size":7,"difficulty":"Hard","blue":[[4,1],[0,4]],"red":[[4,2],[1,5]],"obstacles":[[0,1,"rock"],[0,2,"fence"],[0,3,"tree"],[2,6,"rock"],[3,3,"fence"],[4,4,"tree"],[4,5,"rock"],[5,4,"fence"],[6,5,"tree"],[6,6,"rock"]],"stars":[[2,0],[5,2]],"maxMoves":27,"star3Moves":23,"star2Moves":25,"solution":{"blue":[[4,1],[5,1],[5,2],[6,2],[6,1],[6,0],[5,0],[4,0],[3,0],[2,0],[1,0],[1,1],[1,2],[1,3],[1,4],[0,4]],"red":[[4,2],[3,2],[2,2],[2,3],[2,4],[2,5],[1,5]]}},{"id":14,"arena":"winter","name":"Aurora Glade","size":7,"difficulty":"Hard","blue":[[0,0],[4,5]],"red":[[4,0],[3,6]],"obstacles":[[1,4,"fence"],[2,1,"tree"],[2,2,"rock"],[3,0,"fence"],[4,3,"tree"],[5,3,"rock"],[6,1,"fence"],[6,2,"tree"]],"stars":[[1,3],[5,4]],"maxMoves":26,"star3Moves":22,"star2Moves":24,"solution":{"blue":[[0,0],[1,0],[1,1],[1,2],[1,3],[2,3],[2,4],[2,5],[3,5],[4,5]],"red":[[4,0],[4,1],[3,1],[3,2],[3,3],[3,4],[4,4],[5,4],[5,5],[5,6],[4,6],[3,6]]}},{"id":15,"arena":"winter","name":"Solstice Summit","size":7,"difficulty":"Hard","blue":[[6,6],[4,0]],"red":[[4,6],[0,3]],"obstacles":[[0,0,"rock"],[1,5,"fence"],[2,5,"tree"],[2,6,"rock"],[3,2,"fence"],[4,2,"tree"],[4,3,"rock"],[6,0,"fence"],[6,1,"tree"]],"stars":[[2,0],[2,4]],"maxMoves":27,"star3Moves":23,"star2Moves":25,"solution":{"blue":[[6,6],[5,6],[5,5],[5,4],[5,3],[5,2],[5,1],[4,1],[4,0]],"red":[[4,6],[3,6],[3,5],[3,4],[2,4],[2,3],[2,2],[2,1],[2,0],[1,0],[1,1],[0,1],[0,2],[0,3]]}}]};
+  let selectedArenaId = 'meadow';
+  let currentArenaId = 'meadow';
+
+  function getArena(id) {
+    return ARENA_MAP[id] || ARENAS[0];
+  }
+
+  function getArenaLevels(id) {
+    return ARENA_LEVELS[id] || ARENA_LEVELS.meadow;
+  }
+
+  function levelSaveKey(arenaId, lvlId) {
+    return `${arenaId}:${lvlId}`;
+  }
+
+  // =========================================================================
+  // 2. PERSISTENCE (localStorage wrapped safely in try/catch)
+  // =========================================================================
+  const STORAGE_KEY = 'siblings_pair_save_v2';
+  const LEGACY_STORAGE_KEY = 'siblings_pair_save_v1';
+  let saveState = {
+    unlocked: { meadow: 1, autumn: 1, winter: 1 },
+    stars: {}
+  };
+
+  function loadSave() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed && typeof parsed === 'object') {
+          if (parsed.unlocked && typeof parsed.unlocked === 'object') {
+            for (const a of ARENAS) {
+              const maxL = getArenaLevels(a.id).length;
+              saveState.unlocked[a.id] = Math.max(1, Math.min(maxL, Number(parsed.unlocked[a.id]) || 1));
+            }
+          }
+          if (parsed.stars && typeof parsed.stars === 'object') {
+            saveState.stars = parsed.stars;
+          }
+        }
+        return;
+      }
+      // Migrate legacy v1 Meadow save if present
+      const legacyRaw = localStorage.getItem(LEGACY_STORAGE_KEY);
+      if (legacyRaw) {
+        const legacy = JSON.parse(legacyRaw);
+        if (legacy && typeof legacy === 'object') {
+          saveState.unlocked.meadow = Math.max(1, Math.min(ARENA_LEVELS.meadow.length, Number(legacy.unlocked) || 1));
+          if (legacy.stars && typeof legacy.stars === 'object') {
+            for (const [k, v] of Object.entries(legacy.stars)) {
+              saveState.stars[levelSaveKey('meadow', k)] = Number(v) || 0;
+            }
+          }
+          persistSave();
+        }
+      }
+    } catch (e) {
+      // Fallback to in-memory saveState if storage is blocked
+    }
+  }
+
+  function persistSave() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(saveState));
+    } catch (e) {
+      // Ignore storage errors in restricted environments
+    }
+  }
+
+  function getArenaStars(arenaId) {
+    let sum = 0;
+    for (const lvl of getArenaLevels(arenaId)) {
+      sum += Number(saveState.stars[levelSaveKey(arenaId, lvl.id)] || 0);
+    }
+    return sum;
+  }
+
+  function getTotalStars() {
+    let sum = 0;
+    for (const a of ARENAS) sum += getArenaStars(a.id);
+    return sum;
+  }
+
+  function getMaxTotalStars() {
+    let total = 0;
+    for (const a of ARENAS) total += getArenaLevels(a.id).length * 3;
+    return total;
+  }
+
+  // =========================================================================
+  // 3. PROCEDURAL WEB AUDIO API SOUND ENGINE
+  // =========================================================================
+  const Sound = (() => {
+    let ctx = null;
+    let enabled = true;
+    const pentatonic = [329.63, 392.00, 440.00, 523.25, 587.33, 659.25, 783.99, 880.00];
+
+    function unlock() {
+      if (!ctx) {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (AudioCtx) ctx = new AudioCtx();
+      }
+      if (ctx && ctx.state === 'suspended') {
+        ctx.resume().catch(() => {});
+      }
+    }
+
+    function playTone(freq, duration, type = 'sine', gainPeak = 0.14, delay = 0, slideTo = null) {
+      if (!enabled || !ctx) return;
+      const now = ctx.currentTime + delay;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, now);
+      if (slideTo) {
+        osc.frequency.exponentialRampToValueAtTime(slideTo, now + duration);
+      }
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.linearRampToValueAtTime(gainPeak, now + 0.012);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(now);
+      osc.stop(now + duration + 0.02);
+    }
+
+    return {
+      unlock,
+      isEnabled() { return enabled; },
+      toggle() {
+        enabled = !enabled;
+        unlock();
+        if (enabled) this.playClick();
+        return enabled;
+      },
+      playClick() {
+        unlock();
+        playTone(520, 0.07, 'triangle', 0.10, 0, 620);
+      },
+      playStep(idx) {
+        unlock();
+        const freq = pentatonic[idx % pentatonic.length];
+        playTone(freq, 0.09, 'triangle', 0.12, 0, freq * 1.06);
+      },
+      playErase() {
+        unlock();
+        playTone(360, 0.075, 'sine', 0.09, 0, 250);
+      },
+      playBlocked() {
+        unlock();
+        playTone(155, 0.12, 'triangle', 0.16, 0, 95);
+        playTone(110, 0.10, 'sine', 0.12, 0.01, 80);
+      },
+      playStar() {
+        unlock();
+        playTone(659.25, 0.12, 'sine', 0.13, 0);
+        playTone(880.00, 0.16, 'triangle', 0.14, 0.06);
+        playTone(1174.66, 0.24, 'sine', 0.13, 0.12);
+      },
+      playPairConnect() {
+        unlock();
+        playTone(523.25, 0.18, 'triangle', 0.13, 0);
+        playTone(659.25, 0.20, 'triangle', 0.13, 0.07);
+        playTone(783.99, 0.28, 'sine', 0.15, 0.14);
+      },
+      playWin() {
+        unlock();
+        const notes = [523.25, 659.25, 783.99, 1046.50, 1318.51];
+        notes.forEach((n, i) => {
+          playTone(n, 0.28, i % 2 === 0 ? 'triangle' : 'sine', 0.14, i * 0.09);
+        });
+      },
+      playGameOver() {
+        unlock();
+        playTone(392.00, 0.22, 'triangle', 0.13, 0, 360);
+        playTone(329.63, 0.24, 'triangle', 0.12, 0.16, 300);
+        playTone(261.63, 0.36, 'sine', 0.14, 0.32, 230);
+      }
+    };
+  })();
+
+  // =========================================================================
+  // 4. DOM REFERENCES
+  // =========================================================================
+  const screens = {
+    menu: document.getElementById('screen-menu'),
+    levels: document.getElementById('screen-levels'),
+    game: document.getElementById('screen-game')
+  };
+  const modals = {
+    win: document.getElementById('modal-win'),
+    lose: document.getElementById('modal-lose')
+  };
+
+  const menuCanvas = document.getElementById('menu-canvas');
+  const menuCtx = menuCanvas.getContext('2d');
+  const gameCanvas = document.getElementById('game-canvas');
+  const gameCtx = gameCanvas.getContext('2d');
+  const boardStage = document.getElementById('board-stage');
+
+  const els = {
+    menuProgress: document.getElementById('menu-progress-pill'),
+    levelsStarTotal: document.getElementById('levels-star-total'),
+    arenaTabs: document.getElementById('arena-tabs'),
+    levelsGrid: document.getElementById('levels-grid'),
+    btnSoundMenu: document.getElementById('btn-sound-menu'),
+    btnSoundGame: document.getElementById('btn-sound-game'),
+    hudLevelNum: document.getElementById('hud-level-num'),
+    hudLevelName: document.getElementById('hud-level-name'),
+    hudMoves: document.getElementById('hud-moves'),
+    hudMovesVal: document.getElementById('hud-moves-val'),
+    badgeBlue: document.getElementById('badge-blue'),
+    badgeRed: document.getElementById('badge-red'),
+    badgeStars: document.getElementById('badge-stars'),
+    hudStarsVal: document.getElementById('hud-stars-val'),
+    guidanceText: document.getElementById('guidance-text'),
+    btnUndo: document.getElementById('btn-undo'),
+    btnHint: document.getElementById('btn-hint'),
+    btnRestart: document.getElementById('btn-restart'),
+    winTitle: document.getElementById('win-title'),
+    winSub: document.getElementById('win-sub'),
+    winStars: document.getElementById('win-stars'),
+    winStats: document.getElementById('win-stats'),
+    btnNextLevel: document.getElementById('btn-next-level')
+  };
+
+  // =========================================================================
+  // 5. GAME STATE
+  // =========================================================================
+  let currentScreen = 'menu';
+  let currentLevelIdx = 0;
+  let level = null;
+
+  let paths = { blue: [], red: [] }; // Array of [r, c]
+  let undoStack = [];
+  let movesUsed = 0;
+  let activeColor = null; // 'blue' | 'red' | null
+  let isDragging = false;
+  let dragMoved = false;
+  let dragStartTile = null;
+  let dragSnapshot = null;
+  let hoverTile = null; // [r, c] | null
+
+  let phase = 'playing'; // 'playing' | 'reuniting' | 'won' | 'lost'
+  let reunionProgress = 0; // 0..1
+  let reunionDoneTriggered = false;
+
+  let shakeTimer = 0;
+  let blockedFlash = null; // { r, c, timer }
+  let lastBlockedSoundAt = 0;
+
+  let hintState = null; // { color, path, timer }
+  let collectedStarsSet = new Set();
+
+  // Visual particles (ambient + burst)
+  let ambientParticles = [];
+  let burstParticles = [];
+
+  // Isometric layout metrics for gameplay canvas
+  const iso = {
+    cssW: 800,
+    cssH: 600,
+    dpr: 1,
+    tileW: 90,
+    tileH: 45,
+    depth: 22,
+    originX: 400,
+    originY: 160
+  };
+
+  // =========================================================================
+  // 6. HELPERS & GRID LOGIC
+  // =========================================================================
+  function tileKey(r, c) { return `${r},${c}`; }
+  function sameTile(a, b) { return a && b && a[0] === b[0] && a[1] === b[1]; }
+  function isOrthogonal(a, b) { return Math.abs(a[0] - b[0]) + Math.abs(a[1] - b[1]) === 1; }
+
+  function getObstacleAt(r, c) {
+    if (!level) return null;
+    for (const o of level.obstacles) {
+      if (o[0] === r && o[1] === c) return o[2];
+    }
+    return null;
+  }
+
+  function getSiblingAt(r, c) {
+    if (!level) return null;
+    if (level.blue[0][0] === r && level.blue[0][1] === c) return { color: 'blue', role: 'brother', endIdx: 0 };
+    if (level.blue[1][0] === r && level.blue[1][1] === c) return { color: 'blue', role: 'sister', endIdx: 1 };
+    if (level.red[0][0] === r && level.red[0][1] === c) return { color: 'red', role: 'brother', endIdx: 0 };
+    if (level.red[1][0] === r && level.red[1][1] === c) return { color: 'red', role: 'sister', endIdx: 1 };
+    return null;
+  }
+
+  function isPairConnected(color) {
+    const p = paths[color];
+    if (!level || p.length < 2) return false;
+    const [a, b] = level[color];
+    return (sameTile(p[0], a) && sameTile(p[p.length - 1], b)) ||
+           (sameTile(p[0], b) && sameTile(p[p.length - 1], a));
+  }
+
+  function tileInPath(color, r, c) {
+    const p = paths[color];
+    for (let i = 0; i < p.length; i++) {
+      if (p[i][0] === r && p[i][1] === c) return i;
+    }
+    return -1;
+  }
+
+  function countCollectedStars() {
+    if (!level || !level.stars.length) return 0;
+    let count = 0;
+    for (const [sr, sc] of level.stars) {
+      if (tileInPath('blue', sr, sc) !== -1 || tileInPath('red', sr, sc) !== -1) {
+        count++;
+      }
+    }
+    return count;
+  }
+
+  function checkStarPopups(r, c) {
+    if (!level || !level.stars.length) return;
+    const k = tileKey(r, c);
+    for (const [sr, sc] of level.stars) {
+      if (sr === r && sc === c && !collectedStarsSet.has(k)) {
+        collectedStarsSet.add(k);
+        Sound.playStar();
+        const pt = gridToScreen(r, c, iso);
+        spawnBurst(pt.x, pt.y - iso.tileH * 0.35, '#ffd447', 14, 'star');
+      }
+    }
+  }
+
+  function syncCollectedStarsSet() {
+    collectedStarsSet.clear();
+    if (!level) return;
+    for (const [sr, sc] of level.stars) {
+      if (tileInPath('blue', sr, sc) !== -1 || tileInPath('red', sr, sc) !== -1) {
+        collectedStarsSet.add(tileKey(sr, sc));
+      }
+    }
+  }
+
+  // =========================================================================
+  // 7. ISOMETRIC PROJECTION & RESIZE MATH
+  // =========================================================================
+  function computeIsoLayout(metrics, cssW, cssH, gridSize, scaleBias = 1.0) {
+    metrics.cssW = cssW;
+    metrics.cssH = cssH;
+    const padX = Math.max(24, cssW * 0.08);
+    const padY = Math.max(28, cssH * 0.10);
+    const availW = Math.max(120, cssW - padX * 2);
+    const availH = Math.max(120, cssH - padY * 2);
+
+    // Horizontal span = gridSize * tileW
+    // Vertical span = gridSize * (tileW * 0.5) + headroom(0.62*tileW) + depth/shadow(0.45*tileW)
+    const maxTileWByW = availW / gridSize;
+    const maxTileWByH = availH / (gridSize * 0.5 + 1.05);
+    const tileW = Math.max(32, Math.min(maxTileWByW, maxTileWByH, 124) * scaleBias);
+    const tileH = tileW * 0.5;
+    const depth = tileH * 0.46;
+
+    const totalBoardH = gridSize * tileH + depth;
+    const headroom = tileH * 0.55;
+    metrics.tileW = tileW;
+    metrics.tileH = tileH;
+    metrics.depth = depth;
+    metrics.originX = cssW * 0.5;
+    metrics.originY = (cssH - totalBoardH) * 0.5 + headroom * 0.38;
+  }
+
+  function gridToScreen(r, c, m) {
+    const topX = m.originX + (c - r) * (m.tileW * 0.5);
+    const topY = m.originY + (c + r) * (m.tileH * 0.5);
+    return {
+      x: topX,
+      y: topY + m.tileH * 0.5,
+      topX,
+      topY
+    };
+  }
+
+  function screenToGrid(px, py, m, gridSize) {
+    const dx = px - m.originX;
+    const dy = py - m.originY;
+    const u = dx / (m.tileW * 0.5);
+    const v = dy / (m.tileH * 0.5);
+    const c = Math.floor((u + v) * 0.5);
+    const r = Math.floor((v - u) * 0.5);
+    if (r >= 0 && r < gridSize && c >= 0 && c < gridSize) {
+      return [r, c];
+    }
+    return null;
+  }
+
+  function resizeCanvases() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2.5);
+    // Menu canvas
+    const mw = window.innerWidth;
+    const mh = window.innerHeight;
+    menuCanvas.width = Math.round(mw * dpr);
+    menuCanvas.height = Math.round(mh * dpr);
+    menuCanvas.style.width = mw + 'px';
+    menuCanvas.style.height = mh + 'px';
+
+    // Game canvas
+    const rect = boardStage.getBoundingClientRect();
+    const gw = Math.max(100, Math.round(rect.width));
+    const gh = Math.max(100, Math.round(rect.height));
+    gameCanvas.width = Math.round(gw * dpr);
+    gameCanvas.height = Math.round(gh * dpr);
+    iso.dpr = dpr;
+
+    if (level) {
+      computeIsoLayout(iso, gw, gh, level.size, 1.0);
+    }
+  }
+
+  // =========================================================================
+  // 8. PARTICLES (Ambient Fireflies/Leaves + Celebration Bursts)
+  // =========================================================================
+  function initAmbientParticles() {
+    ambientParticles = [];
+    for (let i = 0; i < 24; i++) {
+      ambientParticles.push({
+        x: Math.random(),
+        y: Math.random(),
+        vx: (Math.random() - 0.3) * 0.015,
+        vy: 0.008 + Math.random() * 0.014,
+        size: 2.5 + Math.random() * 4,
+        phase: Math.random() * Math.PI * 2,
+        kind: i % 3 === 0 ? 'leaf' : 'firefly'
+      });
+    }
+  }
+
+  function spawnBurst(x, y, color, count = 12, kind = 'spark') {
+    for (let i = 0; i < count; i++) {
+      const ang = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.4;
+      const spd = 45 + Math.random() * 95;
+      burstParticles.push({
+        x, y,
+        vx: Math.cos(ang) * spd,
+        vy: Math.sin(ang) * spd - 35,
+        life: 0,
+        maxLife: 0.6 + Math.random() * 0.45,
+        size: 4 + Math.random() * 4.5,
+        color,
+        kind
+      });
+    }
+  }
+
+  function updateParticles(dt) {
+    for (const p of ambientParticles) {
+      p.phase += dt * 1.8;
+      p.x += (p.vx + Math.sin(p.phase) * 0.008) * dt;
+      p.y += (p.kind === 'leaf' ? p.vy : Math.cos(p.phase * 0.8) * 0.006) * dt;
+      if (p.x > 1.06) p.x = -0.05;
+      if (p.x < -0.06) p.x = 1.05;
+      if (p.y > 1.06) p.y = -0.05;
+      if (p.y < -0.06) p.y = 1.05;
+    }
+
+    for (let i = burstParticles.length - 1; i >= 0; i--) {
+      const b = burstParticles[i];
+      b.life += dt;
+      if (b.life >= b.maxLife) {
+        burstParticles.splice(i, 1);
+        continue;
+      }
+      b.x += b.vx * dt;
+      b.y += b.vy * dt;
+      b.vy += (b.kind === 'heart' ? -18 : 110) * dt;
+    }
+  }
+
+  function drawAmbientParticles(ctx, w, h, time, arenaId = 'meadow') {
+    const pal = getArena(arenaId);
+    for (const p of ambientParticles) {
+      const px = p.x * w;
+      const py = p.y * h;
+      ctx.save();
+      if (p.kind === 'firefly') {
+        const alpha = 0.25 + 0.55 * (0.5 + 0.5 * Math.sin(time * 2.5 + p.phase));
+        ctx.fillStyle = `${pal.particleGlow}${alpha})`;
+        ctx.shadowColor = pal.particleGlowShadow;
+        ctx.shadowBlur = 10;
+        ctx.beginPath();
+        ctx.arc(px, py, p.size * 0.65, 0, Math.PI * 2);
+        ctx.fill();
+      } else if (arenaId === 'winter') {
+        ctx.translate(px, py);
+        ctx.fillStyle = pal.particleLeaf;
+        ctx.beginPath();
+        ctx.arc(0, 0, p.size * 0.72, 0, Math.PI * 2);
+        ctx.fill();
+      } else {
+        ctx.translate(px, py);
+        ctx.rotate(Math.sin(time * 1.4 + p.phase) * 0.9);
+        ctx.fillStyle = pal.particleLeaf;
+        ctx.beginPath();
+        ctx.ellipse(0, 0, p.size * 1.15, p.size * 0.55, 0, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.restore();
+    }
+  }
+
+  function drawBurstParticles(ctx) {
+    for (const b of burstParticles) {
+      const t = b.life / b.maxLife;
+      const alpha = Math.max(0, 1 - t);
+      ctx.save();
+      ctx.globalAlpha = alpha;
+      ctx.translate(b.x, b.y);
+      if (b.kind === 'heart') {
+        const s = b.size * (0.85 + 0.35 * Math.sin(t * Math.PI));
+        ctx.fillStyle = b.color;
+        ctx.beginPath();
+        ctx.moveTo(0, s * 0.35);
+        ctx.bezierCurveTo(-s, -s * 0.35, -s * 0.5, -s * 1.15, 0, -s * 0.45);
+        ctx.bezierCurveTo(s * 0.5, -s * 1.15, s, -s * 0.35, 0, s * 0.35);
+        ctx.fill();
+      } else if (b.kind === 'star') {
+        drawStarShape(ctx, 0, 0, 5, b.size, b.size * 0.48, b.color, '#d98c08');
+      } else {
+        ctx.fillStyle = b.color;
+        ctx.beginPath();
+        ctx.arc(0, 0, b.size * (1 - t * 0.5), 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.restore();
+    }
+  }
+
+  // =========================================================================
+  // 9. COZY 2D ISOMETRIC ART RENDERER
+  // =========================================================================
+  function drawStarShape(ctx, cx, cy, spikes, outerR, innerR, fill, stroke) {
+    let rot = (Math.PI / 2) * 3;
+    const step = Math.PI / spikes;
+    ctx.beginPath();
+    ctx.moveTo(cx, cy - outerR);
+    for (let i = 0; i < spikes; i++) {
+      ctx.lineTo(cx + Math.cos(rot) * outerR, cy + Math.sin(rot) * outerR);
+      rot += step;
+      ctx.lineTo(cx + Math.cos(rot) * innerR, cy + Math.sin(rot) * innerR);
+      rot += step;
+    }
+    ctx.closePath();
+    ctx.fillStyle = fill;
+    ctx.fill();
+    if (stroke) {
+      ctx.strokeStyle = stroke;
+      ctx.lineWidth = Math.max(1.2, outerR * 0.14);
+      ctx.stroke();
+    }
+  }
+
+  function drawDioramaBase(ctx, m, gridSize, time, hover, blocked, arenaId = 'meadow') {
+    const pal = getArena(arenaId);
+    const hw = m.tileW * 0.5;
+    const hh = m.tileH * 0.5;
+
+    // 1) Floating soft drop shadow beneath the entire diorama
+    const centerPt = gridToScreen((gridSize - 1) * 0.5, (gridSize - 1) * 0.5, m);
+    ctx.save();
+    ctx.fillStyle = pal.shadow;
+    ctx.beginPath();
+    ctx.ellipse(
+      centerPt.x,
+      centerPt.y + m.depth + m.tileH * 0.52,
+      gridSize * hw * 0.94,
+      gridSize * hh * 0.92,
+      0, 0, Math.PI * 2
+    );
+    ctx.fill();
+    ctx.restore();
+
+    // 2) Draw each beveled tile + earthy/frosted side walls on bottom edges
+    for (let r = 0; r < gridSize; r++) {
+      for (let c = 0; c < gridSize; c++) {
+        const pt = gridToScreen(r, c, m);
+        const tx = pt.topX;
+        const ty = pt.topY;
+        const isEven = (r + c) % 2 === 0;
+
+        if (r === gridSize - 1) {
+          ctx.beginPath();
+          ctx.moveTo(tx - hw, ty + hh);
+          ctx.lineTo(tx, ty + m.tileH);
+          ctx.lineTo(tx, ty + m.tileH + m.depth);
+          ctx.lineTo(tx - hw, ty + hh + m.depth);
+          ctx.closePath();
+          ctx.fillStyle = isEven ? pal.sideLeft[0] : pal.sideLeft[1];
+          ctx.fill();
+
+          ctx.beginPath();
+          ctx.moveTo(tx - hw, ty + hh);
+          ctx.lineTo(tx, ty + m.tileH);
+          ctx.lineTo(tx, ty + m.tileH + m.depth * 0.28);
+          ctx.lineTo(tx - hw, ty + hh + m.depth * 0.28);
+          ctx.closePath();
+          ctx.fillStyle = pal.lipLeft;
+          ctx.fill();
+        }
+        if (c === gridSize - 1) {
+          ctx.beginPath();
+          ctx.moveTo(tx + hw, ty + hh);
+          ctx.lineTo(tx, ty + m.tileH);
+          ctx.lineTo(tx, ty + m.tileH + m.depth);
+          ctx.lineTo(tx + hw, ty + hh + m.depth);
+          ctx.closePath();
+          ctx.fillStyle = isEven ? pal.sideRight[0] : pal.sideRight[1];
+          ctx.fill();
+
+          ctx.beginPath();
+          ctx.moveTo(tx + hw, ty + hh);
+          ctx.lineTo(tx, ty + m.tileH);
+          ctx.lineTo(tx, ty + m.tileH + m.depth * 0.28);
+          ctx.lineTo(tx + hw, ty + hh + m.depth * 0.28);
+          ctx.closePath();
+          ctx.fillStyle = pal.lipRight;
+          ctx.fill();
+        }
+
+        // Top tile diamond
+        ctx.beginPath();
+        ctx.moveTo(tx, ty);
+        ctx.lineTo(tx + hw, ty + hh);
+        ctx.lineTo(tx, ty + m.tileH);
+        ctx.lineTo(tx - hw, ty + hh);
+        ctx.closePath();
+
+        const grad = ctx.createLinearGradient(tx - hw * 0.4, ty, tx + hw * 0.4, ty + m.tileH);
+        const stops = isEven ? pal.tileEven : pal.tileOdd;
+        grad.addColorStop(0, stops[0]);
+        grad.addColorStop(1, stops[1]);
+        ctx.fillStyle = grad;
+        ctx.fill();
+
+        // Crisp sunlit bevel outline
+        ctx.strokeStyle = pal.bevel;
+        ctx.lineWidth = Math.max(1, m.tileW * 0.015);
+        ctx.stroke();
+
+        // Subtle seeded flower/leaf/snow detail on open tiles
+        const seed = (r * 31 + c * 17) % 11;
+        if (seed === 2 || seed === 7) {
+          ctx.fillStyle = seed === 2 ? pal.specks[0] : pal.specks[1];
+          const fx = tx + ((seed - 4) * m.tileW * 0.04);
+          const fy = ty + hh + ((seed % 3 - 1) * m.tileH * 0.08);
+          ctx.beginPath();
+          ctx.arc(fx, fy, Math.max(1.5, m.tileW * 0.022), 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        // Hover highlight (desktop)
+        if (hover && hover[0] === r && hover[1] === c) {
+          ctx.beginPath();
+          ctx.moveTo(tx, ty + 2);
+          ctx.lineTo(tx + hw - 3, ty + hh);
+          ctx.lineTo(tx, ty + m.tileH - 2);
+          ctx.lineTo(tx - hw + 3, ty + hh);
+          ctx.closePath();
+          ctx.fillStyle = 'rgba(255, 255, 235, 0.28)';
+          ctx.fill();
+          ctx.strokeStyle = 'rgba(255, 250, 200, 0.85)';
+          ctx.lineWidth = 2;
+          ctx.stroke();
+        }
+
+        // Blocked move flash
+        if (blocked && blocked.r === r && blocked.c === c && blocked.timer > 0) {
+          const a = Math.min(1, blocked.timer * 3);
+          ctx.beginPath();
+          ctx.moveTo(tx, ty + 2);
+          ctx.lineTo(tx + hw - 3, ty + hh);
+          ctx.lineTo(tx, ty + m.tileH - 2);
+          ctx.lineTo(tx - hw + 3, ty + hh);
+          ctx.closePath();
+          ctx.fillStyle = `rgba(255, 86, 74, ${0.42 * a})`;
+          ctx.fill();
+        }
+      }
+    }
+  }
+
+  function drawSiblingPads(ctx, m, lvl, time) {
+    const drawPad = (r, c, colorMain, colorGlow) => {
+      const pt = gridToScreen(r, c, m);
+      const pulse = 1 + 0.06 * Math.sin(time * 3.2);
+      ctx.save();
+      ctx.translate(pt.x, pt.y);
+      ctx.scale(1, 0.52);
+      ctx.beginPath();
+      ctx.arc(0, 0, m.tileW * 0.29 * pulse, 0, Math.PI * 2);
+      ctx.fillStyle = colorGlow;
+      ctx.fill();
+      ctx.lineWidth = Math.max(2, m.tileW * 0.032);
+      ctx.strokeStyle = colorMain;
+      ctx.stroke();
+      ctx.restore();
+    };
+    drawPad(lvl.blue[0][0], lvl.blue[0][1], '#38a5ff', 'rgba(56, 165, 255, 0.25)');
+    drawPad(lvl.blue[1][0], lvl.blue[1][1], '#38a5ff', 'rgba(56, 165, 255, 0.25)');
+    drawPad(lvl.red[0][0], lvl.red[0][1], '#ff625c', 'rgba(255, 98, 92, 0.25)');
+    drawPad(lvl.red[1][0], lvl.red[1][1], '#ff625c', 'rgba(255, 98, 92, 0.25)');
+  }
+
+  function drawHintGuide(ctx, m, time) {
+    if (!hintState || hintState.timer <= 0) return;
+    const pts = hintState.path.map(([r, c]) => gridToScreen(r, c, m));
+    if (pts.length < 2) return;
+    const alpha = Math.min(1, hintState.timer) * (0.55 + 0.35 * Math.sin(time * 5));
+    ctx.save();
+    ctx.globalAlpha = alpha;
+    ctx.strokeStyle = hintState.color === 'blue' ? '#b3e5ff' : '#ffd0cc';
+    ctx.lineWidth = Math.max(4, m.tileW * 0.09);
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+    ctx.setLineDash([m.tileW * 0.14, m.tileW * 0.14]);
+    ctx.lineDashOffset = -time * 36;
+    ctx.beginPath();
+    ctx.moveTo(pts[0].x, pts[0].y);
+    for (let i = 1; i < pts.length; i++) ctx.lineTo(pts[i].x, pts[i].y);
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  function drawGlowingPath(ctx, m, pathArr, color, time) {
+    if (!pathArr || pathArr.length < 2) return;
+    const pts = pathArr.map(([r, c]) => gridToScreen(r, c, m));
+    const isBlue = color === 'blue';
+    const outerCol = isBlue ? 'rgba(56, 178, 255, 0.42)' : 'rgba(255, 98, 92, 0.42)';
+    const mainCol = isBlue ? '#38adff' : '#ff645e';
+    const coreCol = isBlue ? '#d4f2ff' : '#ffe1de';
+    const glowShadow = isBlue ? '#2aa3ff' : '#ff524c';
+
+    // 1) Soft outer bloom
+    ctx.save();
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+    ctx.strokeStyle = outerCol;
+    ctx.lineWidth = m.tileW * 0.25;
+    ctx.shadowColor = glowShadow;
+    ctx.shadowBlur = m.tileW * 0.22;
+    ctx.beginPath();
+    ctx.moveTo(pts[0].x, pts[0].y);
+    for (let i = 1; i < pts.length; i++) ctx.lineTo(pts[i].x, pts[i].y);
+    ctx.stroke();
+
+    // 2) Saturated luminous trail
+    ctx.shadowBlur = m.tileW * 0.1;
+    ctx.strokeStyle = mainCol;
+    ctx.lineWidth = m.tileW * 0.145;
+    ctx.stroke();
+
+    // 3) Bright inner core
+    ctx.shadowBlur = 0;
+    ctx.strokeStyle = coreCol;
+    ctx.lineWidth = m.tileW * 0.055;
+    ctx.stroke();
+
+    // 4) Animated sparkling directional dots flowing along the path
+    const segCount = pts.length - 1;
+    const numDots = Math.max(2, segCount);
+    for (let d = 0; d < numDots; d++) {
+      const progress = ((time * 0.9 + d / numDots) % 1) * segCount;
+      const segIdx = Math.min(segCount - 1, Math.floor(progress));
+      const frac = progress - segIdx;
+      const sx = pts[segIdx].x + (pts[segIdx + 1].x - pts[segIdx].x) * frac;
+      const sy = pts[segIdx].y + (pts[segIdx + 1].y - pts[segIdx].y) * frac;
+      ctx.fillStyle = '#ffffff';
+      ctx.shadowColor = '#ffffff';
+      ctx.shadowBlur = 6;
+      ctx.beginPath();
+      ctx.arc(sx, sy, Math.max(2.2, m.tileW * 0.032), 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.restore();
+  }
+
+  function drawTree(ctx, x, y, m, time, seed, arenaId = 'meadow') {
+    const pal = getArena(arenaId);
+    const s = m.tileW * 0.011;
+    const sway = Math.sin(time * 1.6 + seed) * 1.4 * s;
+    ctx.save();
+    ctx.translate(x, y);
+
+    // Shadow
+    ctx.fillStyle = pal.shadow;
+    ctx.beginPath();
+    ctx.ellipse(2 * s, 2 * s, 22 * s, 11 * s, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Trunk
+    ctx.fillStyle = pal.treeTrunk[0];
+    ctx.beginPath();
+    ctx.moveTo(-6 * s, 2 * s);
+    ctx.lineTo(6 * s, 2 * s);
+    ctx.lineTo(4 * s, -22 * s);
+    ctx.lineTo(-4 * s, -22 * s);
+    ctx.closePath();
+    ctx.fill();
+    ctx.fillStyle = pal.treeTrunk[1];
+    ctx.fillRect(-3.5 * s, -20 * s, 3 * s, 21 * s);
+
+    // Cozy layered rounded canopy
+    const drawPuff = (px, py, r, col) => {
+      ctx.fillStyle = col;
+      ctx.beginPath();
+      ctx.arc(px + sway, py, r, 0, Math.PI * 2);
+      ctx.fill();
+    };
+    const p = pal.treePuffs;
+    drawPuff(-12 * s, -24 * s, 14 * s, p[0]);
+    drawPuff(12 * s, -24 * s, 14 * s, p[1]);
+    drawPuff(0, -32 * s, 18 * s, p[2]);
+    drawPuff(-9 * s, -30 * s, 13 * s, p[3]);
+    drawPuff(8 * s, -31 * s, 12 * s, p[4]);
+    drawPuff(-3 * s, -39 * s, 11 * s, p[5]);
+    drawPuff(-6 * s, -42 * s, 5.5 * s, p[6]);
+
+    // Tiny cozy blossom/snow dots
+    ctx.fillStyle = pal.treeDots;
+    ctx.beginPath();
+    ctx.arc(-8 * s + sway, -34 * s, 2.2 * s, 0, Math.PI * 2);
+    ctx.arc(9 * s + sway, -28 * s, 2.0 * s, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+  }
+
+  function drawRock(ctx, x, y, m, arenaId = 'meadow') {
+    const pal = getArena(arenaId);
+    const s = m.tileW * 0.011;
+    ctx.save();
+    ctx.translate(x, y);
+
+    // Ground shadow
+    ctx.fillStyle = pal.shadow;
+    ctx.beginPath();
+    ctx.ellipse(2 * s, 4 * s, 23 * s, 11 * s, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Main boulder silhouette
+    ctx.beginPath();
+    ctx.moveTo(-21 * s, 2 * s);
+    ctx.quadraticCurveTo(-22 * s, -15 * s, -7 * s, -20 * s);
+    ctx.quadraticCurveTo(9 * s, -23 * s, 19 * s, -11 * s);
+    ctx.quadraticCurveTo(23 * s, -1 * s, 17 * s, 5 * s);
+    ctx.quadraticCurveTo(0, 10 * s, -21 * s, 2 * s);
+    ctx.closePath();
+    ctx.fillStyle = pal.rockBase;
+    ctx.fill();
+
+    // Sunlit top-left facet
+    ctx.beginPath();
+    ctx.moveTo(-17 * s, -3 * s);
+    ctx.quadraticCurveTo(-16 * s, -15 * s, -5 * s, -18 * s);
+    ctx.quadraticCurveTo(6 * s, -19 * s, 11 * s, -10 * s);
+    ctx.quadraticCurveTo(0, -4 * s, -17 * s, -3 * s);
+    ctx.closePath();
+    ctx.fillStyle = pal.rockLight;
+    ctx.fill();
+
+    // Moss or snow cap
+    ctx.beginPath();
+    ctx.ellipse(-4 * s, -14 * s, 11 * s, 5.5 * s, -0.18, 0, Math.PI * 2);
+    ctx.fillStyle = pal.rockCap[0];
+    ctx.fill();
+    ctx.beginPath();
+    ctx.ellipse(-7 * s, -15.5 * s, 5.5 * s, 2.8 * s, -0.2, 0, Math.PI * 2);
+    ctx.fillStyle = pal.rockCap[1];
+    ctx.fill();
+
+    ctx.restore();
+  }
+
+  function drawFence(ctx, x, y, m, arenaId = 'meadow') {
+    const pal = getArena(arenaId);
+    const s = m.tileW * 0.011;
+    ctx.save();
+    ctx.translate(x, y);
+
+    // Shadow
+    ctx.fillStyle = pal.shadow;
+    ctx.beginPath();
+    ctx.ellipse(0, 4 * s, 24 * s, 9 * s, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Horizontal rails
+    const drawRail = (ry) => {
+      ctx.fillStyle = pal.fenceRail;
+      ctx.strokeStyle = pal.fenceStroke;
+      ctx.lineWidth = Math.max(1.2, 1.5 * s);
+      ctx.beginPath();
+      ctx.roundRect(-22 * s, ry, 44 * s, 5.5 * s, 2.5 * s);
+      ctx.fill();
+      ctx.stroke();
+    };
+    drawRail(-16 * s);
+    drawRail(-7 * s);
+
+    // Three vertical wooden posts
+    const postXs = [-16, 0, 16];
+    for (const px of postXs) {
+      ctx.fillStyle = pal.fencePost;
+      ctx.strokeStyle = pal.fenceStroke;
+      ctx.lineWidth = Math.max(1.2, 1.5 * s);
+      ctx.beginPath();
+      ctx.roundRect((px - 4.2) * s, -22 * s, 8.4 * s, 26 * s, 2.5 * s);
+      ctx.fill();
+      ctx.stroke();
+
+      // Sunlit or snow-frosted post cap
+      ctx.fillStyle = pal.fenceCap;
+      ctx.beginPath();
+      ctx.roundRect((px - 3.6) * s, -22 * s, 7.2 * s, 4.2 * s, 2 * s);
+      ctx.fill();
+    }
+    ctx.restore();
+  }
+
+  function drawGoldenStarToken(ctx, x, y, m, time, collected) {
+    const s = m.tileW * 0.011;
+    const bob = Math.sin(time * 3.4) * 3.5 * s;
+    ctx.save();
+    ctx.translate(x, y - 10 * s + bob);
+    if (collected) {
+      ctx.globalAlpha = 0.28;
+    } else {
+      ctx.shadowColor = 'rgba(255, 200, 40, 0.85)';
+      ctx.shadowBlur = 12 * s;
+    }
+    const scaleX = collected ? 0.72 : (0.85 + 0.15 * Math.cos(time * 2.6));
+    ctx.scale(scaleX, 1);
+    drawStarShape(ctx, 0, 0, 5, 13 * s, 6 * s, '#ffd84d', '#c77f08');
+    // Glossy center highlight
+    ctx.shadowBlur = 0;
+    ctx.fillStyle = '#fff9d6';
+    ctx.beginPath();
+    ctx.arc(-2 * s, -2.5 * s, 2.4 * s, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+  }
+
+  function drawSiblingCharacter(ctx, x, y, m, color, role, time, isWalking) {
+    const s = m.tileW * 0.0115;
+    const bounce = isWalking
+      ? Math.abs(Math.sin(time * 14)) * 5.5 * s
+      : Math.sin(time * 3.2 + (color === 'blue' ? 0 : 1.7) + (role === 'sister' ? 0.9 : 0)) * 2.2 * s;
+    const breathe = 1 + Math.sin(time * 3.2 + (role === 'sister' ? 1 : 0)) * 0.025;
+
+    ctx.save();
+    ctx.translate(x, y);
+
+    // Soft oval ground shadow
+    ctx.fillStyle = 'rgba(34, 58, 30, 0.28)';
+    ctx.beginPath();
+    ctx.ellipse(0, 3.5 * s, 14.5 * s, 7.2 * s, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.translate(0, -bounce);
+    ctx.scale(1 / breathe, breathe);
+
+    const isBlue = color === 'blue';
+    const outfitMain = isBlue ? '#38a5ff' : '#ff625c';
+    const outfitDark = isBlue ? '#1c6fbd' : '#c93838';
+    const outfitLight = isBlue ? '#7bc9ff' : '#ff9c96';
+    const hairCol = isBlue ? '#4b3324' : '#7a3b20';
+    const skinCol = '#ffdfc4';
+
+    // Little shoes/feet
+    const legSwing = isWalking ? Math.sin(time * 14) * 3 * s : 0;
+    ctx.fillStyle = '#533522';
+    ctx.beginPath();
+    ctx.ellipse(-4.5 * s, -1.5 * s + legSwing * 0.4, 3.6 * s, 2.5 * s, 0, 0, Math.PI * 2);
+    ctx.ellipse(4.5 * s, -1.5 * s - legSwing * 0.4, 3.6 * s, 2.5 * s, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Torso / Outfit
+    ctx.strokeStyle = outfitDark;
+    ctx.lineWidth = Math.max(1.2, 1.5 * s);
+    if (role === 'sister') {
+      // Cute flared dress
+      ctx.fillStyle = outfitMain;
+      ctx.beginPath();
+      ctx.moveTo(-7 * s, -18 * s);
+      ctx.lineTo(7 * s, -18 * s);
+      ctx.lineTo(11.5 * s, -3 * s);
+      ctx.quadraticCurveTo(0, 0.5 * s, -11.5 * s, -3 * s);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+
+      // White peter-pan collar
+      ctx.fillStyle = '#ffffff';
+      ctx.beginPath();
+      ctx.ellipse(-3 * s, -17.5 * s, 3.6 * s, 2.2 * s, 0.25, 0, Math.PI * 2);
+      ctx.ellipse(3 * s, -17.5 * s, 3.6 * s, 2.2 * s, -0.25, 0, Math.PI * 2);
+      ctx.fill();
+    } else {
+      // Cozy hoodie / jacket
+      ctx.fillStyle = outfitMain;
+      ctx.beginPath();
+      ctx.roundRect(-9.5 * s, -19.5 * s, 19 * s, 16.5 * s, 6 * s);
+      ctx.fill();
+      ctx.stroke();
+
+      // Jacket detail (pocket for Blue Brother, cream stripe for Red Brother)
+      if (isBlue) {
+        ctx.fillStyle = outfitLight;
+        ctx.beginPath();
+        ctx.roundRect(-5 * s, -11 * s, 10 * s, 5.5 * s, 2.5 * s);
+        ctx.fill();
+      } else {
+        ctx.fillStyle = '#fff3d6';
+        ctx.fillRect(-1.5 * s, -19 * s, 3 * s, 15 * s);
+      }
+    }
+
+    // Little arms
+    ctx.fillStyle = outfitMain;
+    ctx.beginPath();
+    ctx.ellipse(-10.5 * s, -12 * s, 3.2 * s, 5.5 * s, 0.25, 0, Math.PI * 2);
+    ctx.ellipse(10.5 * s, -12 * s, 3.2 * s, 5.5 * s, -0.25, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Back hair for sisters (ponytail or pigtails)
+    ctx.fillStyle = hairCol;
+    if (role === 'sister') {
+      if (isBlue) {
+        // Side ponytail + sky-blue bow
+        ctx.beginPath();
+        ctx.ellipse(12 * s, -27 * s, 5.5 * s, 7.5 * s, -0.35, 0, Math.PI * 2);
+        ctx.fill();
+      } else {
+        // Cute twin pigtails
+        ctx.beginPath();
+        ctx.ellipse(-12.5 * s, -26 * s, 4.8 * s, 6.8 * s, 0.3, 0, Math.PI * 2);
+        ctx.ellipse(12.5 * s, -26 * s, 4.8 * s, 6.8 * s, -0.3, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+
+    // Head
+    ctx.fillStyle = skinCol;
+    ctx.strokeStyle = '#c99774';
+    ctx.lineWidth = Math.max(1, 1.3 * s);
+    ctx.beginPath();
+    ctx.arc(0, -28 * s, 11.2 * s, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+
+    // Rosy cheeks
+    ctx.fillStyle = 'rgba(255, 134, 134, 0.45)';
+    ctx.beginPath();
+    ctx.ellipse(-6.2 * s, -25.2 * s, 2.5 * s, 1.6 * s, 0, 0, Math.PI * 2);
+    ctx.ellipse(6.2 * s, -25.2 * s, 2.5 * s, 1.6 * s, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Expressive cute eyes
+    ctx.fillStyle = '#332015';
+    ctx.beginPath();
+    ctx.arc(-4.2 * s, -27.5 * s, 1.9 * s, 0, Math.PI * 2);
+    ctx.arc(4.2 * s, -27.5 * s, 1.9 * s, 0, Math.PI * 2);
+    ctx.fill();
+    // Eye sparkles
+    ctx.fillStyle = '#ffffff';
+    ctx.beginPath();
+    ctx.arc(-4.7 * s, -28.2 * s, 0.7 * s, 0, Math.PI * 2);
+    ctx.arc(3.7 * s, -28.2 * s, 0.7 * s, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Warm smile
+    ctx.strokeStyle = '#703d2a';
+    ctx.lineWidth = Math.max(1, 1.3 * s);
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.arc(0, -25.2 * s, 2.7 * s, 0.15 * Math.PI, 0.85 * Math.PI);
+    ctx.stroke();
+
+    // Hair bangs & Headwear
+    ctx.fillStyle = hairCol;
+    ctx.beginPath();
+    ctx.arc(0, -30.5 * s, 11.2 * s, Math.PI * 1.05, Math.PI * 1.95);
+    ctx.quadraticCurveTo(4 * s, -32 * s, 0, -33.5 * s);
+    ctx.quadraticCurveTo(-5 * s, -31.5 * s, -10.8 * s, -30.5 * s);
+    ctx.fill();
+
+    if (role === 'brother' && isBlue) {
+      // Blue baseball cap
+      ctx.fillStyle = '#2b95f0';
+      ctx.strokeStyle = '#185c9e';
+      ctx.lineWidth = Math.max(1, 1.3 * s);
+      ctx.beginPath();
+      ctx.arc(0, -33 * s, 10.6 * s, Math.PI, 0);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+      // Cap brim
+      ctx.fillStyle = '#1e78cc';
+      ctx.beginPath();
+      ctx.ellipse(4 * s, -33 * s, 9.5 * s, 3 * s, -0.06, 0, Math.PI * 2);
+      ctx.fill();
+    } else if (role === 'brother' && !isBlue) {
+      // Messy hair tufts for Red Brother
+      ctx.fillStyle = hairCol;
+      ctx.beginPath();
+      ctx.moveTo(-6 * s, -38 * s);
+      ctx.lineTo(-2 * s, -44 * s);
+      ctx.lineTo(1 * s, -38 * s);
+      ctx.lineTo(5 * s, -43 * s);
+      ctx.lineTo(7 * s, -37 * s);
+      ctx.closePath();
+      ctx.fill();
+    } else if (role === 'sister' && isBlue) {
+      // Sky-blue hair bow
+      ctx.fillStyle = '#47b0ff';
+      ctx.strokeStyle = '#1b6bbd';
+      ctx.lineWidth = Math.max(1, 1.1 * s);
+      ctx.beginPath();
+      ctx.ellipse(7.5 * s, -35.5 * s, 4.2 * s, 2.6 * s, 0.35, 0, Math.PI * 2);
+      ctx.ellipse(12 * s, -32 * s, 4.2 * s, 2.6 * s, 0.35, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+    } else if (role === 'sister' && !isBlue) {
+      // Coral-red pigtail ribbons
+      ctx.fillStyle = '#ff5a54';
+      ctx.beginPath();
+      ctx.arc(-10.5 * s, -31.5 * s, 3.1 * s, 0, Math.PI * 2);
+      ctx.arc(10.5 * s, -31.5 * s, 3.1 * s, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    ctx.restore();
+  }
+
+  function samplePathPosition(pathArr, t, m) {
+    if (!pathArr || pathArr.length < 2) {
+      const p = gridToScreen(pathArr[0][0], pathArr[0][1], m);
+      return { x: p.x, y: p.y, depth: pathArr[0][0] + pathArr[0][1] };
+    }
+    const maxSeg = pathArr.length - 1;
+    const clamped = Math.max(0, Math.min(1, t));
+    const exact = clamped * maxSeg;
+    const i = Math.min(maxSeg - 1, Math.floor(exact));
+    const f = exact - i;
+    const a = pathArr[i];
+    const b = pathArr[i + 1];
+    const pa = gridToScreen(a[0], a[1], m);
+    const pb = gridToScreen(b[0], b[1], m);
+    const r = a[0] + (b[0] - a[0]) * f;
+    const c = a[1] + (b[1] - a[1]) * f;
+    return {
+      x: pa.x + (pb.x - pa.x) * f,
+      y: pa.y + (pb.y - pa.y) * f,
+      depth: r + c
+    };
+  }
+
+  // =========================================================================
+  // 10. RENDER LOOPS (Gameplay & Animated Menu Diorama)
+  // =========================================================================
+  const menuDemoLevel = {
+    size: 4,
+    blue: [[0, 0], [3, 1]],
+    red: [[0, 3], [3, 2]],
+    obstacles: [[1, 1, 'tree'], [2, 2, 'rock'], [1, 2, 'fence']],
+    stars: [[0, 1]],
+    demoBluePath: [[0, 0], [1, 0], [2, 0], [3, 0], [3, 1]],
+    demoRedPath: [[0, 3], [1, 3], [2, 3], [3, 3], [3, 2]]
+  };
+
+  function renderMenuScene(time) {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2.5);
+    const w = window.innerWidth;
+    const h = window.innerHeight;
+    menuCtx.save();
+    menuCtx.scale(dpr, dpr);
+    menuCtx.clearRect(0, 0, w, h);
+
+    drawAmbientParticles(menuCtx, w, h, time);
+
+    // Draw a gently floating miniature isometric island behind/around the menu
+    const m = { cssW: w, cssH: h, dpr, tileW: 80, tileH: 40, depth: 20, originX: w * 0.5, originY: h * 0.5 };
+    computeIsoLayout(m, w, h, menuDemoLevel.size, w > 720 ? 0.72 : 0.86);
+    m.originY += Math.sin(time * 1.4) * 5 + h * 0.01;
+
+    menuCtx.save();
+    menuCtx.globalAlpha = 0.88;
+    drawDioramaBase(menuCtx, m, menuDemoLevel.size, time, null, null);
+    drawSiblingPads(menuCtx, m, menuDemoLevel, time);
+    drawGlowingPath(menuCtx, m, menuDemoLevel.demoBluePath, 'blue', time);
+    drawGlowingPath(menuCtx, m, menuDemoLevel.demoRedPath, 'red', time);
+
+    const drawables = [];
+    for (const [r, c, kind] of menuDemoLevel.obstacles) {
+      const p = gridToScreen(r, c, m);
+      drawables.push({ depth: r + c, fn: () => {
+        if (kind === 'tree') drawTree(menuCtx, p.x, p.y, m, time, r * 3 + c);
+        else if (kind === 'rock') drawRock(menuCtx, p.x, p.y, m);
+        else drawFence(menuCtx, p.x, p.y, m);
+      }});
+    }
+    const sp = gridToScreen(0, 1, m);
+    drawables.push({ depth: 1.05, fn: () => drawGoldenStarToken(menuCtx, sp.x, sp.y, m, time, false) });
+
+    const chars = [
+      [menuDemoLevel.blue[0], 'blue', 'brother'],
+      [menuDemoLevel.blue[1], 'blue', 'sister'],
+      [menuDemoLevel.red[0], 'red', 'brother'],
+      [menuDemoLevel.red[1], 'red', 'sister']
+    ];
+    for (const [[r, c], col, role] of chars) {
+      const p = gridToScreen(r, c, m);
+      drawables.push({ depth: r + c + 0.1, fn: () => drawSiblingCharacter(menuCtx, p.x, p.y, m, col, role, time, false) });
+    }
+    drawables.sort((a, b) => a.depth - b.depth);
+    for (const d of drawables) d.fn();
+    menuCtx.restore();
+    menuCtx.restore();
+  }
+
+  function renderGameScene(time) {
+    if (!level) return;
+    gameCtx.save();
+    gameCtx.scale(iso.dpr, iso.dpr);
+    gameCtx.clearRect(0, 0, iso.cssW, iso.cssH);
+
+    drawAmbientParticles(gameCtx, iso.cssW, iso.cssH, time, currentArenaId);
+
+    // Apply micro-shake on blocked move
+    if (shakeTimer > 0) {
+      const mag = shakeTimer * 24;
+      gameCtx.translate(Math.sin(time * 70) * mag, Math.cos(time * 60) * mag * 0.4);
+    }
+
+    drawDioramaBase(gameCtx, iso, level.size, time, phase === 'playing' ? hoverTile : null, blockedFlash, currentArenaId);
+    drawSiblingPads(gameCtx, iso, level, time);
+    drawHintGuide(gameCtx, iso, time);
+    drawGlowingPath(gameCtx, iso, paths.blue, 'blue', time);
+    drawGlowingPath(gameCtx, iso, paths.red, 'red', time);
+
+    // Depth-sorted props, stars, and siblings (painter's algorithm)
+    const drawables = [];
+
+    for (const [r, c, kind] of level.obstacles) {
+      const pt = gridToScreen(r, c, iso);
+      drawables.push({
+        depth: r + c,
+        fn: () => {
+          if (kind === 'tree') drawTree(gameCtx, pt.x, pt.y, iso, time, r * 7 + c * 3, currentArenaId);
+          else if (kind === 'rock') drawRock(gameCtx, pt.x, pt.y, iso, currentArenaId);
+          else drawFence(gameCtx, pt.x, pt.y, iso, currentArenaId);
+        }
+      });
+    }
+
+    for (const [sr, sc] of level.stars) {
+      const pt = gridToScreen(sr, sc, iso);
+      const isCollected = tileInPath('blue', sr, sc) !== -1 || tileInPath('red', sr, sc) !== -1;
+      drawables.push({
+        depth: sr + sc + 0.05,
+        fn: () => drawGoldenStarToken(gameCtx, pt.x, pt.y, iso, time, isCollected)
+      });
+    }
+
+    // Siblings (static at endpoints during play, walking toward midpoint during reunion!)
+    const walkT = phase === 'reuniting' || phase === 'won' ? Math.min(1, reunionProgress) : 0;
+    const isWalking = phase === 'reuniting' && reunionProgress < 0.98;
+
+    const addPairChars = (color) => {
+      const p = paths[color];
+      if (walkT > 0 && p.length >= 2) {
+        const startsAtBrother = sameTile(p[0], level[color][0]);
+        const brotherT = startsAtBrother ? walkT * 0.46 : 1 - walkT * 0.46;
+        const sisterT = startsAtBrother ? 1 - walkT * 0.46 : walkT * 0.46;
+        const bPos = samplePathPosition(p, brotherT, iso);
+        const sPos = samplePathPosition(p, sisterT, iso);
+        drawables.push({
+          depth: bPos.depth + 0.12,
+          fn: () => drawSiblingCharacter(gameCtx, bPos.x, bPos.y, iso, color, 'brother', time, isWalking)
+        });
+        drawables.push({
+          depth: sPos.depth + 0.13,
+          fn: () => drawSiblingCharacter(gameCtx, sPos.x, sPos.y, iso, color, 'sister', time, isWalking)
+        });
+      } else {
+        const [bTile, sTile] = level[color];
+        const bp = gridToScreen(bTile[0], bTile[1], iso);
+        const sp = gridToScreen(sTile[0], sTile[1], iso);
+        drawables.push({
+          depth: bTile[0] + bTile[1] + 0.12,
+          fn: () => drawSiblingCharacter(gameCtx, bp.x, bp.y, iso, color, 'brother', time, false)
+        });
+        drawables.push({
+          depth: sTile[0] + sTile[1] + 0.12,
+          fn: () => drawSiblingCharacter(gameCtx, sp.x, sp.y, iso, color, 'sister', time, false)
+        });
+      }
+    };
+
+    addPairChars('blue');
+    addPairChars('red');
+
+    drawables.sort((a, b) => a.depth - b.depth);
+    for (const d of drawables) d.fn();
+
+    drawBurstParticles(gameCtx);
+    gameCtx.restore();
+  }
+
+  let lastFrameTime = 0;
+  let rafId = null;
+
+  function tick(ts) {
+    const time = ts * 0.001;
+    const dt = Math.min(0.05, lastFrameTime ? (ts - lastFrameTime) * 0.001 : 0.016);
+    lastFrameTime = ts;
+
+    updateParticles(dt);
+
+    if (shakeTimer > 0) shakeTimer = Math.max(0, shakeTimer - dt);
+    if (blockedFlash) {
+      blockedFlash.timer -= dt;
+      if (blockedFlash.timer <= 0) blockedFlash = null;
+    }
+    if (hintState) {
+      hintState.timer -= dt;
+      if (hintState.timer <= 0) hintState = null;
+    }
+
+    if (currentScreen === 'menu') {
+      renderMenuScene(time);
+    } else if (currentScreen === 'game') {
+      if (phase === 'reuniting') {
+        reunionProgress += dt * 0.85;
+        if (reunionProgress >= 1 && !reunionDoneTriggered) {
+          reunionDoneTriggered = true;
+          const bMid = samplePathPosition(paths.blue, 0.5, iso);
+          const rMid = samplePathPosition(paths.red, 0.5, iso);
+          spawnBurst(bMid.x, bMid.y - iso.tileH * 0.6, '#ff6b8b', 10, 'heart');
+          spawnBurst(rMid.x, rMid.y - iso.tileH * 0.6, '#ff6b8b', 10, 'heart');
+          spawnBurst(bMid.x, bMid.y - iso.tileH * 0.4, '#ffe169', 10, 'star');
+          spawnBurst(rMid.x, rMid.y - iso.tileH * 0.4, '#ffe169', 10, 'star');
+          setTimeout(() => {
+            if (phase === 'reuniting') finishLevelWin();
+          }, 520);
+        }
+      }
+      renderGameScene(time);
+    }
+
+    rafId = requestAnimationFrame(tick);
+  }
+
+  // =========================================================================
+  // 11. GAMEPLAY INTERACTION & RULES
+  // =========================================================================
+  function clonePaths() {
+    return {
+      blue: paths.blue.map(t => [t[0], t[1]]),
+      red: paths.red.map(t => [t[0], t[1]])
+    };
+  }
+
+  function pushUndo(snapshot) {
+    undoStack.push(snapshot);
+    if (undoStack.length > 40) undoStack.shift();
+    updateHud();
+  }
+
+  function triggerBlocked(r, c, msg) {
+    shakeTimer = 0.22;
+    blockedFlash = { r, c, timer: 0.35 };
+    const now = performance.now();
+    if (now - lastBlockedSoundAt > 240) {
+      Sound.playBlocked();
+      lastBlockedSoundAt = now;
+    }
+    if (msg) setGuidance(msg);
+  }
+
+  function setGuidance(text) {
+    els.guidanceText.textContent = text;
+  }
+
+  function getCanvasCoords(e) {
+    const rect = gameCanvas.getBoundingClientRect();
+    return {
+      x: e.clientX - rect.left,
+      y: e.clientY - rect.top
+    };
+  }
+
+  function updateCursorForTile(tile) {
+    if (phase !== 'playing') {
+      gameCanvas.style.cursor = 'default';
+      return;
+    }
+    if (isDragging) {
+      gameCanvas.style.cursor = 'grabbing';
+      return;
+    }
+    if (!tile) {
+      gameCanvas.style.cursor = 'default';
+      return;
+    }
+    const [r, c] = tile;
+    if (getSiblingAt(r, c)) {
+      gameCanvas.style.cursor = 'pointer';
+      return;
+    }
+    if (tileInPath('blue', r, c) !== -1 || tileInPath('red', r, c) !== -1) {
+      gameCanvas.style.cursor = 'grab';
+      return;
+    }
+    gameCanvas.style.cursor = 'default';
+  }
+
+  function handlePointerDown(e) {
+    if (currentScreen !== 'game' || phase !== 'playing') return;
+    Sound.unlock();
+    const { x, y } = getCanvasCoords(e);
+    const tile = screenToGrid(x, y, iso, level.size);
+    if (!tile) return;
+
+    const [r, c] = tile;
+    const sib = getSiblingAt(r, c);
+    if (sib) {
+      dragSnapshot = { paths: clonePaths(), movesUsed };
+      activeColor = sib.color;
+      isDragging = true;
+      dragMoved = false;
+      dragStartTile = [r, c];
+      paths[activeColor] = [[r, c]];
+      syncCollectedStarsSet();
+      Sound.playStep(0);
+      gameCanvas.setPointerCapture(e.pointerId);
+      updateCursorForTile(tile);
+      updateHud();
+      return;
+    }
+
+    // Resume dragging from an existing path tile
+    for (const col of ['blue', 'red']) {
+      const idx = tileInPath(col, r, c);
+      if (idx !== -1) {
+        dragSnapshot = { paths: clonePaths(), movesUsed };
+        activeColor = col;
+        isDragging = true;
+        dragMoved = false;
+        dragStartTile = [r, c];
+        paths[col] = paths[col].slice(0, idx + 1);
+        syncCollectedStarsSet();
+        Sound.playStep(idx);
+        gameCanvas.setPointerCapture(e.pointerId);
+        updateCursorForTile(tile);
+        updateHud();
+        return;
+      }
+    }
+  }
+
+  function tryStepTo(r, c) {
+    if (!activeColor || phase !== 'playing') return;
+    const p = paths[activeColor];
+    if (!p.length) return;
+    const tip = p[p.length - 1];
+    if (sameTile(tip, [r, c])) return;
+
+    // Backtracking over own path smoothly erases steps
+    const ownIdx = tileInPath(activeColor, r, c);
+    if (ownIdx !== -1 && ownIdx < p.length - 1) {
+      paths[activeColor] = p.slice(0, ownIdx + 1);
+      dragMoved = true;
+      syncCollectedStarsSet();
+      Sound.playErase();
+      updateHud();
+      return;
+    }
+
+    // Must be orthogonally adjacent to current tip
+    if (!isOrthogonal(tip, [r, c])) return;
+
+    // If this pair is already connected, don't extend past destination
+    if (isPairConnected(activeColor)) return;
+
+    // Check obstacle
+    const obs = getObstacleAt(r, c);
+    if (obs) {
+      const label = obs === 'tree' ? 'a cozy tree' : obs === 'rock' ? 'a mossy boulder' : 'a wooden fence';
+      triggerBlocked(r, c, `Blocked by ${label} — try routing around it!`);
+      return;
+    }
+
+    // Check other sibling endpoint
+    const otherColor = activeColor === 'blue' ? 'red' : 'blue';
+    const sib = getSiblingAt(r, c);
+    if (sib && sib.color === otherColor) {
+      triggerBlocked(r, c, `That's the ${otherColor} pair's tile — paths can't cross!`);
+      return;
+    }
+
+    // Check collision with other pair's active path
+    if (tileInPath(otherColor, r, c) !== -1) {
+      triggerBlocked(r, c, `Paths cannot cross! Reroute around the ${otherColor} trail.`);
+      return;
+    }
+
+    // Check move budget
+    if (movesUsed >= level.maxMoves) {
+      checkGameOver();
+      return;
+    }
+
+    // Valid step!
+    p.push([r, c]);
+    movesUsed++;
+    dragMoved = true;
+    checkStarPopups(r, c);
+
+    const connectedNow = isPairConnected(activeColor);
+    if (connectedNow) {
+      Sound.playPairConnect();
+      const pt = gridToScreen(r, c, iso);
+      spawnBurst(pt.x, pt.y - iso.tileH * 0.4, activeColor === 'blue' ? '#5cc4ff' : '#ff7b75', 14, 'spark');
+      setGuidance(
+        isPairConnected(otherColor)
+          ? 'Both pairs connected! Siblings are reuniting!'
+          : `${activeColor === 'blue' ? 'Blue' : 'Red'} pair connected! Now connect the ${otherColor} pair.`
+      );
+      // Stop dragging this pair once connected
+      isDragging = false;
+      activeColor = null;
+      if (dragSnapshot) {
+        pushUndo(dragSnapshot);
+        dragSnapshot = null;
+      }
+      updateHud();
+      checkWinOrLose();
+    } else {
+      Sound.playStep(p.length - 1);
+      updateHud();
+      if (movesUsed >= level.maxMoves) {
+        isDragging = false;
+        activeColor = null;
+        if (dragSnapshot) {
+          pushUndo(dragSnapshot);
+          dragSnapshot = null;
+        }
+        checkWinOrLose();
+      }
+    }
+  }
+
+  function handlePointerMove(e) {
+    if (currentScreen !== 'game') return;
+    const { x, y } = getCanvasCoords(e);
+    const tile = screenToGrid(x, y, iso, level.size);
+    hoverTile = tile;
+
+    if (isDragging && tile && phase === 'playing') {
+      const p = paths[activeColor];
+      if (p && p.length) {
+        const tip = p[p.length - 1];
+        const dist = Math.abs(tile[0] - tip[0]) + Math.abs(tile[1] - tip[1]);
+        if (dist === 1) {
+          tryStepTo(tile[0], tile[1]);
+        } else if (dist === 2 && (tile[0] === tip[0] || tile[1] === tip[1])) {
+          // Smooth fast-drag interpolation across 2 straight tiles
+          const midR = (tile[0] + tip[0]) >> 1;
+          const midC = (tile[1] + tip[1]) >> 1;
+          tryStepTo(midR, midC);
+          if (isDragging) tryStepTo(tile[0], tile[1]);
+        }
+      }
+    }
+    updateCursorForTile(tile);
+  }
+
+  function handlePointerUp(e) {
+    if (!isDragging) return;
+    if (gameCanvas.hasPointerCapture && gameCanvas.hasPointerCapture(e.pointerId)) {
+      gameCanvas.releasePointerCapture(e.pointerId);
+    }
+
+    // Tap/click on a sibling without dragging clears that pair's path
+    if (!dragMoved && dragStartTile && getSiblingAt(dragStartTile[0], dragStartTile[1])) {
+      const hadPath = dragSnapshot && dragSnapshot.paths[activeColor].length > 1;
+      paths[activeColor] = [];
+      syncCollectedStarsSet();
+      if (hadPath) {
+        Sound.playErase();
+        pushUndo(dragSnapshot);
+        setGuidance(`Cleared the ${activeColor} pair's path.`);
+      }
+    } else if (dragMoved && dragSnapshot) {
+      pushUndo(dragSnapshot);
+    }
+
+    isDragging = false;
+    activeColor = null;
+    dragSnapshot = null;
+    dragStartTile = null;
+    updateHud();
+    updateCursorForTile(hoverTile);
+    checkWinOrLose();
+  }
+
+  function checkWinOrLose() {
+    if (phase !== 'playing') return;
+    if (isPairConnected('blue') && isPairConnected('red')) {
+      phase = 'reuniting';
+      reunionProgress = 0;
+      reunionDoneTriggered = false;
+      hintState = null;
+      Sound.playWin();
+      setGuidance('Both pairs reunited! Watch them celebrate!');
+      updateHud();
+      return;
+    }
+    checkGameOver();
+  }
+
+  function checkGameOver() {
+    if (phase !== 'playing') return;
+    if (movesUsed >= level.maxMoves && !(isPairConnected('blue') && isPairConnected('red'))) {
+      phase = 'lost';
+      isDragging = false;
+      activeColor = null;
+      Sound.playGameOver();
+      setGuidance('Out of moves! Tap Try Again to retry this meadow.');
+      updateHud();
+      setTimeout(() => {
+        if (phase === 'lost') openModal('lose');
+      }, 280);
+    }
+  }
+
+  function calculateEarnedStars() {
+    const hasTokens = level.stars.length > 0;
+    const collected = countCollectedStars();
+    if (hasTokens) {
+      let earned = 1;
+      if (movesUsed <= level.star2Moves) earned++;
+      if (collected >= level.stars.length) earned++;
+      return Math.min(3, earned);
+    }
+    if (movesUsed <= level.star3Moves) return 3;
+    if (movesUsed <= level.star2Moves) return 2;
+    return 1;
+  }
+
+  function finishLevelWin() {
+    phase = 'won';
+    const arena = getArena(currentArenaId);
+    const arenaLevels = getArenaLevels(currentArenaId);
+    const earned = calculateEarnedStars();
+    const skey = levelSaveKey(currentArenaId, level.id);
+    const prevStars = Number(saveState.stars[skey] || 0);
+    if (earned > prevStars) saveState.stars[skey] = earned;
+    if (level.id >= (saveState.unlocked[currentArenaId] || 1) && level.id < arenaLevels.length) {
+      saveState.unlocked[currentArenaId] = level.id + 1;
+    }
+    persistSave();
+    updateProgressDisplays();
+
+    const arenaIdx = ARENAS.findIndex(a => a.id === currentArenaId);
+    const hasNextLevel = level.id < arenaLevels.length;
+    const hasNextArena = arenaIdx + 1 < ARENAS.length;
+
+    els.winTitle.textContent = !hasNextLevel ? `${arena.name} Master!` : 'Siblings Reunited!';
+    els.winSub.textContent = !hasNextLevel
+      ? `You completed all ${arenaLevels.length} puzzles in ${arena.name}!`
+      : `${arena.icon} ${arena.name} · Level ${level.id}: ${level.name} complete!`;
+
+    const starEls = els.winStars.querySelectorAll('.modal-star');
+    starEls.forEach(el => el.classList.remove('earned'));
+    starEls.forEach((el, idx) => {
+      if (idx < earned) {
+        setTimeout(() => el.classList.add('earned'), 120 + idx * 170);
+      }
+    });
+
+    const stats = [`🐾 ${movesUsed} / ${level.maxMoves} Moves`];
+    if (level.stars.length > 0) {
+      stats.push(`⭐ ${countCollectedStars()} / ${level.stars.length} Tokens`);
+    } else {
+      stats.push(`🎯 3★ Target: ≤ ${level.star3Moves}`);
+    }
+    els.winStats.innerHTML = stats.map(s => `<span class="stat-chip">${s}</span>`).join('');
+
+    if (hasNextLevel) {
+      els.btnNextLevel.textContent = 'Next Level →';
+    } else if (hasNextArena) {
+      const nextArena = ARENAS[arenaIdx + 1];
+      els.btnNextLevel.textContent = `Enter ${nextArena.icon} ${nextArena.name} →`;
+    } else {
+      els.btnNextLevel.textContent = 'Replay from Sunny Meadow';
+    }
+    openModal('win');
+  }
+
+  function performUndo() {
+    if (currentScreen !== 'game' || phase !== 'playing' || !undoStack.length) return;
+    const snap = undoStack.pop();
+    paths = snap.paths;
+    // Keep movesUsed monotonically non-decreasing so move limit remains meaningful,
+    // while cleanly reverting the previous path branch
+    syncCollectedStarsSet();
+    Sound.playErase();
+    setGuidance('Undid last path step.');
+    updateHud();
+  }
+
+  function showHint() {
+    if (currentScreen !== 'game' || phase !== 'playing' || !level) return;
+    Sound.playClick();
+    const targetColor = !isPairConnected('blue') ? 'blue' : (!isPairConnected('red') ? 'red' : 'blue');
+    hintState = {
+      color: targetColor,
+      path: level.solution[targetColor],
+      timer: 4.5
+    };
+    setGuidance(`Hint: Follow the dashed ${targetColor} trail across the grass!`);
+  }
+
+  // =========================================================================
+  // 12. UI NAVIGATION, HUD & LEVEL SELECT
+  // =========================================================================
+  function closeModals() {
+    modals.win.classList.remove('open');
+    modals.lose.classList.remove('open');
+  }
+
+  function openModal(name) {
+    closeModals();
+    if (modals[name]) modals[name].classList.add('open');
+  }
+
+  function applyArenaTheme(arenaId) {
+    document.body.classList.remove('theme-meadow', 'theme-autumn', 'theme-winter');
+    document.body.classList.add(getArena(arenaId).themeClass);
+  }
+
+  function showScreen(name) {
+    closeModals();
+    currentScreen = name;
+    for (const [key, el] of Object.entries(screens)) {
+      el.classList.toggle('active', key === name);
+    }
+    if (name === 'levels') {
+      applyArenaTheme(selectedArenaId);
+      renderLevelGrid();
+    }
+    if (name === 'menu') {
+      applyArenaTheme('meadow');
+      updateProgressDisplays();
+    }
+    if (name === 'game') {
+      applyArenaTheme(currentArenaId);
+      requestAnimationFrame(() => resizeCanvases());
+    }
+  }
+
+  function updateSoundButtons() {
+    const on = Sound.isEnabled();
+    els.btnSoundMenu.textContent = on ? '🔊 Sound: On' : '🔇 Sound: Off';
+    els.btnSoundGame.textContent = on ? '🔊' : '🔇';
+  }
+
+  function updateProgressDisplays() {
+    const total = getTotalStars();
+    const maxStars = getMaxTotalStars();
+    els.menuProgress.textContent = `⭐ ${total} / ${maxStars} Stars Earned`;
+    els.levelsStarTotal.textContent = `⭐ ${total} / ${maxStars}`;
+  }
+
+  function renderArenaTabs() {
+    els.arenaTabs.innerHTML = '';
+    for (const a of ARENAS) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.role = 'tab';
+      btn.setAttribute('aria-selected', a.id === selectedArenaId ? 'true' : 'false');
+      btn.className = `arena-tab arena-${a.id}` + (a.id === selectedArenaId ? ' active' : '');
+      const earned = getArenaStars(a.id);
+      const maxS = getArenaLevels(a.id).length * 3;
+      btn.innerHTML = `<span>${a.icon} ${a.name}</span><span class="arena-tab-stars">⭐ ${earned}/${maxS}</span>`;
+      btn.addEventListener('click', () => {
+        if (selectedArenaId === a.id) return;
+        Sound.playClick();
+        selectedArenaId = a.id;
+        applyArenaTheme(selectedArenaId);
+        renderLevelGrid();
+      });
+      els.arenaTabs.appendChild(btn);
+    }
+  }
+
+  function renderLevelGrid() {
+    updateProgressDisplays();
+    renderArenaTabs();
+    els.levelsGrid.innerHTML = '';
+
+    const arenaLevels = getArenaLevels(selectedArenaId);
+    const unlockedMax = saveState.unlocked[selectedArenaId] || 1;
+    const showDifficultyGroups = true;
+    let lastDiff = null;
+
+    arenaLevels.forEach((lvl, idx) => {
+      if (showDifficultyGroups && lvl.difficulty !== lastDiff) {
+        lastDiff = lvl.difficulty;
+        const heading = document.createElement('div');
+        heading.className = 'difficulty-heading';
+        const diffIcon = lvl.difficulty === 'Easy' ? '🌱' : (lvl.difficulty === 'Medium' ? '🌟' : '🔥');
+        heading.textContent = `${diffIcon} ${lvl.difficulty} (${lvl.size}×${lvl.size})`;
+        els.levelsGrid.appendChild(heading);
+      }
+
+      const unlocked = lvl.id <= unlockedMax;
+      const earned = Number(saveState.stars[levelSaveKey(selectedArenaId, lvl.id)] || 0);
+      const card = document.createElement('button');
+      card.type = 'button';
+      card.className = 'level-card' + (!unlocked ? ' locked' : '') + (earned > 0 ? ' completed' : '');
+      card.disabled = !unlocked;
+
+      let starsHtml = '';
+      for (let st = 1; st <= 3; st++) {
+        starsHtml += `<span class="${st <= earned ? 'star-on' : 'star-off'}">★</span>`;
+      }
+
+      card.innerHTML = `
+        <div class="level-num">${unlocked ? lvl.id : '🔒'}</div>
+        <div class="level-name">${lvl.name}</div>
+        <div class="level-meta">${lvl.size}×${lvl.size} · ${lvl.difficulty}</div>
+        <div class="level-stars" aria-label="${earned} of 3 stars">${starsHtml}</div>
+      `;
+
+      if (unlocked) {
+        card.addEventListener('click', () => {
+          Sound.playClick();
+          startLevel(selectedArenaId, idx);
+        });
+      }
+      els.levelsGrid.appendChild(card);
+    });
+  }
+
+  function startLevel(arenaId, idx) {
+    currentArenaId = arenaId || currentArenaId || 'meadow';
+    selectedArenaId = currentArenaId;
+    const arenaLevels = getArenaLevels(currentArenaId);
+    const arena = getArena(currentArenaId);
+    currentLevelIdx = Math.max(0, Math.min(arenaLevels.length - 1, idx));
+    level = arenaLevels[currentLevelIdx];
+    paths = { blue: [], red: [] };
+    undoStack = [];
+    movesUsed = 0;
+    activeColor = null;
+    isDragging = false;
+    dragMoved = false;
+    dragSnapshot = null;
+    hoverTile = null;
+    phase = 'playing';
+    reunionProgress = 0;
+    reunionDoneTriggered = false;
+    shakeTimer = 0;
+    blockedFlash = null;
+    hintState = null;
+    collectedStarsSet.clear();
+    burstParticles = [];
+
+    els.hudLevelNum.textContent = `${arena.icon} ${arena.name} · L${level.id} · ${level.difficulty}`;
+    els.hudLevelName.textContent = level.name;
+
+    if (level.id === 1) {
+      setGuidance(`Drag from a sibling across the ${arena.groundWord} to reunite them!`);
+    } else if (level.stars.length > 0) {
+      setGuidance(`Connect both pairs and pass through the golden star${level.stars.length > 1 ? 's' : ''} for 3★!`);
+    } else {
+      setGuidance(`Connect both pairs in ≤ ${level.star3Moves} moves for 3★!`);
+    }
+
+    showScreen('game');
+    updateHud();
+    resizeCanvases();
+  }
+
+  function updateHud() {
+    if (!level) return;
+    const movesLeft = Math.max(0, level.maxMoves - movesUsed);
+    els.hudMovesVal.textContent = String(movesLeft);
+    els.hudMoves.classList.toggle('low', movesLeft <= 4 && phase === 'playing');
+
+    els.badgeBlue.classList.toggle('connected', isPairConnected('blue'));
+    els.badgeRed.classList.toggle('connected', isPairConnected('red'));
+
+    if (level.stars.length > 0) {
+      els.badgeStars.classList.add('visible');
+      els.hudStarsVal.textContent = `${countCollectedStars()}/${level.stars.length}`;
+    } else {
+      els.badgeStars.classList.remove('visible');
+    }
+
+    els.btnUndo.disabled = undoStack.length === 0 || phase !== 'playing';
+    els.btnHint.disabled = phase !== 'playing';
+  }
+
+  // =========================================================================
+  // 13. EVENT LISTENERS & KEYBOARD SHORTCUTS
+  // =========================================================================
+  document.getElementById('btn-play').addEventListener('click', () => {
+    Sound.playClick();
+    const aId = selectedArenaId || 'meadow';
+    const maxL = getArenaLevels(aId).length;
+    startLevel(aId, Math.min(maxL - 1, (saveState.unlocked[aId] || 1) - 1));
+  });
+
+  document.getElementById('btn-levels').addEventListener('click', () => {
+    Sound.playClick();
+    showScreen('levels');
+  });
+
+  document.getElementById('btn-levels-back').addEventListener('click', () => {
+    Sound.playClick();
+    showScreen('menu');
+  });
+
+  document.getElementById('btn-game-levels').addEventListener('click', () => {
+    Sound.playClick();
+    showScreen('levels');
+  });
+
+  els.btnSoundMenu.addEventListener('click', () => {
+    Sound.toggle();
+    updateSoundButtons();
+  });
+
+  els.btnSoundGame.addEventListener('click', () => {
+    Sound.toggle();
+    updateSoundButtons();
+  });
+
+  els.btnUndo.addEventListener('click', performUndo);
+  els.btnHint.addEventListener('click', showHint);
+  els.btnRestart.addEventListener('click', () => {
+    Sound.playClick();
+    startLevel(currentArenaId, currentLevelIdx);
+  });
+
+  els.btnNextLevel.addEventListener('click', () => {
+    Sound.playClick();
+    const arenaLevels = getArenaLevels(currentArenaId);
+    if (currentLevelIdx + 1 < arenaLevels.length) {
+      startLevel(currentArenaId, currentLevelIdx + 1);
+    } else {
+      const aIdx = ARENAS.findIndex(a => a.id === currentArenaId);
+      const nextArena = ARENAS[(aIdx + 1) % ARENAS.length];
+      startLevel(nextArena.id, 0);
+    }
+  });
+
+  document.getElementById('btn-win-replay').addEventListener('click', () => {
+    Sound.playClick();
+    startLevel(currentArenaId, currentLevelIdx);
+  });
+
+  document.getElementById('btn-win-levels').addEventListener('click', () => {
+    Sound.playClick();
+    showScreen('levels');
+  });
+
+  document.getElementById('btn-retry-level').addEventListener('click', () => {
+    Sound.playClick();
+    startLevel(currentArenaId, currentLevelIdx);
+  });
+
+  document.getElementById('btn-lose-levels').addEventListener('click', () => {
+    Sound.playClick();
+    showScreen('levels');
+  });
+
+  // Pointer Events on Game Canvas
+  gameCanvas.addEventListener('pointerdown', handlePointerDown);
+  gameCanvas.addEventListener('pointermove', handlePointerMove);
+  gameCanvas.addEventListener('pointerup', handlePointerUp);
+  gameCanvas.addEventListener('pointercancel', handlePointerUp);
+  gameCanvas.addEventListener('pointerleave', () => {
+    if (!isDragging) {
+      hoverTile = null;
+      gameCanvas.style.cursor = 'default';
+    }
+  });
+
+  // Keyboard shortcuts
+  window.addEventListener('keydown', (e) => {
+    const key = e.key.toLowerCase();
+
+    if (modals.win.classList.contains('open')) {
+      if (key === 'enter' || key === ' ') {
+        e.preventDefault();
+        els.btnNextLevel.click();
+      } else if (key === 'escape') {
+        e.preventDefault();
+        showScreen('levels');
+      }
+      return;
+    }
+
+    if (modals.lose.classList.contains('open')) {
+      if (key === 'enter' || key === ' ') {
+        e.preventDefault();
+        document.getElementById('btn-retry-level').click();
+      } else if (key === 'escape') {
+        e.preventDefault();
+        showScreen('levels');
+      }
+      return;
+    }
+
+    if (currentScreen === 'menu' && (key === 'enter' || key === ' ')) {
+      e.preventDefault();
+      document.getElementById('btn-play').click();
+      return;
+    }
+
+    if (currentScreen === 'levels' && key === 'escape') {
+      e.preventDefault();
+      showScreen('menu');
+      return;
+    }
+
+    if (currentScreen === 'game') {
+      if ((key === 'z' && (e.ctrlKey || e.metaKey)) || (key === 'z' && !e.ctrlKey && !e.metaKey)) {
+        e.preventDefault();
+        performUndo();
+      } else if (key === 'r') {
+        e.preventDefault();
+        Sound.playClick();
+        startLevel(currentArenaId, currentLevelIdx);
+      } else if (key === 'h') {
+        e.preventDefault();
+        showHint();
+      } else if (key === 'escape') {
+        e.preventDefault();
+        Sound.playClick();
+        showScreen('levels');
+      }
+    }
+  });
+
+  // Resize & Orientation Listeners
+  window.addEventListener('resize', resizeCanvases);
+  window.addEventListener('orientationchange', () => setTimeout(resizeCanvases, 120));
+  if (typeof ResizeObserver !== 'undefined') {
+    new ResizeObserver(resizeCanvases).observe(boardStage);
+  }
+
+  // =========================================================================
+  // 14. INITIALIZATION
+  // =========================================================================
+  window.onload = () => {
+    loadSave();
+    initAmbientParticles();
+    updateSoundButtons();
+    updateProgressDisplays();
+    resizeCanvases();
+    if (rafId) cancelAnimationFrame(rafId);
+    rafId = requestAnimationFrame(tick);
+  };
+})();
+</script>
+</body>
+</html>
