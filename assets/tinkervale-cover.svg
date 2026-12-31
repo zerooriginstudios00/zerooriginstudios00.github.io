@@ -1,0 +1,369 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" role="img" aria-label="TinkerVale archipelago illustration with 5 islands and 5 animal mascots">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#3fa8d8"/>
+      <stop offset="45%" stop-color="#5ec9d9"/>
+      <stop offset="100%" stop-color="#2b8fa6"/>
+    </linearGradient>
+    <radialGradient id="sunGlow" cx="50%" cy="18%" r="48%">
+      <stop offset="0%" stop-color="#fff4c4" stop-opacity="0.72"/>
+      <stop offset="50%" stop-color="#ffe08a" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#ffe08a" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="waterGlow" cx="50%" cy="54%" r="46%">
+      <stop offset="0%" stop-color="#7ef0e4" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#1b6e86" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="cliffWarm" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#b58354"/>
+      <stop offset="100%" stop-color="#6c462a"/>
+    </linearGradient>
+    <linearGradient id="cliffSand" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#e7c68b"/>
+      <stop offset="100%" stop-color="#9e7445"/>
+    </linearGradient>
+    <linearGradient id="grassCenter" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#8ee070"/>
+      <stop offset="100%" stop-color="#48a44f"/>
+    </linearGradient>
+    <linearGradient id="grassGold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#c4e66f"/>
+      <stop offset="100%" stop-color="#6fa642"/>
+    </linearGradient>
+    <linearGradient id="grassPrism" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#6ee0ae"/>
+      <stop offset="100%" stop-color="#2e9670"/>
+    </linearGradient>
+    <linearGradient id="sandCove" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fae6b4"/>
+      <stop offset="100%" stop-color="#dfb26c"/>
+    </linearGradient>
+    <linearGradient id="sailTeal" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#a8fff5"/>
+      <stop offset="100%" stop-color="#28b8b2"/>
+    </linearGradient>
+    <linearGradient id="brass" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ffe285"/>
+      <stop offset="100%" stop-color="#c6801c"/>
+    </linearGradient>
+    <filter id="softGlow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="dropShadow" x="-15%" y="-15%" width="130%" height="145%">
+      <feDropShadow dx="0" dy="10" stdDeviation="8" flood-color="#133d4f" flood-opacity="0.38"/>
+    </filter>
+  </defs>
+
+  <!-- Ocean & Sunlit Backdrop -->
+  <rect width="1280" height="720" fill="url(#sky)"/>
+  <rect width="1280" height="720" fill="url(#sunGlow)"/>
+  <rect width="1280" height="720" fill="url(#waterGlow)"/>
+
+  <!-- Subtle Wave Ripples -->
+  <g stroke="#e0fffb" stroke-opacity="0.22" stroke-width="2.5" stroke-linecap="round" fill="none">
+    <path d="M90 120 Q135 110 180 120"/>
+    <path d="M1060 96 Q1115 86 1170 96"/>
+    <path d="M510 112 Q550 104 590 112"/>
+    <path d="M740 645 Q795 635 850 645"/>
+    <path d="M400 660 Q450 652 500 660"/>
+    <path d="M62 410 Q95 403 128 410"/>
+    <path d="M1155 430 Q1190 422 1225 430"/>
+    <path d="M600 618 Q640 610 680 618"/>
+  </g>
+
+  <!-- Fluffy Sunlit Clouds -->
+  <g fill="#ffffff" fill-opacity="0.6">
+    <ellipse cx="132" cy="66" rx="46" ry="20"/>
+    <ellipse cx="164" cy="58" rx="34" ry="22"/>
+    <ellipse cx="195" cy="68" rx="32" ry="15"/>
+    <ellipse cx="1125" cy="56" rx="52" ry="21"/>
+    <ellipse cx="1162" cy="48" rx="34" ry="22"/>
+    <ellipse cx="1090" cy="62" rx="30" ry="14"/>
+  </g>
+
+  <!-- Foam Rings Around All 5 Islands -->
+  <g fill="none" stroke="#e8fffc" stroke-opacity="0.48" stroke-width="5">
+    <ellipse cx="265" cy="240" rx="164" ry="74"/>
+    <ellipse cx="1015" cy="240" rx="164" ry="74"/>
+    <ellipse cx="265" cy="548" rx="168" ry="76"/>
+    <ellipse cx="1015" cy="548" rx="168" ry="76"/>
+    <ellipse cx="640" cy="396" rx="206" ry="96"/>
+  </g>
+
+  <!-- Wooden Rope Bridges Connecting Center Island to the 4 Outer Islands -->
+  <g stroke-linecap="round">
+    <!-- Top-left bridge -->
+    <path d="M392 276 Q465 304 512 342" stroke="#6f4322" stroke-width="24" fill="none"/>
+    <path d="M392 276 Q465 304 512 342" stroke="#c88d55" stroke-width="16" stroke-dasharray="10 5" fill="none"/>
+    <path d="M390 264 Q465 292 510 330" stroke="#f2cf94" stroke-width="2.5" fill="none"/>
+    <!-- Top-right bridge -->
+    <path d="M888 276 Q815 304 768 342" stroke="#6f4322" stroke-width="24" fill="none"/>
+    <path d="M888 276 Q815 304 768 342" stroke="#c88d55" stroke-width="16" stroke-dasharray="10 5" fill="none"/>
+    <path d="M890 264 Q815 292 770 330" stroke="#f2cf94" stroke-width="2.5" fill="none"/>
+    <!-- Bottom-left bridge -->
+    <path d="M398 506 Q468 474 514 440" stroke="#6f4322" stroke-width="24" fill="none"/>
+    <path d="M398 506 Q468 474 514 440" stroke="#c88d55" stroke-width="16" stroke-dasharray="10 5" fill="none"/>
+    <path d="M395 494 Q465 462 512 428" stroke="#f2cf94" stroke-width="2.5" fill="none"/>
+    <!-- Bottom-right bridge -->
+    <path d="M882 506 Q812 474 766 440" stroke="#6f4322" stroke-width="24" fill="none"/>
+    <path d="M882 506 Q812 474 766 440" stroke="#c88d55" stroke-width="16" stroke-dasharray="10 5" fill="none"/>
+    <path d="M885 494 Q815 462 768 428" stroke="#f2cf94" stroke-width="2.5" fill="none"/>
+  </g>
+
+  <!-- ==================== ISLAND 1: CLOCKWORK MEADOW (Top-Left) ==================== -->
+  <g filter="url(#dropShadow)">
+    <path d="M120 226 C120 278 410 278 410 226 L402 254 C390 296 140 296 128 254 Z" fill="url(#cliffWarm)"/>
+    <ellipse cx="265" cy="224" rx="146" ry="60" fill="url(#grassGold)"/>
+    <ellipse cx="265" cy="218" rx="126" ry="48" fill="#d3ee7e" fill-opacity="0.32"/>
+  </g>
+  <!-- Oversized Brass Gears & Workbench -->
+  <g transform="translate(192,168)">
+    <circle r="30" fill="url(#brass)" stroke="#7d4f12" stroke-width="3"/>
+    <g fill="url(#brass)" stroke="#7d4f12" stroke-width="2">
+      <rect x="-6" y="-39" width="12" height="12" rx="2"/>
+      <rect x="-6" y="27" width="12" height="12" rx="2"/>
+      <rect x="-39" y="-6" width="12" height="12" rx="2"/>
+      <rect x="27" y="-6" width="12" height="12" rx="2"/>
+      <rect x="-6" y="-39" width="12" height="12" rx="2" transform="rotate(45)"/>
+      <rect x="-6" y="-39" width="12" height="12" rx="2" transform="rotate(135)"/>
+      <rect x="-6" y="-39" width="12" height="12" rx="2" transform="rotate(225)"/>
+      <rect x="-6" y="-39" width="12" height="12" rx="2" transform="rotate(315)"/>
+    </g>
+    <circle r="11" fill="#5e3a10"/>
+  </g>
+  <g transform="translate(244,186)">
+    <circle r="18" fill="url(#brass)" stroke="#7d4f12" stroke-width="2.5"/>
+    <circle r="6" fill="#5e3a10"/>
+  </g>
+  <!-- Meadow Tree -->
+  <rect x="148" y="182" width="10" height="30" rx="3" fill="#704624"/>
+  <circle cx="153" cy="172" r="22" fill="#4f9b42"/>
+  <circle cx="144" cy="166" r="14" fill="#7ad156"/>
+  <!-- MASCOT 1: Golden Squirrel holding a brass gear -->
+  <g transform="translate(306,204)">
+    <!-- Fluffy tail -->
+    <path d="M-12 6 C-34 -8 -36 -38 -16 -38 C-6 -38 -8 -20 -12 -14" fill="#d9872b" stroke="#7c4714" stroke-width="2.5"/>
+    <path d="M-15 -30 C-24 -30 -25 -14 -13 -6" fill="#f7c873" opacity="0.7"/>
+    <!-- Body -->
+    <ellipse cx="0" cy="4" rx="14" ry="18" fill="#e69a38" stroke="#7c4714" stroke-width="2.5"/>
+    <ellipse cx="2" cy="8" rx="8" ry="11" fill="#fde5b0"/>
+    <!-- Head -->
+    <circle cx="2" cy="-16" r="15" fill="#e69a38" stroke="#7c4714" stroke-width="2.5"/>
+    <polygon points="-10,-26 -6,-40 0,-29" fill="#e69a38" stroke="#7c4714" stroke-width="2.5"/>
+    <polygon points="8,-28 14,-41 18,-25" fill="#e69a38" stroke="#7c4714" stroke-width="2.5"/>
+    <!-- Face -->
+    <circle cx="-2" cy="-17" r="2.7" fill="#2d1a0b"/>
+    <circle cx="8" cy="-17" r="2.7" fill="#2d1a0b"/>
+    <circle cx="-1" cy="-18" r="1" fill="#fff"/>
+    <circle cx="9" cy="-18" r="1" fill="#fff"/>
+    <ellipse cx="3" cy="-12" rx="3" ry="2" fill="#7c4714"/>
+    <path d="M-1 -8 Q3 -5 7 -8" stroke="#7c4714" stroke-width="2" fill="none" stroke-linecap="round"/>
+    <!-- Tiny held gear -->
+    <circle cx="16" cy="4" r="8" fill="url(#brass)" stroke="#7d4f12" stroke-width="2"/>
+    <circle cx="16" cy="4" r="2.8" fill="#5e3a10"/>
+  </g>
+
+  <!-- ==================== ISLAND 2: PRISM CANOPY (Top-Right) ==================== -->
+  <g filter="url(#dropShadow)">
+    <path d="M870 226 C870 278 1160 278 1160 226 L1152 254 C1140 296 890 296 878 254 Z" fill="#5d786f"/>
+    <ellipse cx="1015" cy="224" rx="146" ry="60" fill="url(#grassPrism)"/>
+    <ellipse cx="1015" cy="218" rx="124" ry="46" fill="#a2f5cf" fill-opacity="0.28"/>
+  </g>
+  <!-- Magical Canopy Trees -->
+  <rect x="1090" y="176" width="12" height="40" rx="4" fill="#6b4428"/>
+  <circle cx="1096" cy="160" r="28" fill="#1d8571"/>
+  <circle cx="1084" cy="152" r="18" fill="#46d6b0"/>
+  <rect x="935" y="172" width="10" height="36" rx="3" fill="#6b4428"/>
+  <circle cx="940" cy="160" r="24" fill="#218c78"/>
+  <circle cx="950" cy="152" r="15" fill="#7ff2d3"/>
+  <!-- Glowing Prism Crystals -->
+  <g filter="url(#softGlow)">
+    <polygon points="1038,148 1054,196 1024,198" fill="#4bf2f0"/>
+    <polygon points="1058,162 1072,200 1048,200" fill="#ff78a8"/>
+    <polygon points="1020,168 1032,200 1010,200" fill="#ffd95a"/>
+  </g>
+  <!-- MASCOT 2: Cozy Brown Bear Cub holding a glowing crystal lantern -->
+  <g transform="translate(996,204)">
+    <!-- Ears -->
+    <circle cx="-11" cy="-29" r="6" fill="#8c5832" stroke="#4f2f19" stroke-width="2.5"/>
+    <circle cx="13" cy="-29" r="6" fill="#8c5832" stroke="#4f2f19" stroke-width="2.5"/>
+    <!-- Body -->
+    <ellipse cx="0" cy="5" rx="17" ry="18" fill="#9b643a" stroke="#4f2f19" stroke-width="2.5"/>
+    <ellipse cx="0" cy="8" rx="10" ry="11" fill="#e6c39c"/>
+    <!-- Head -->
+    <circle cx="1" cy="-16" r="16" fill="#9b643a" stroke="#4f2f19" stroke-width="2.5"/>
+    <ellipse cx="1" cy="-11" rx="7.5" ry="5.5" fill="#e6c39c"/>
+    <circle cx="-4.5" cy="-18" r="2.7" fill="#2b190d"/>
+    <circle cx="6.5" cy="-18" r="2.7" fill="#2b190d"/>
+    <circle cx="-3.5" cy="-19" r="1" fill="#fff"/>
+    <circle cx="7.5" cy="-19" r="1" fill="#fff"/>
+    <ellipse cx="1" cy="-12" rx="3" ry="2.2" fill="#4f2f19"/>
+    <path d="M-2.5 -8 Q1 -5 4.5 -8" stroke="#4f2f19" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+    <!-- Glowing teal-gold lantern -->
+    <g filter="url(#softGlow)">
+      <rect x="-25" y="-4" width="12" height="16" rx="4" fill="#5ef2e8" stroke="#ffd86b" stroke-width="2.2"/>
+    </g>
+    <line x1="-19" y1="-4" x2="-15" y2="2" stroke="#4f2f19" stroke-width="2"/>
+  </g>
+
+  <!-- ==================== ISLAND 3: LETTERLIGHT COVE (Bottom-Left) ==================== -->
+  <g filter="url(#dropShadow)">
+    <path d="M116 534 C116 588 414 588 414 534 L406 566 C392 610 138 610 124 566 Z" fill="url(#cliffSand)"/>
+    <ellipse cx="265" cy="532" rx="150" ry="62" fill="url(#sandCove)"/>
+    <ellipse cx="265" cy="526" rx="126" ry="44" fill="#fff4d1" fill-opacity="0.38"/>
+  </g>
+  <!-- Cozy Lighthouse -->
+  <g transform="translate(184,424)">
+    <polygon points="-20,96 20,96 14,18 -14,18" fill="#fff7e6" stroke="#6c4b3a" stroke-width="2.5"/>
+    <polygon points="-17.5,68 17.5,68 16,48 -16,48" fill="#c06ef2"/>
+    <polygon points="-15.5,38 15.5,38 14,22 -14,22" fill="#c06ef2"/>
+    <rect x="-13" y="4" width="26" height="15" rx="3" fill="#ffe999" filter="url(#softGlow)"/>
+    <polygon points="-18,4 0,-18 18,4" fill="#7c3fb0" stroke="#4d2470" stroke-width="2.5"/>
+    <rect x="-6" y="76" width="12" height="20" rx="5" fill="#7d4e2a"/>
+  </g>
+  <!-- Glowing Lavender Rune Stones -->
+  <g filter="url(#softGlow)">
+    <path d="M350 536 L346 500 L358 490 L370 500 L366 536 Z" fill="#c99bff" stroke="#7842b3" stroke-width="2"/>
+    <circle cx="358" cy="510" r="4" fill="#fff2ff"/>
+  </g>
+  <!-- MASCOT 3: Curious Purple-and-Cream Owl wearing a tiny scarf -->
+  <g transform="translate(292,508)">
+    <!-- Body -->
+    <ellipse cx="0" cy="4" rx="16" ry="20" fill="#8b59bf" stroke="#4a2870" stroke-width="2.5"/>
+    <ellipse cx="0" cy="10" rx="10" ry="12" fill="#f7ebff"/>
+    <!-- Head & ear tufts -->
+    <polygon points="-15,-22 -18,-36 -6,-26" fill="#8b59bf" stroke="#4a2870" stroke-width="2.5"/>
+    <polygon points="15,-22 18,-36 6,-26" fill="#8b59bf" stroke="#4a2870" stroke-width="2.5"/>
+    <circle cx="0" cy="-16" r="16" fill="#8b59bf" stroke="#4a2870" stroke-width="2.5"/>
+    <circle cx="-6" cy="-17" r="6" fill="#f7ebff"/>
+    <circle cx="6" cy="-17" r="6" fill="#f7ebff"/>
+    <circle cx="-5.5" cy="-17" r="2.8" fill="#2d1747"/>
+    <circle cx="5.5" cy="-17" r="2.8" fill="#2d1747"/>
+    <circle cx="-4.5" cy="-18" r="1" fill="#fff"/>
+    <circle cx="6.5" cy="-18" r="1" fill="#fff"/>
+    <polygon points="-3,-12 3,-12 0,-7" fill="#f6b82d"/>
+    <!-- Cozy scarf -->
+    <rect x="-14" y="-3" width="28" height="7" rx="3.5" fill="#f6b82d" stroke="#8f5f0b" stroke-width="1.8"/>
+    <path d="M8 2 L14 14 L8 15 L4 4 Z" fill="#f6b82d" stroke="#8f5f0b" stroke-width="1.5"/>
+  </g>
+
+  <!-- ==================== ISLAND 4: GEOGEAR HARBOR (Bottom-Right) ==================== -->
+  <g filter="url(#dropShadow)">
+    <path d="M866 534 C866 588 1164 588 1164 534 L1156 566 C1142 610 888 610 874 566 Z" fill="url(#cliffWarm)"/>
+    <ellipse cx="1015" cy="532" rx="150" ry="62" fill="#7ec9e8"/>
+    <ellipse cx="1015" cy="524" rx="132" ry="48" fill="#59a9cf"/>
+    <path d="M880 518 Q940 480 1018 492 Q1090 502 1140 532 L1130 560 Q1015 588 892 552 Z" fill="#e9c88c" fill-opacity="0.45"/>
+  </g>
+  <!-- Wooden Harbor Dock -->
+  <rect x="920" y="516" width="110" height="22" rx="4" fill="#a86d3b" stroke="#613a1c" stroke-width="2.5"/>
+  <rect x="932" y="538" width="9" height="20" rx="2" fill="#613a1c"/>
+  <rect x="1008" y="538" width="9" height="20" rx="2" fill="#613a1c"/>
+  <!-- Tangram Geometric Sailboat -->
+  <g transform="translate(1078,484)">
+    <polygon points="-42,32 42,32 28,50 -28,50" fill="#c77a3f" stroke="#5e3616" stroke-width="2.5"/>
+    <line x1="0" y1="-44" x2="0" y2="32" stroke="#5e3616" stroke-width="4"/>
+    <polygon points="2,-40 40,22 2,22" fill="#60a5fa" stroke="#1e40af" stroke-width="2"/>
+    <polygon points="-2,-26 -30,22 -2,22" fill="#f6b82d" stroke="#925e08" stroke-width="2"/>
+    <polygon points="-2,-40 2,-40 2,-28 -14,-34" fill="#ff6b6b"/>
+  </g>
+  <!-- MASCOT 4: Playful Sky-Blue & White Otter with a Sailor Cap -->
+  <g transform="translate(972,494)">
+    <ellipse cx="-14" cy="10" rx="12" ry="5" fill="#4696cc" stroke="#1e4d6e" stroke-width="2" transform="rotate(-18 -14 10)"/>
+    <!-- Body -->
+    <ellipse cx="0" cy="4" rx="15" ry="18" fill="#5cb0e6" stroke="#1e4d6e" stroke-width="2.5"/>
+    <ellipse cx="0" cy="8" rx="9" ry="11" fill="#eaf6ff"/>
+    <!-- Head -->
+    <circle cx="-11" cy="-19" r="5" fill="#5cb0e6" stroke="#1e4d6e" stroke-width="2"/>
+    <circle cx="11" cy="-19" r="5" fill="#5cb0e6" stroke="#1e4d6e" stroke-width="2"/>
+    <circle cx="0" cy="-16" r="15" fill="#5cb0e6" stroke="#1e4d6e" stroke-width="2.5"/>
+    <ellipse cx="0" cy="-11" rx="7" ry="5" fill="#eaf6ff"/>
+    <circle cx="-5" cy="-17.5" r="2.6" fill="#13334c"/>
+    <circle cx="5" cy="-17.5" r="2.6" fill="#13334c"/>
+    <circle cx="-4" cy="-18.5" r="1" fill="#fff"/>
+    <circle cx="6" cy="-18.5" r="1" fill="#fff"/>
+    <ellipse cx="0" cy="-12.5" rx="3" ry="2" fill="#1e4d6e"/>
+    <!-- Little white sailor cap -->
+    <ellipse cx="0" cy="-29" rx="11" ry="5.5" fill="#ffffff" stroke="#1e4d6e" stroke-width="2"/>
+    <rect x="-10" y="-31" width="20" height="4" rx="2" fill="#2563eb"/>
+  </g>
+
+  <!-- ==================== ISLAND 5: GRAND WINDMILL (Center Hero Island) ==================== -->
+  <g filter="url(#dropShadow)">
+    <path d="M454 374 C454 446 826 446 826 374 L814 416 C794 476 486 476 466 416 Z" fill="url(#cliffWarm)"/>
+    <ellipse cx="640" cy="372" rx="188" ry="82" fill="url(#grassCenter)"/>
+    <ellipse cx="640" cy="364" rx="158" ry="62" fill="#b4f595" fill-opacity="0.28"/>
+    <!-- Warm cobblestone center pad -->
+    <ellipse cx="640" cy="398" rx="76" ry="26" fill="#e8cfa0" stroke="#b59460" stroke-width="2"/>
+  </g>
+  <!-- Grand Windmill Tower -->
+  <g transform="translate(640,290)">
+    <polygon points="-44,98 44,98 30,-40 -30,-40" fill="#d9a166" stroke="#613b1b" stroke-width="3"/>
+    <polygon points="-42,98 42,98 38,62 -38,62" fill="#b08968" stroke="#613b1b" stroke-width="2.5"/>
+    <!-- Round wooden door -->
+    <path d="M-14 98 L-14 70 A14 14 0 0 1 14 70 L14 98 Z" fill="#6b401e" stroke="#42240d" stroke-width="2.5"/>
+    <!-- Warm window -->
+    <circle cx="0" cy="26" r="12" fill="#ffe68c" stroke="#613b1b" stroke-width="3" filter="url(#softGlow)"/>
+    <!-- Windmill dome roof -->
+    <path d="M-36 -38 Q0 -84 36 -38 Z" fill="#218d91" stroke="#0f4e52" stroke-width="3"/>
+    <!-- 4 Glowing Teal Windmill Sails -->
+    <g transform="translate(0,-14) rotate(28)">
+      <line x1="-108" y1="0" x2="108" y2="0" stroke="#5e3a18" stroke-width="6"/>
+      <line x1="0" y1="-108" x2="0" y2="108" stroke="#5e3a18" stroke-width="6"/>
+      <rect x="16" y="-26" width="88" height="22" rx="4" fill="url(#sailTeal)" stroke="#146366" stroke-width="2.2"/>
+      <rect x="-104" y="4" width="88" height="22" rx="4" fill="url(#sailTeal)" stroke="#146366" stroke-width="2.2"/>
+      <rect x="4" y="16" width="22" height="88" rx="4" fill="url(#sailTeal)" stroke="#146366" stroke-width="2.2"/>
+      <rect x="-26" y="-104" width="22" height="88" rx="4" fill="url(#sailTeal)" stroke="#146366" stroke-width="2.2"/>
+      <circle r="13" fill="url(#brass)" stroke="#613b1b" stroke-width="3"/>
+    </g>
+  </g>
+  <!-- Center Foliage Bushes -->
+  <circle cx="536" cy="368" r="18" fill="#3a8f41"/>
+  <circle cx="552" cy="374" r="13" fill="#63c75a"/>
+  <circle cx="742" cy="368" r="18" fill="#3a8f41"/>
+  <circle cx="728" cy="376" r="13" fill="#63c75a"/>
+
+  <!-- MASCOT 5: Cheerful Orange Fox Inventor with tiny brass goggles (Hero Center) -->
+  <g transform="translate(640,398)">
+    <!-- Fluffy tail -->
+    <path d="M12 10 C38 8 44 -14 26 -24 C20 -10 18 -2 12 2" fill="#f07229" stroke="#7c3312" stroke-width="2.5"/>
+    <path d="M32 -12 C38 -16 32 -22 25 -22 C24 -16 26 -12 32 -12 Z" fill="#fff3e0"/>
+    <!-- Body -->
+    <ellipse cx="0" cy="6" rx="17" ry="20" fill="#f07229" stroke="#7c3312" stroke-width="2.5"/>
+    <ellipse cx="0" cy="10" rx="10" ry="12" fill="#fff3e0"/>
+    <!-- Tiny teal vest scarf -->
+    <path d="M-14 -4 Q0 6 14 -4 L12 4 Q0 12 -12 4 Z" fill="#28b8b2" stroke="#115e63" stroke-width="1.8"/>
+    <!-- Head & ears -->
+    <polygon points="-16,-22 -20,-42 -4,-28" fill="#f07229" stroke="#7c3312" stroke-width="2.5"/>
+    <polygon points="16,-22 20,-42 4,-28" fill="#f07229" stroke="#7c3312" stroke-width="2.5"/>
+    <polygon points="-14,-25 -16,-35 -7,-28" fill="#fff3e0"/>
+    <polygon points="14,-25 16,-35 7,-28" fill="#fff3e0"/>
+    <circle cx="0" cy="-16" r="18" fill="#f07229" stroke="#7c3312" stroke-width="2.5"/>
+    <path d="M-16 -14 Q0 -4 16 -14 Q14 -2 0 -1 Q-14 -2 -16 -14 Z" fill="#fff3e0"/>
+    <!-- Eyes & snout -->
+    <circle cx="-6" cy="-16" r="3" fill="#2d170b"/>
+    <circle cx="6" cy="-16" r="3" fill="#2d170b"/>
+    <circle cx="-5" cy="-17" r="1.1" fill="#fff"/>
+    <circle cx="7" cy="-17" r="1.1" fill="#fff"/>
+    <ellipse cx="0" cy="-11" rx="3.4" ry="2.2" fill="#3a1c0c"/>
+    <path d="M-4 -7 Q0 -3.5 4 -7" stroke="#5c280e" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+    <!-- Tiny brass inventor goggles on forehead -->
+    <line x1="-15" y1="-26" x2="15" y2="-26" stroke="#7d4f12" stroke-width="3"/>
+    <circle cx="-6.5" cy="-26" r="6" fill="#9ff7f2" stroke="url(#brass)" stroke-width="3"/>
+    <circle cx="6.5" cy="-26" r="6" fill="#9ff7f2" stroke="url(#brass)" stroke-width="3"/>
+  </g>
+
+  <!-- Subtle Floating Sparkles -->
+  <g fill="#fff5b8" filter="url(#softGlow)">
+    <circle cx="496" cy="212" r="4"/>
+    <circle cx="788" cy="208" r="3.5"/>
+    <circle cx="520" cy="482" r="3.5"/>
+    <circle cx="766" cy="478" r="4"/>
+    <circle cx="640" cy="148" r="4.5"/>
+    <circle cx="378" cy="136" r="3"/>
+    <circle cx="910" cy="142" r="3"/>
+  </g>
+</svg>

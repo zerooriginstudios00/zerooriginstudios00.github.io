@@ -737,12 +737,41 @@
                 box-shadow: 0 0 10px var(--accent-glow);
             }
 
-        #mini-games .deck-dot.active {
+        .deck-subhead {
+            font-family: 'Orbitron', sans-serif;
+            color: #ffffff;
+            font-size: clamp(1.15rem, 2.8vw, 1.48rem);
+            text-transform: uppercase;
+            letter-spacing: 2.5px;
+            margin-bottom: 22px;
+            position: relative;
+            padding-bottom: 10px;
+            display: inline-block;
+            text-align: center;
+        }
+
+            .deck-subhead::after {
+                content: '';
+                position: absolute;
+                bottom: 0;
+                left: 50%;
+                transform: translateX(-50%);
+                width: 64px;
+                height: 3px;
+                background: linear-gradient(90deg, transparent, var(--arcade-green), transparent);
+                box-shadow: 0 0 10px rgba(16, 185, 129, 0.5);
+            }
+
+        .deck-track--web {
+            margin-top: 28px;
+        }
+
+        .deck-track--web .deck-dot.active {
             background: var(--arcade-green);
             box-shadow: 0 0 10px rgba(16, 185, 129, 0.5);
         }
 
-        #mini-games .deck-nav-btn:hover {
+        .deck-track--web .deck-nav-btn:hover {
             background: rgba(16, 185, 129, 0.24);
             border-color: var(--arcade-green);
         }
@@ -1140,6 +1169,316 @@
             font-size: 1rem;
         }
 
+        /* --- Learning & Simulation Side-Panel Section (20% / 80% Split) --- */
+        .sim-shell {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(0, 4fr);
+            gap: 18px;
+            width: min(94vw, 1320px);
+            align-items: stretch;
+        }
+
+        .sim-sidebar {
+            background: var(--card-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--card-border);
+            border-radius: 20px;
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+            text-align: left;
+            min-width: 0;
+        }
+
+        .sim-sidebar-label {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 0.82rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--text-muted);
+            padding: 2px 6px 6px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .sim-tab {
+            position: relative;
+            width: 100%;
+            text-align: left;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 14px;
+            padding: 14px 14px 14px 18px;
+            color: var(--text-color);
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 6px;
+            min-width: 0;
+            transition: background-color 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease, transform 0.22s ease;
+        }
+
+            .sim-tab::before {
+                content: '';
+                position: absolute;
+                left: 0;
+                top: 12px;
+                bottom: 12px;
+                width: 3px;
+                border-radius: 99px;
+                background: transparent;
+                transition: background-color 0.22s ease, box-shadow 0.22s ease;
+            }
+
+            .sim-tab:hover {
+                background: rgba(255, 255, 255, 0.07);
+                border-color: rgba(255, 255, 255, 0.24);
+            }
+
+            .sim-tab:focus-visible {
+                outline: 2px solid var(--accent-color);
+                outline-offset: 2px;
+            }
+
+            .sim-tab.is-active {
+                background: rgba(245, 158, 11, 0.12);
+                border-color: rgba(245, 158, 11, 0.48);
+                box-shadow: 0 8px 22px rgba(0, 0, 0, 0.4), 0 0 18px rgba(245, 158, 11, 0.12);
+            }
+
+                .sim-tab.is-active::before {
+                    background: var(--accent-color);
+                    box-shadow: 0 0 10px var(--accent-glow);
+                }
+
+        .sim-tab-top {
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            width: 100%;
+            flex-wrap: wrap;
+        }
+
+        .sim-tab-name {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.94rem;
+            font-weight: 800;
+            color: #ffffff;
+            letter-spacing: 1px;
+            line-height: 1.25;
+        }
+
+        .sim-tab-sub {
+            display: block;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.84rem;
+            color: var(--text-muted);
+            line-height: 1.35;
+        }
+
+        .sim-pill {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            padding: 2px 8px;
+            border-radius: 999px;
+            white-space: nowrap;
+        }
+
+        .sim-pill--live {
+            background: rgba(16, 185, 129, 0.16);
+            color: #34d399;
+            border: 1px solid rgba(16, 185, 129, 0.45);
+        }
+
+        .sim-pill--dev {
+            background: rgba(245, 158, 11, 0.15);
+            color: var(--accent-color);
+            border: 1px solid rgba(245, 158, 11, 0.45);
+        }
+
+        .sim-stage {
+            background: var(--card-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--card-border);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55);
+            display: flex;
+            flex-direction: column;
+            min-height: 460px;
+        }
+
+        .sim-stage-body {
+            display: flex;
+            flex-direction: column;
+            flex: 1 1 auto;
+            opacity: 1;
+            transform: translateY(0);
+            transition: opacity 0.28s ease, transform 0.28s ease;
+        }
+
+            .sim-stage-body.is-fading-out {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            .sim-stage-body[hidden] {
+                display: none;
+            }
+
+        .sim-stage-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 14px 20px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            background: rgba(8, 11, 18, 0.72);
+            flex-wrap: wrap;
+        }
+
+        .sim-stage-heading {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-align: left;
+            flex-wrap: wrap;
+        }
+
+        .sim-stage-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: clamp(1rem, 2.2vw, 1.2rem);
+            color: #ffffff;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+
+        .sim-stage-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .sim-viewport {
+            position: relative;
+            flex: 1 1 auto;
+            min-height: 400px;
+            background: #0a0f18;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+            .sim-viewport iframe {
+                width: 100%;
+                height: 100%;
+                position: absolute;
+                inset: 0;
+                border: none;
+                background: #1c1917;
+                z-index: 2;
+            }
+
+        .sim-launch-card {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            min-height: 400px;
+            padding: 36px 28px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 16px;
+            text-align: center;
+            background:
+                radial-gradient(circle at 20% 20%, rgba(255, 153, 51, 0.2) 0%, transparent 48%),
+                radial-gradient(circle at 80% 80%, rgba(19, 136, 8, 0.22) 0%, transparent 50%),
+                linear-gradient(155deg, #1b1714 0%, #0d131a 100%);
+        }
+
+            .sim-launch-card h3 {
+                font-family: 'Orbitron', sans-serif;
+                color: #ffffff;
+                font-size: clamp(1.3rem, 3vw, 1.75rem);
+                letter-spacing: 2px;
+                text-transform: uppercase;
+            }
+
+            .sim-launch-card p {
+                max-width: 500px;
+                color: #d1d5db;
+                font-size: 0.98rem;
+                line-height: 1.6;
+            }
+
+        .sim-tricolor {
+            width: 84px;
+            height: 4px;
+            border-radius: 99px;
+            background: linear-gradient(90deg, #ff9933 0%, #ff9933 33.3%, #ffffff 33.3%, #ffffff 66.6%, #138808 66.6%, #138808 100%);
+            box-shadow: 0 0 12px rgba(255, 153, 51, 0.35);
+        }
+
+        .sim-cover-wrap {
+            position: relative;
+            width: 100%;
+            min-height: 400px;
+            flex: 1 1 auto;
+            display: flex;
+            align-items: flex-end;
+            overflow: hidden;
+            background: #2b8fa6;
+        }
+
+            .sim-cover-wrap img {
+                position: absolute;
+                inset: 0;
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+                display: block;
+            }
+
+        .sim-cover-overlay {
+            position: relative;
+            z-index: 2;
+            width: 100%;
+            padding: 64px 26px 26px;
+            background: linear-gradient(180deg, rgba(7, 16, 26, 0) 0%, rgba(7, 16, 26, 0.78) 48%, rgba(7, 16, 26, 0.94) 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            text-align: left;
+            gap: 10px;
+        }
+
+            .sim-cover-overlay p {
+                max-width: 560px;
+                color: #e5e7eb;
+                font-size: 0.95rem;
+                line-height: 1.5;
+            }
+
+        .sim-cover-footer {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 4px;
+        }
+
         /* --- Contact & Studio Links Section --- */
         .contact-box {
             background: var(--card-bg);
@@ -1351,6 +1690,11 @@
                 animation: none !important;
             }
 
+            .sim-stage-body {
+                transition: none !important;
+                transform: none !important;
+            }
+
             .js-enabled .fade-card {
                 opacity: 1 !important;
                 transform: none !important;
@@ -1434,6 +1778,70 @@
         }
 
         /* --- Responsive Mobile & Tablet Adjustments --- */
+        @media (max-width: 820px) {
+            .sim-shell {
+                width: 100%;
+                grid-template-columns: 1fr;
+                gap: 14px;
+            }
+
+            .sim-sidebar {
+                flex-direction: row;
+                flex-wrap: wrap;
+                padding: 12px;
+                text-align: left;
+            }
+
+            .sim-sidebar-label {
+                width: 100%;
+                padding-bottom: 4px;
+                font-size: 0.82rem;
+                letter-spacing: 2px;
+            }
+
+            .sim-tab {
+                flex: 1 1 200px;
+                padding: 12px 14px;
+                align-items: flex-start;
+                text-align: left;
+            }
+
+                .sim-tab::before {
+                    left: 12px;
+                    right: 12px;
+                    top: auto;
+                    bottom: 0;
+                    width: auto;
+                    height: 3px;
+                }
+
+            .sim-tab-top {
+                flex-direction: row;
+                justify-content: space-between;
+            }
+
+            .sim-tab-name {
+                font-size: 0.94rem;
+                letter-spacing: 1px;
+            }
+
+            .sim-tab-sub {
+                display: block;
+            }
+
+            .sim-pill {
+                font-size: 0.72rem;
+                padding: 2px 8px;
+                letter-spacing: 1.2px;
+            }
+
+            .sim-viewport,
+            .sim-launch-card,
+            .sim-cover-wrap {
+                min-height: 360px;
+            }
+        }
+
         @media (max-width: 768px) {
             nav {
                 gap: 6px;
@@ -1594,7 +2002,7 @@
     <nav aria-label="Primary Navigation">
         <a href="#about" class="active" aria-current="page">About</a>
         <a href="#games">Games</a>
-        <a href="#mini-games">Mini Games</a>
+        <a href="#learning">Learning</a>
         <a href="#contact">Contact</a>
     </nav>
 
@@ -1797,7 +2205,7 @@
                         </div>
                     </div>
 
-                    <div class="deck-controls" aria-label="Our Games Deck Controls">
+                    <div class="deck-controls" aria-label="Games Deck Controls">
                         <button type="button" class="deck-nav-btn deck-prev" aria-label="Previous game">‹</button>
                         <div class="deck-dots"></div>
                         <span class="deck-counter">1 / 3</span>
@@ -1806,15 +2214,11 @@
                     <p class="deck-hint">Scroll or tap a card to draw ↓</p>
                 </div>
             </div>
-        </section>
 
-        <hr class="section-divider" aria-hidden="true">
-
-        <!-- Playable Web Mini Games Section (Handheld Fanned Deck) -->
-        <section id="mini-games" class="deck-section">
-            <div class="deck-scroll-track" data-deck>
+            <!-- Separate 3-card Mini Games Deck inside #games -->
+            <div class="deck-scroll-track deck-track--web" data-deck>
                 <div class="deck-sticky-stage">
-                    <h2>Mini Games</h2>
+                    <h3 class="deck-subhead">Mini Games</h3>
 
                     <div class="deck-stack">
                         <!-- Mini Game 1: Siblings Pair -->
@@ -1909,6 +2313,100 @@
                         <button type="button" class="deck-nav-btn deck-next" aria-label="Draw next mini game">›</button>
                     </div>
                     <p class="deck-hint">Scroll or tap a card to draw ↓</p>
+                </div>
+            </div>
+        </section>
+
+        <hr class="section-divider" aria-hidden="true">
+
+        <!-- Learning & Simulation Section (Side-Panel Tabs + Fade Stage) -->
+        <section id="learning">
+            <h2>Learning &amp; Simulation</h2>
+            <div class="sim-shell fade-card">
+                <div class="sim-sidebar" role="tablist" aria-label="Learning and Simulation Builds" aria-orientation="vertical">
+                    <div class="sim-sidebar-label">Select Build</div>
+
+                    <button type="button"
+                            class="sim-tab is-active"
+                            role="tab"
+                            id="tab-nagrik"
+                            aria-selected="true"
+                            aria-controls="panel-nagrik"
+                            data-sim-tab="nagrik">
+                        <span class="sim-tab-top">
+                            <span class="sim-tab-name">Nagrik 3D</span>
+                            <span class="sim-pill sim-pill--live">Live</span>
+                        </span>
+                        <span class="sim-tab-sub">Stylized 3D Civic Sense Simulator</span>
+                    </button>
+
+                    <button type="button"
+                            class="sim-tab"
+                            role="tab"
+                            id="tab-tinkervale"
+                            aria-selected="false"
+                            aria-controls="panel-tinkervale"
+                            tabindex="-1"
+                            data-sim-tab="tinkervale">
+                        <span class="sim-tab-top">
+                            <span class="sim-tab-name">TinkerVale</span>
+                            <span class="sim-pill sim-pill--dev">In Dev</span>
+                        </span>
+                        <span class="sim-tab-sub">5-Island Learning Archipelago</span>
+                    </button>
+                </div>
+
+                <div class="sim-stage">
+                    <!-- Panel 1: Nagrik 3D (Playable Build) -->
+                    <div class="sim-stage-body"
+                         id="panel-nagrik"
+                         role="tabpanel"
+                         aria-labelledby="tab-nagrik">
+                        <div class="sim-stage-header">
+                            <div class="sim-stage-heading">
+                                <span class="sim-stage-title">Nagrik 3D</span>
+                                <span class="sim-pill sim-pill--live">Playable Build</span>
+                            </div>
+                            <div class="sim-stage-actions">
+                                <button type="button" class="modal-action-btn" id="nagrikRestartBtn" style="display:none;">↺ Restart</button>
+                                <button type="button" class="modal-action-btn" id="nagrikFullscreenBtn" style="display:none;">⛶ Full</button>
+                                <button type="button" class="modal-action-btn close-btn" id="nagrikStopBtn" style="display:none;">✕ Stop</button>
+                            </div>
+                        </div>
+                        <div class="sim-viewport" id="nagrikViewport">
+                            <div class="sim-launch-card" id="nagrikPreview">
+                                <span class="sim-tricolor" aria-hidden="true"></span>
+                                <h3>Nagrik 3D</h3>
+                                <p>Explore a stylized 3D Indian neighborhood, complete interactive civic sense missions, earn your citizen rank, and switch between multiple Indian languages.</p>
+                                <button type="button" class="btn-play" id="nagrikLaunchBtn">▶ Launch Simulator</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Panel 2: TinkerVale (In Development — Cover Image Only) -->
+                    <div class="sim-stage-body"
+                         id="panel-tinkervale"
+                         role="tabpanel"
+                         aria-labelledby="tab-tinkervale"
+                         hidden>
+                        <div class="sim-stage-header">
+                            <div class="sim-stage-heading">
+                                <span class="sim-stage-title">TinkerVale</span>
+                                <span class="sim-pill sim-pill--dev">In Development</span>
+                            </div>
+                        </div>
+                        <div class="sim-cover-wrap">
+                            <img src="assets/tinkervale-cover.svg" alt="TinkerVale cover illustration showing 5 floating archipelago islands and 5 animal mascots">
+                            <div class="sim-cover-overlay">
+                                <span class="status-badge badge-upcoming" style="margin-bottom:0;">In Development</span>
+                                <h3 class="sim-stage-title" style="font-size:clamp(1.2rem,2.6vw,1.6rem);">TinkerVale</h3>
+                                <p>A cozy 5-island learning archipelago guided by five Tinkerling mascots—combining numbers, letters, colours, shapes, and daily challenges across age tiers.</p>
+                                <div class="sim-cover-footer">
+                                    <button type="button" class="btn disabled" disabled>Coming Soon</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </div>
         </section>
@@ -2038,14 +2536,16 @@
                 const maxBackSlots = Math.max(1, count - 1);
 
                 if (vw <= 480) {
-                    const rotStep = count === 2 ? 4.4 : 2.9;
-                    const txStep = count === 2 ? 3.5 : 2.0;
-                    const baseX = -Math.min(11, maxBackSlots * (rotStep * 1.45));
+                    const rotStep = count > 3 ? 1.6 : (count === 2 ? 4.4 : 2.9);
+                    const txStep = count > 3 ? 1.4 : (count === 2 ? 3.5 : 2.0);
+                    const tyStep = count > 3 ? 4 : 7;
+                    const scaleStep = count > 3 ? 0.025 : 0.045;
+                    const baseX = -Math.min(11, maxBackSlots * (count > 3 ? txStep * 0.9 : rotStep * 1.45));
                     return {
                         rotStep,
                         txStep,
-                        tyStep: 7,
-                        scaleStep: 0.045,
+                        tyStep,
+                        scaleStep,
                         baseX,
                         drawOutX: 52,
                         drawLiftY: -28,
@@ -2054,14 +2554,16 @@
                 }
 
                 if (vw <= 768) {
-                    const rotStep = count === 2 ? 6.2 : 4.6;
-                    const txStep = count === 2 ? 4.5 : 3.2;
-                    const baseX = -Math.min(13, maxBackSlots * (rotStep * 1.35));
+                    const rotStep = count > 3 ? 2.5 : (count === 2 ? 6.2 : 4.6);
+                    const txStep = count > 3 ? 2.1 : (count === 2 ? 4.5 : 3.2);
+                    const tyStep = count > 3 ? 5 : 8;
+                    const scaleStep = count > 3 ? 0.025 : 0.045;
+                    const baseX = -Math.min(13, maxBackSlots * (count > 3 ? txStep * 0.9 : rotStep * 1.35));
                     return {
                         rotStep,
                         txStep,
-                        tyStep: 8,
-                        scaleStep: 0.045,
+                        tyStep,
+                        scaleStep,
                         baseX,
                         drawOutX: 62,
                         drawLiftY: -26,
@@ -2069,14 +2571,16 @@
                     };
                 }
 
-                const rotStep = count === 2 ? 8.2 : 7.0;
-                const txStep = count === 2 ? 6.0 : 4.8;
-                const baseX = -Math.min(15, maxBackSlots * 6.8);
+                const rotStep = count > 3 ? 3.6 : (count === 2 ? 8.2 : 7.0);
+                const txStep = count > 3 ? 3.0 : (count === 2 ? 6.0 : 4.8);
+                const tyStep = count > 3 ? 6 : 10;
+                const scaleStep = count > 3 ? 0.025 : 0.045;
+                const baseX = -Math.min(15, count > 3 ? maxBackSlots * txStep * 0.85 : maxBackSlots * 6.8);
                 return {
                     rotStep,
                     txStep,
-                    tyStep: 10,
-                    scaleStep: 0.045,
+                    tyStep,
+                    scaleStep,
                     baseX,
                     drawOutX: 74,
                     drawLiftY: -24,
@@ -2090,8 +2594,8 @@
                     ty: slot * metrics.tyStep,
                     scale: 1 - slot * metrics.scaleStep,
                     rotZ: slot * metrics.rotStep,
-                    opacity: Math.max(0.82, 1 - slot * 0.06),
-                    brightness: Math.max(0.66, 1 - slot * 0.16)
+                    opacity: Math.max(0.78, 1 - slot * 0.05),
+                    brightness: Math.max(0.62, 1 - slot * 0.12)
                 };
             }
 
@@ -2103,7 +2607,8 @@
                         deck.track.style.height = 'auto';
                         return;
                     }
-                    const extraScroll = (deck.count - 1) * (vh * (STEP_VH / 100));
+                    const stepVh = deck.count > 3 ? 46 : STEP_VH;
+                    const extraScroll = (deck.count - 1) * (vh * (stepVh / 100));
                     deck.track.style.height = `${Math.round(vh + extraScroll)}px`;
                 });
             }
@@ -2652,6 +3157,197 @@
                 closeGameModal();
             }
         });
+
+        /* --- Learning & Simulation Side-Panel Tabs + Fade Transition + Inline Player --- */
+        (function initSimulationSection() {
+            const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            const tabs = Array.from(document.querySelectorAll('.sim-tab[data-sim-tab]'));
+            const panels = new Map(
+                tabs.map((tab) => [tab.getAttribute('data-sim-tab'), document.getElementById(tab.getAttribute('aria-controls'))])
+            );
+
+            const NAGRIK_URL = 'simulations/nagrik-3d/index.html';
+            const viewport = document.getElementById('nagrikViewport');
+            const preview = document.getElementById('nagrikPreview');
+            const launchBtn = document.getElementById('nagrikLaunchBtn');
+            const restartBtn = document.getElementById('nagrikRestartBtn');
+            const fsBtn = document.getElementById('nagrikFullscreenBtn');
+            const stopBtn = document.getElementById('nagrikStopBtn');
+
+            let activeKey = 'nagrik';
+            let transitionTimer = null;
+            let nagrikToken = 0;
+
+            function setNagrikControls(running) {
+                const canFs = !!(viewport && (viewport.requestFullscreen || viewport.webkitRequestFullscreen));
+                if (restartBtn) restartBtn.style.display = running ? 'inline-block' : 'none';
+                if (fsBtn) fsBtn.style.display = running && canFs ? 'inline-block' : 'none';
+                if (stopBtn) stopBtn.style.display = running ? 'inline-block' : 'none';
+            }
+
+            function stopNagrik() {
+                nagrikToken++;
+                if (!viewport || !preview) return;
+                if (document.fullscreenElement === viewport && document.exitFullscreen) {
+                    document.exitFullscreen().catch(() => { });
+                } else if (document.webkitFullscreenElement === viewport && document.webkitExitFullscreen) {
+                    document.webkitExitFullscreen();
+                }
+                Array.from(viewport.children).forEach((child) => {
+                    if (child !== preview) child.remove();
+                });
+                preview.hidden = false;
+                preview.style.display = '';
+                setNagrikControls(false);
+            }
+
+            function launchNagrik() {
+                if (!viewport || !preview) return;
+                stopNagrik();
+                const token = nagrikToken;
+                preview.hidden = true;
+                preview.style.display = 'none';
+                setNagrikControls(true);
+
+                const loading = document.createElement('div');
+                loading.className = 'modal-loading';
+                const lt = document.createElement('strong');
+                lt.style.color = '#ffffff';
+                lt.textContent = 'Loading Nagrik 3D...';
+                const ln = document.createElement('span');
+                ln.textContent = 'Initializing 3D neighborhood simulator.';
+                loading.appendChild(lt);
+                loading.appendChild(ln);
+
+                const iframe = document.createElement('iframe');
+                iframe.title = 'Nagrik 3D Civic Sense Simulator';
+                iframe.allowFullscreen = true;
+                iframe.setAttribute('allow', 'autoplay; fullscreen; gamepad');
+
+                let buildMissing = false;
+                iframe.addEventListener('load', () => {
+                    if (token !== nagrikToken || buildMissing) return;
+                    loading.remove();
+                });
+
+                viewport.appendChild(loading);
+                viewport.appendChild(iframe);
+
+                const showMissing = () => {
+                    if (token !== nagrikToken) return;
+                    buildMissing = true;
+                    loading.remove();
+                    iframe.remove();
+                    viewport.appendChild(buildMissingFallback(NAGRIK_URL));
+                };
+
+                if (location.protocol === 'http:' || location.protocol === 'https:') {
+                    fetch(NAGRIK_URL, { method: 'HEAD', cache: 'no-store' })
+                        .then((res) => {
+                            if (token !== nagrikToken) return;
+                            if (!res.ok) {
+                                showMissing();
+                            } else {
+                                iframe.src = NAGRIK_URL;
+                            }
+                        })
+                        .catch(() => {
+                            if (token !== nagrikToken) return;
+                            iframe.src = NAGRIK_URL;
+                        });
+                } else {
+                    iframe.src = NAGRIK_URL;
+                }
+            }
+
+            if (launchBtn) launchBtn.addEventListener('click', launchNagrik);
+            if (restartBtn) restartBtn.addEventListener('click', launchNagrik);
+            if (stopBtn) stopBtn.addEventListener('click', stopNagrik);
+            if (fsBtn && viewport) {
+                fsBtn.addEventListener('click', () => {
+                    if (!document.fullscreenElement && !document.webkitFullscreenElement) {
+                        if (viewport.requestFullscreen) {
+                            viewport.requestFullscreen().catch(() => { });
+                        } else if (viewport.webkitRequestFullscreen) {
+                            viewport.webkitRequestFullscreen();
+                        }
+                    } else if (document.exitFullscreen) {
+                        document.exitFullscreen().catch(() => { });
+                    } else if (document.webkitExitFullscreen) {
+                        document.webkitExitFullscreen();
+                    }
+                });
+            }
+
+            function switchSimTab(targetKey) {
+                if (!targetKey || targetKey === activeKey) return;
+                const oldPanel = panels.get(activeKey);
+                const newPanel = panels.get(targetKey);
+                if (!newPanel) return;
+
+                if (activeKey === 'nagrik') {
+                    stopNagrik();
+                }
+
+                tabs.forEach((tab) => {
+                    const isMatch = tab.getAttribute('data-sim-tab') === targetKey;
+                    tab.classList.toggle('is-active', isMatch);
+                    tab.setAttribute('aria-selected', String(isMatch));
+                    if (isMatch) {
+                        tab.removeAttribute('tabindex');
+                    } else {
+                        tab.setAttribute('tabindex', '-1');
+                    }
+                });
+
+                activeKey = targetKey;
+                if (transitionTimer) {
+                    clearTimeout(transitionTimer);
+                    transitionTimer = null;
+                }
+
+                if (prefersReduced || !oldPanel) {
+                    panels.forEach((panel, key) => {
+                        if (!panel) return;
+                        panel.classList.remove('is-fading-out');
+                        panel.hidden = key !== targetKey;
+                    });
+                    return;
+                }
+
+                oldPanel.classList.add('is-fading-out');
+                transitionTimer = setTimeout(() => {
+                    oldPanel.hidden = true;
+                    oldPanel.classList.remove('is-fading-out');
+
+                    newPanel.classList.add('is-fading-out');
+                    newPanel.hidden = false;
+                    // Force reflow so fade-in transition reliably triggers
+                    void newPanel.offsetWidth;
+                    newPanel.classList.remove('is-fading-out');
+                    transitionTimer = null;
+                }, 220);
+            }
+
+            tabs.forEach((tab, idx) => {
+                tab.addEventListener('click', () => {
+                    switchSimTab(tab.getAttribute('data-sim-tab'));
+                });
+                tab.addEventListener('keydown', (e) => {
+                    if (e.key === 'ArrowDown' || e.key === 'ArrowRight') {
+                        e.preventDefault();
+                        const next = tabs[(idx + 1) % tabs.length];
+                        next.focus();
+                        switchSimTab(next.getAttribute('data-sim-tab'));
+                    } else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') {
+                        e.preventDefault();
+                        const prev = tabs[(idx - 1 + tabs.length) % tabs.length];
+                        prev.focus();
+                        switchSimTab(prev.getAttribute('data-sim-tab'));
+                    }
+                });
+            });
+        })();
     </script>
 
 </body>
