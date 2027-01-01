@@ -763,7 +763,11 @@
             }
 
         .deck-track--web {
-            margin-top: 28px;
+            margin-top: 0;
+        }
+
+        #mini-games {
+            padding-top: 28px;
         }
 
         .deck-track--web .deck-dot.active {
@@ -2819,6 +2823,53 @@
                 setActiveLink(currentId);
             }
 
+            function scrollToSection(targetEl, updateHash) {
+                if (!targetEl) return;
+
+                // Reveal target fade-cards immediately without fade-in delay
+                targetEl.querySelectorAll('.fade-card').forEach((card) => {
+                    card.style.transition = 'none';
+                    card.classList.add('is-drawn');
+                    window.requestAnimationFrame(() => {
+                        card.style.transition = '';
+                    });
+                });
+
+                const isDeck = targetEl.classList.contains('deck-section');
+                const offset = isDeck ? 0 : 95;
+                const targetTop = Math.max(0, Math.round(targetEl.getBoundingClientRect().top + window.scrollY - offset));
+
+                // Jump instantly without scrolling through intermediate card decks
+                window.scrollTo(0, targetTop);
+
+                // Snap deck cards and active tab state immediately
+                updateDecks();
+                if (navIds.has(targetEl.id)) {
+                    setActiveLink(targetEl.id);
+                } else {
+                    updateActiveNav();
+                }
+
+                if (updateHash && targetEl.id && history.replaceState) {
+                    history.replaceState(null, '', `#${targetEl.id}`);
+                }
+            }
+
+            function scrollToCurrentHash() {
+                const rawHash = window.location.hash || '';
+                if (!rawHash || rawHash.length < 2) return false;
+                let targetId = rawHash.slice(1);
+                try {
+                    targetId = decodeURIComponent(targetId);
+                } catch {
+                    // Keep raw fragment if malformed
+                }
+                const targetEl = document.getElementById(targetId);
+                if (!targetEl) return false;
+                scrollToSection(targetEl, false);
+                return true;
+            }
+
             /* --- Instant Tab Switching (No Card-Draw Effect or Delay) --- */
             navLinks.forEach((link) => {
                 link.addEventListener('click', (e) => {
@@ -2831,35 +2882,13 @@
 
                     e.preventDefault();
                     link.blur();
-
-                    // Reveal target fade-cards immediately without fade-in delay
-                    targetEl.querySelectorAll('.fade-card').forEach((card) => {
-                        card.style.transition = 'none';
-                        card.classList.add('is-drawn');
-                        window.requestAnimationFrame(() => {
-                            card.style.transition = '';
-                        });
-                    });
-
-                    const isDeck = targetEl.classList.contains('deck-section');
-                    const offset = isDeck ? 0 : 95;
-                    const targetTop = Math.max(0, Math.round(targetEl.getBoundingClientRect().top + window.scrollY - offset));
-
-                    // Jump instantly without scrolling through intermediate card decks
-                    window.scrollTo(0, targetTop);
-
-                    // Snap deck cards and active tab state immediately
-                    updateDecks();
-                    setActiveLink(targetId);
-
-                    if (history.replaceState) {
-                        history.replaceState(null, '', `#${targetId}`);
-                    }
+                    scrollToSection(targetEl, true);
                 });
             });
 
             /* --- Unified Scroll & Resize Sync --- */
             let framePending = false;
+            let userHasScrolled = false;
             function requestSync() {
                 if (!framePending) {
                     window.requestAnimationFrame(() => {
@@ -2871,9 +2900,20 @@
                 }
             }
 
+            if (window.location.hash && 'scrollRestoration' in history) {
+                history.scrollRestoration = 'manual';
+            }
+
             sizeTracks();
-            updateDecks();
-            updateActiveNav();
+            const matchedInitialHash = scrollToCurrentHash();
+            if (!matchedInitialHash) {
+                updateDecks();
+                updateActiveNav();
+            }
+
+            window.addEventListener('wheel', () => { userHasScrolled = true; }, { passive: true, once: true });
+            window.addEventListener('touchstart', () => { userHasScrolled = true; }, { passive: true, once: true });
+            window.addEventListener('hashchange', scrollToCurrentHash);
 
             window.addEventListener('scroll', requestSync, { passive: true });
             window.addEventListener('resize', () => {
@@ -2882,8 +2922,12 @@
             }, { passive: true });
             window.addEventListener('load', () => {
                 sizeTracks();
-                updateDecks();
-                updateActiveNav();
+                if (!userHasScrolled && window.location.hash) {
+                    scrollToCurrentHash();
+                } else {
+                    updateDecks();
+                    updateActiveNav();
+                }
             });
         })();
 
